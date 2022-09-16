@@ -1,1 +1,50 @@
-**Robot Framework Website: https://robotframework.org/**
+**Robot Framework Website:**\
+https://robotframework.org/
+
+**Features:**
+* Free to use without licensing costs
+* Capabilities can be extended by libraries implemented with Python, Java or many other programming languages
+
+**Installation:**
+* Step 1. Have Python installed (On Windows, make sure to add Python to PATH)
+* Step 2. Install Robot Framework with pip: **_pip install robotframework_**
+* Step 3. Check the installation was successful:  **_robot --version_**
+* You can also see a full guide at [Installation instructions](https://github.com/robotframework/robotframework/blob/master/INSTALL.rst)
+
+***
+
+**_**Note: Further reading will be done for the following parts to find out which ones are useful for our KTHHIL project:_**\
+**Get Familiar with Robot Framework:**
+* [User Guide](https://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html)\
+Reference manual explaining all Robot Framework features in detail.
+* [Quick Start Guide](https://github.com/robotframework/QuickStartGuide/blob/master/QuickStart.rst)\
+Introduces the most important features of Robot Framework and acts as an executable demo.
+* [How to write good test cases](https://github.com/robotframework/HowToWriteGoodTestCases/blob/master/HowToWriteGoodTestCases.rst)\
+Guidelines for writing good test cases using Robot Framework.
+* [Dos And Don'ts](https://www.slideshare.net/pekkaklarck/robot-framework-dos-and-donts)\
+Slide set loosely based on 'How to write good test cases' guidelines.
+* [Public API](https://robot-framework.readthedocs.org/en/latest/)\
+Public API for writing your own tools against Robot Framework.
+* [Introduction Slides](https://www.slideshare.net/pekkaklarck/robot-framework-introduction)\
+Generic Robot Framework introduction slides.
+* [RPA tutorials](https://robocorp.com/docs/courses)\
+Robocorp RPA tutorials, courses, and guidelines
+* [Robot Framework katas](https://github.com/eficode-academy/rf-katas)\
+Series of exercises and examples how to get started with test automation. No prior knowledge of test automation required.
+
+**Demos:**
+* [Web Demo](https://github.com/robotframework/WebDemo)\
+Demonstrates how to create tests and higher level keywords. The system under test is a simple web page that is tested using SeleniumLibrary.
+* [Robot Demo](https://github.com/robotframework/RobotDemo)\
+Demonstrates how to create tests and test libraries. The system under test is a simple calculator that is tested using a custom library.
+* [Demo: ATDD with Robot Framework](https://code.google.com/p/atdd-with-robot-framework/)\
+How to use Robot Framework for Acceptance Test Driven Development (ATDD) a.k.a. Specification by Example.
+* [Demo: Using C with Robot Framework](https://bitbucket.org/robotframework/cdemo)\
+This simple example demonstrates how to use C language from Robot Framework test libraries.
+* [Demo: Robot Framework RPA example projects](https://robocorp.com/portal/)\
+A library of sample RPA projects and code snippets built on Robot Framework
+* [Demo: Remote interface](https://github.com/jg8481/robotframework-scala-remote-library)\
+Example demonstrates how to use Robot Framework's [Remote interface](https://github.com/robotframework/RemoteInterface) to call test libraries written in any programming language.
+
+
+**_Acknowledgement: This page is based on and transfered from [Robot Framework Website](https://robotframework.org/)_**
