@@ -15,7 +15,7 @@
 * You can also see a full guide at [Installation instructions](https://github.com/robotframework/robotframework/blob/master/INSTALL.rst)
 
 **Installation of [RIDE](https://github.com/robotframework/RIDE):**
-* Install RIDE with pip: `pip install robotframework-ride`
+* Install RIDE: `pip install --pre robotframework-ride`
 * Open RIDE in Python Scripts folder: `python ride.py`
 
 
