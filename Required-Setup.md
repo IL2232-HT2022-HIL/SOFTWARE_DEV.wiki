@@ -1,19 +1,29 @@
-**Robot Framework Website:**\
-https://robotframework.org/
+# [Robot Framework](https://robotframework.org/)
 
 **Features:**
-* Free to use without licensing costs
-* Capabilities can be extended by libraries implemented with Python, Java or many other programming languages
+* Python-based automation framework for acceptance testing
+* Generic, application and technology independent
+* Highly modular
+* Core framework is oblivious of the system under test
+* Test libraries connect system under test and core framework
+
 
 **Installation:**
 * Step 1. Have Python installed (On Windows, make sure to add Python to PATH)
-* Step 2. Install Robot Framework with pip: **_pip install robotframework_**
-* Step 3. Check the installation was successful:  **_robot --version_**
+* Step 2. Install Robot Framework with pip: `pip install robotframework`
+* Step 3. Check the installation was successful:  `robot --version`
 * You can also see a full guide at [Installation instructions](https://github.com/robotframework/robotframework/blob/master/INSTALL.rst)
+
+**Installation of [RIDE](https://github.com/robotframework/RIDE):**
+* Install RIDE with pip: `pip install robotframework-ride`
+* Open RIDE in Python Scripts folder: `python ride.py`
+
 
 ***
 
-**_**Note: Further reading will be done for the following parts to find out which ones are useful for our KTHHIL project:_**\
+**_**Note: Further reading will be done for the following parts to find out which ones are useful for our KTHHIL project:_**
+
+
 **Get Familiar with Robot Framework:**
 * [User Guide](https://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html)\
 Reference manual explaining all Robot Framework features in detail.
