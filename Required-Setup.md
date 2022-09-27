@@ -14,7 +14,7 @@
 * Step 3. Check the installation was successful:  `robot --version`
 * You can also see a full guide at [Installation instructions](https://github.com/robotframework/robotframework/blob/master/INSTALL.rst)
 
-**Installation of [RIDE]for windows(https://github.com/robotframework/RIDE):**
+**Installation of [RIDE](https://github.com/robotframework/RIDE) for windows:**
 * Install RIDE: `pip install --pre robotframework-ride`
 * Open RIDE in Python Scripts folder: `python ride.py`
 ***
