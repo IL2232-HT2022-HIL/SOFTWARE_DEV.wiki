@@ -17,6 +17,12 @@
 **Installation of [RIDE](https://github.com/robotframework/RIDE):**
 * Install RIDE: `pip install --pre robotframework-ride`
 * Open RIDE in Python Scripts folder: `python ride.py`
+***
+**A Simple Example of using Python Scripts on Robort Framework(to be filled):**
+* Tools: 
+Python 3.8, Robort Framework
+* Steps & Codes:
+
 
 
 ***
