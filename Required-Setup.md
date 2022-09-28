@@ -16,7 +16,7 @@
 
 **Installation of [RIDE](https://github.com/robotframework/RIDE) for windows:**
 * Install RIDE: `pip install --pre robotframework-ride`
-* Open RIDE in Python Scripts folder: `python ride.py`
+* Open RIDE in Python `Scripts` folder: `python ride.py`
 
 **Installation for Mac:**
 * Step 1. Install Python3 and PIP (Check that the path for python and pip is added to the .bash_profile, if not add it manually)
@@ -33,10 +33,41 @@
 `pythonw ride.py`
 
 ***
-**A Simple Example of using Python Scripts on Robort Framework(to be filled):**
+**A Simple Example of using Python Scripts on Robort Framework:**
 * Tools: 
-Python 3.8, Robort Framework
+Python 3.8, Robort Framework, RIDE
 * Steps & Codes:
+* Step 1: Build a new library in Python `Lib/site-packages` folder:  
+New folder name:  
+`HiLLibrary`  
+Files:  
+1. `HiLclass.py`  
+Codes:\
+![1664357856441](https://user-images.githubusercontent.com/113603252/192745477-b1c0d5da-5613-4282-be6d-46d4ed2f3411.png)
+2. `__int__.py`\
+Codes:\
+![63b1c72b65b04925f20932c3f4626cf](https://user-images.githubusercontent.com/113603252/192745822-1454f583-90a7-4b02-996d-ed06f80496fb.png)
+* Step 2: Build Project, Test Suite, Test Case in `RIDE`:
+1. Build Project: `File -> New Project`, choose `Directory` to make it a folder
+2. Build Test Suite: `Right-click the project -> New Suite`
+3. Build Project: `Right-click the test suite -> Test Case`
+* Step 3: Setup the Library:
+1. Double-click the test suite, and click `Library` on the right.
+2. `Browse` the `HiLclass.py` file.
+* Step 4: Write test case:
+1. Double-click the test case
+2. Use the keyword like this:  
+![75dd5be0f4010f67ac189d078b27ac6](https://user-images.githubusercontent.com/113603252/192750209-eefe87ea-9497-4ce9-842d-88f5d8d921e4.png)  
+OR:  
+Write the test case on `Text Edit` page:  
+![7cf2432ba1b5063efc003077180af85](https://user-images.githubusercontent.com/113603252/192750807-44c08a2a-9d86-43f1-9426-0acc0d7b262c.png)
+* Step 5: Run the test case:
+1. Choose your test case  
+![e31bd8777657bd42ccf46e52fb3b581](https://user-images.githubusercontent.com/113603252/192751695-32379582-219e-4ed6-82c5-102912efa5e9.png)
+2. Click the green bug to run with debug  
+![ccb5a27e9132d84fdab286f2e7dbb3c](https://user-images.githubusercontent.com/113603252/192751581-f796f97d-057a-41a2-98a1-1c195d1ad7a9.png)
+* Step 6: Results:  
+![26e678550b12ccbf0ab7f5f9b660b25](https://user-images.githubusercontent.com/113603252/192751992-4b3e29a4-c283-4913-b1b7-63bb6d32df5c.png)
 
 
 
