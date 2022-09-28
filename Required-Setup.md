@@ -17,6 +17,21 @@
 **Installation of [RIDE](https://github.com/robotframework/RIDE) for windows:**
 * Install RIDE: `pip install --pre robotframework-ride`
 * Open RIDE in Python Scripts folder: `python ride.py`
+
+**Installation for Mac:**
+* Step 1. Install Python3 and PIP (Check that the path for python and pip is added to the .bash_profile, if not add it manually)
+* Step 2. Install Robot Framework: `pip3 install robotframework`
+* Step 3. Install Pypubsub: `pip3 install Pypubsub`
+* Step 4. Install wxPython: `pip3 install wxPython`
+* Step 5. Install Pygments: `pip3 install Pygments`
+* Step 2. Install psutil: `pip3 install psutil`
+
+**Installation of [RIDE](https://pypi.org/project/robotframework-ride/#files) for mac:** 
+* Step 1. Download and unzip the file, go to the unzip directory, and execute installation command: `python3 setup.py install`
+* Step 2. Update RIDE to beta version:  `pip install -U --pre robotframework-ride`
+* Step 3. open RIDE `cd PATH`(the path for python in .bash_profile)
+`pythonw ride.py`
+
 ***
 **A Simple Example of using Python Scripts on Robort Framework(to be filled):**
 * Tools: 
