@@ -25,6 +25,8 @@ To create a task we need to use STM32CubeIDE.
 6. Set the priority or leave it be and then press ok.
 7. Make sure to save the board configuration file and press ok when asked to generate code when saving. Then your changes will be reflected in main.c .
 
+**GREAT!** Now your task has been created in the RTOS and will be run.
+
 ## Scheduling
 The RTOS handles scheduling according to the priorities given to each and every task. However in our initial testing of tasks we found that giving tasks different priorites made them behave irrationally and unintuitive. So if you are to change priorities, do it with caution and care.
 
