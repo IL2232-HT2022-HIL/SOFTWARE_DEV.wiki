@@ -55,28 +55,32 @@ What do we believe the inputs of this function should be?
 RETURN VALUE: 
 How does the output look like (return value, semaphore use, etc.) 
 
-
-## FUNCTIONS 
-
-### Binary Push function
+## Binary Push function
 DESCRIPTION: 
-Any button or switch can use this function to change its state. 
-In the IOC file, the buttons and switches are assigned to GPIO output pins in different modes (PUSH PULL or OPEN DRAIN).
-
+* Any button or switch can use this function to change its state. 
+* Allowed states are ON and OFF. 
+* In the IOC file, the buttons and switches are assigned to GPIO output pins in different modes (PUSH PULL or OPEN DRAIN).
 INPUT: 
-What button or switch we want to change, only name provided with desired state. 
+1. What button or switch that we need to actuate.
+2.  What state we desire for this button or switch
 
 RETURN VALUE: 
-None, this is a directional function. 
+integer
+if 1, everything is ok, 
+if 2, the command failed to execute (name not found) 
 
 
-### Binary read function
+## Binary read function
 DESCRIPTION: 
-
+* We want to retrieve the state of a led or other readable input.
+* The values read are digital (either 1 or 0). 
+* The function tries to fulfil the request of getting the binary value. 
 
 INPUT: 
+* What input we want to read (signal name)
 
 RETURN VALUE: 
+* integer. If value is -1, we were not able to read the signal. 
 
 
 
