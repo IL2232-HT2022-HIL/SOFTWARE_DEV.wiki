@@ -4,9 +4,48 @@
 
 In this page, we explain the fundamental functionality of the RTOS tasks that we need to include in this project. They all follow the same structure and should be modular enough to plug in and out as common programming functions. 
 
+
 ## 💀 SKELETON:
 
-**DESCRIPTION: **
+## Temp & Humidity 
+
+Description:
+We need to emulate the temperature and humidity of the physical sensor.
+This is done over I2C protocol, and therefore we need to read up on how this data is generated and sent. 
+It is expected that this sensor does not receive any messages, and instead just send data. 
+
+This task can be suspended when not in use. 
+
+INPUTS: 
+* Desired temperature
+* Desired humidity 
+
+OUTPUTS: 
+Unclear at this point. 
+
+## Accelerometer (Nice to have) 
+
+
+## Shift Register
+DESCRIPTION:
+We need to emulate the shift register on the adapter board.
+
+It needs to read certain pins in order to functions as designed by hardware. 
+
+INPUTS: 
+None 
+
+OUTPUTS: 
+None 
+
+
+
+
+# ❗ FUNCTION DEFINITIONS
+
+## 💀 SKELETON:
+
+DESCRIPTION:
 * What the functionality is 
 * what hardware does this function use? 
 
