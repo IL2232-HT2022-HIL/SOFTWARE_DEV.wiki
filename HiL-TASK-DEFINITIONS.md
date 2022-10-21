@@ -65,7 +65,10 @@ INPUT:
 2.  What state we desire for this button or switch
 
 RETURN VALUE: 
+
 integer
+
+
 if 1, everything is ok, 
 if 2, the command failed to execute (name not found) 
 
