@@ -34,6 +34,7 @@ None, this is a directional function.
 ### Binary read function
 DESCRIPTION: 
 
+
 INPUT: 
 
 RETURN VALUE: 
