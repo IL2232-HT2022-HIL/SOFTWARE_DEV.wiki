@@ -8,7 +8,7 @@
 * switches and button treated the same, ie they can be on or off
 * we might do some pre-processing of robot framework lines in python. 
 
-actuate_SWX_(ON|OFF)
+actuate_SW(1-4)_(ON|OFF)
 
 
 
