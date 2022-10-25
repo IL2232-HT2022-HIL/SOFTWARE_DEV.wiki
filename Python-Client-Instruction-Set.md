@@ -9,13 +9,21 @@
 * we might do some pre-processing of robot framework lines in python. 
 
 ## Instruction set
-actuate_SW(0-12)_(ON|OFF)
+* Set switch/button number 0-12 to on/off
 
-actuate_POT_(value)
+    actuate_SW(0-12)_(ON|OFF)
 
-actuate_TEMP-HYM_(temp-value)-(hym-value)
+* Set potentiometer value
 
-actuate_ACC_(value)
+    actuate_POT_(value)
+
+* Set temperature and humidity sensor value
+
+    actuate_TEMP-HYM_(temp-value)-(hym-value)
+
+* Set accelerometer value
+
+    actuate_ACC_(value)
 
 
 
