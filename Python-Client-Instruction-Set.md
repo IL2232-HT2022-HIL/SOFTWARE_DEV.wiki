@@ -23,7 +23,8 @@
 
 * Set temperature and humidity sensor value
 
-    actuate_TEMP-HYM_(temp-value)-(hym-value)_(time)
+    actuate_TEMP_(value)_(time)
+    actuate_HYM_(value)_(time)
 
 #### Maybe
 * Set accelerometer value
