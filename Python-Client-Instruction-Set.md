@@ -8,22 +8,27 @@
 * switches and button treated the same, ie they can be on or off
 * we might do some pre-processing of robot framework lines in python. 
 
-## Instruction set
+## Value Based Actuators (potentiometer, temperature, humidity, accelerometer)
+* will each have an individual value range
+* not instant change, a time to change included
+
+## Instruction Set
 * Set switch/button number 0-12 to on/off
 
     actuate_SW(0-12)_(ON|OFF)
 
 * Set potentiometer value
 
-    actuate_POT_(value)
+    actuate_POT_(value)_(time)
 
 * Set temperature and humidity sensor value
 
-    actuate_TEMP-HYM_(temp-value)-(hym-value)
+    actuate_TEMP-HYM_(temp-value)-(hym-value)_(time)
 
+#### Maybe
 * Set accelerometer value
 
-    actuate_ACC_(value)
+    actuate_ACC_(value)_(time)
 
 
 
