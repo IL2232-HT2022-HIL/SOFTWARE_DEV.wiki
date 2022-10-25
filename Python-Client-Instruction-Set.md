@@ -8,7 +8,7 @@
 * switches and button treated the same, ie they can be on or off
 * we might do some pre-processing of robot framework lines in python. 
 
-actuate_SW(0-12)_(ON|OFF)
+actuate_SW(0-12)_(ON|OFF) \\
 actuate_POT_(value)
 actuate_TEMP-HYM_(temp-value)-(hym-value)
 actuate_ACC_(value)
