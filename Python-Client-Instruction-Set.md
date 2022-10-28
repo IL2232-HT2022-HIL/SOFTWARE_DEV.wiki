@@ -19,17 +19,17 @@
 
 * Set potentiometer value
 
-    actuate_POT_(value)_(time)
+    actuate_POT_(value)
 
 * Set temperature and humidity sensor value
 
-    actuate_TEMP_(value)_(time)
-    actuate_HYM_(value)_(time)
+    actuate_TEMP_(value)
+    actuate_HYM_(value)
 
 #### Maybe
 * Set accelerometer value
 
-    actuate_ACC_(value)_(time)
+    actuate_ACC_(value)
 
 
 
