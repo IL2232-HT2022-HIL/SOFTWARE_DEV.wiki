@@ -1,11 +1,9 @@
 
-# 🔖 HIL TASK DEFINITIONS
-
 
 In this page, the fundamental functionality of the RTOS tasks is described that is required in this project. They all follow the same structure and should be modular enough to plug in and out as common programming functions.
 
 
-## 📖 Summary of tasks
+# 📖 Summary of tasks
 
 **The following tasks exists as of today:** 
 
@@ -32,7 +30,7 @@ This task is a "nice to have", and may be implemented if time allows it.
 
 
 
-## 🛰️ Communication Between Tasks
+# 🛰️ Communication Between Tasks
 
 
 `TO BE FILLED IN`
@@ -40,13 +38,13 @@ This task is a "nice to have", and may be implemented if time allows it.
 
 
 
-## 🔍 Detailed Task Description 
+# 🔍 Detailed Task Description 
 
-### `HiL_task_server_gateway`
+## `HiL_task_server_gateway`
 
-### `HiL_task_server_controller`
+## `HiL_task_server_controller`
 
-### `HiL_SHT20_emulator`
+## `HiL_SHT20_emulator`
 
 Description:
 
@@ -64,11 +62,11 @@ OUTPUTS:
 Unclear at this point. 
 
 
-### `HiL_Potentiometer_emulator`
+## `HiL_Potentiometer_emulator`
 
 
 
-### `HiL_74HC595D_emulator` (Shift register)
+## `HiL_74HC595D_emulator` (Shift register)
 DESCRIPTION:
 We need to emulate the shift register on the adapter board.
 
