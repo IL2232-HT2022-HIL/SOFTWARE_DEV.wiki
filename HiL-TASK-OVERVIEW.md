@@ -5,7 +5,7 @@
 In this page, the fundamental functionality of the RTOS tasks is described that is required in this project. They all follow the same structure and should be modular enough to plug in and out as common programming functions.
 
 
-## Summary of tasks
+## 📖 Summary of tasks
 
 **The following tasks exists as of today:** 
 
@@ -27,17 +27,20 @@ This task servers the purpose of emulating the screen. Because the nature of the
 On the MCU Shield, a CAN interface exists that could be used in the student lab in the future. <br> Working on a CAN task for communication validation can therefore be a nice addition to the project. At the moment, this task is unspecified. 
 
 `HiL_task_LIS2DW12_emulator`: <br>
-An accelerometer is placed on the shield that communicates over I2C 
+An accelerometer is placed on the shield that communicates over I2C with the MCU. Emulation of the accelerometer is possible.
+This task is a "nice to have", and may be implemented if time allows it. 
 
 
 
-## Communication Between Tasks
+## 🛰️ Communication Between Tasks
+
+
+`TO BE FILLED IN`
 
 
 
 
-## Detailed Task Description 
-
+## 🔍 Detailed Task Description 
 
 ### `HiL_task_server_gateway`
 
@@ -60,6 +63,11 @@ INPUTS:
 OUTPUTS: 
 Unclear at this point. 
 
+
+### `HiL_Potentiometer_emulator`
+
+
+
 ### `HiL_74HC595D_emulator` (Shift register)
 DESCRIPTION:
 We need to emulate the shift register on the adapter board.
@@ -72,7 +80,7 @@ None
 OUTPUTS: 
 None 
 
-### `HiL_Potentiometer_emulator`
+
 
 
 
