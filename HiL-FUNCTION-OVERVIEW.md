@@ -1,4 +1,14 @@
-# Function Overview
+# 📖 Summary of tasks
+
+**The following functions exists as of today:** 
+
+
+|  `Function Name`                          | **Function Use**        | _**Location**_            | 
+|-------------------------------------------|-------------------------|---------------------------|
+| `HiL_mcu_commands_potentiometer_emulator` | Potentiometer emulation | _HiL_mcu_commands(.c/.h)_ |
+
+
+
 
 
 # Detailed Function Description
