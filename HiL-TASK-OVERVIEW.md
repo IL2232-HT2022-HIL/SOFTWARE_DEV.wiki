@@ -40,11 +40,11 @@ This task is a "nice to have", and may be implemented if time allows it.
 
 # 🔍 Detailed Task Description 
 
-## `HiL_task_server_gateway`
+## `HiL_task_server_gateway` (Ethernet Management)
 
-## `HiL_task_server_controller`
+## `HiL_task_server_controller` (Message Management) 
 
-## `HiL_SHT20_emulator`
+## `HiL_SHT20_emulator` (Temperature & Humidity Emulation)
 
 Description:
 
@@ -62,11 +62,11 @@ OUTPUTS:
 Unclear at this point. 
 
 
-## `HiL_Potentiometer_emulator`
+## `HiL_Potentiometer_emulator` (Potentiometer Emulation)
 
 
 
-## `HiL_74HC595D_emulator` (Shift register)
+## `HiL_74HC595D_emulator` (Shift Register Emulation)
 DESCRIPTION:
 We need to emulate the shift register on the adapter board.
 
