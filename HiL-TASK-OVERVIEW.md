@@ -2,13 +2,37 @@
 # 🔖 HIL TASK DEFINITIONS
 
 
-In this page, we explain the fundamental functionality of the RTOS tasks that we need to include in this project. They all follow the same structure and should be modular enough to plug in and out as common programming functions. 
+In this page, the fundamental functionality of the RTOS tasks is described that is required in this project. They all follow the same structure and should be modular enough to plug in and out as common programming functions.
 
 
-## `HiL_command_handler`
+## Summary of tasks
+
+**The following tasks exists as of today:** 
 
 
-## `HiL_SHT20_emulator`
+|  **Task Name**                    | **Task Function**        |
+|-----------------------------------|--------------------------|        
+| `HiL_task_server_gateway`         | Ethernet Management      |  
+| `HiL_task_server_controller`      | Message Management       |  
+| `HiL_task_SHT20_emulator`         | SHT20 Sensor Emulation   |
+| `HiL_task_Potentiometer_emulator` | Potentiometer Emulation  |
+| `HiL_task_74HC595D_emulator`      | Shift Register Emulation |
+| `
+
+
+
+## Communication Between Tasks
+
+
+## Detailed Task Description 
+
+
+
+
+### `HiL_command_handler`
+
+
+### `HiL_SHT20_emulator`
 
 Description:
 
@@ -25,10 +49,10 @@ INPUTS:
 OUTPUTS: 
 Unclear at this point. 
 
-## `Accelerometer (Nice to have)` 
+### `Accelerometer (Nice to have)` 
 
 
-## `HiL_74HC595D_emulator` (Shift register)
+### `HiL_74HC595D_emulator` (Shift register)
 DESCRIPTION:
 We need to emulate the shift register on the adapter board.
 
@@ -40,7 +64,7 @@ None
 OUTPUTS: 
 None 
 
-## `HiL_Potentiometer_emulator`
+### `HiL_Potentiometer_emulator`
 
 
 
@@ -49,7 +73,7 @@ None
 
 
 
-# ❗ FUNCTION DEFINITIONS
+## ❗ FUNCTION DEFINITIONS
 
 ## 💀 SKELETON:
 
