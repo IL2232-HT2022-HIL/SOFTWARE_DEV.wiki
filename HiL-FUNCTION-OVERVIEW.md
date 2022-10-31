@@ -17,15 +17,17 @@ The MCU shield has a potentiometer that should be used to adjust the brightness 
 
 **SPECIFIED INPUTS** <br>
 * _**desired_output_voltage**_: <br>
-Type: Integer <br> 
-Function: desired output voltage (in volts)
+Type    : Integer <br> 
+Function: Desired output voltage (in percent) 
 
+**SPECIFIED OUTPUT**
+* returns an integer as a status indicator of the change request <br>
+0 : Request successful <br>
+-1: Request out of bounds (not 0-100) <br>
+-2: Any other error (may be updated in the future)  
 
-
-**SPECIFIED OUTPUTS**
-* returns an integer as a status indicator <br>
-
-
-*ADDITIONAL COMMENTS** 
+**ADDITIONAL COMMENTS** 
+* Use the HAL library for DAC interfacing. 
+* 
 
 
