@@ -13,7 +13,6 @@ In this page, the fundamental functionality of the RTOS tasks is described that 
 | `HiL_task_server_gateway`         | Ethernet Management      |  
 | `HiL_task_server_controller`      | Message Management       |  
 | `HiL_task_SHT20_emulator`         | SHT20 Sensor Emulation   |
-| `HiL_task_Potentiometer_emulator` | Potentiometer Emulation  |
 | `HiL_task_74HC595D_emulator`      | Shift Register Emulation |
 
 
