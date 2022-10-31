@@ -63,9 +63,15 @@ OUTPUTS:
 Unclear at this point. 
 
 
-## `HiL_Potentiometer_emulator` (Potentiometer Emulation)
+**REQUIREMENTS**
 
-### **DESCRIPTION**
+
+
+**SPECIFIED INPUTS**
+
+**SPECIFIED OUTPUTS**
+
+*ADDITIONAL COMMENTS** 
 
 
 
