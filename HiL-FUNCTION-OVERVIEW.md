@@ -3,12 +3,16 @@
 **The following functions exists as of today:** 
 
 
+
+
 |  `Function Name`                          | **Function Use**        | _**Location**_            | 
 |-------------------------------------------|-------------------------|---------------------------|
 | **HiL_mcu_commands**                      |                         |                           |
 | `HiL_mcu_commands_potentiometer_emulator` | Potentiometer Emulation | _HiL_mcu_commands(.c/.h)_ |
-| **HiL_controller_commands**                      |                         |                           |
-| **HiL_mcu_commands**                      |                         |                           |
+| **HiL_controller_commands**               |                         |                           |
+| **HiL_controller**                        |                         |                           |
+| **HiL_gateway**                           |                         |                           |
+
 
 
 
@@ -28,6 +32,7 @@ The MCU shield has a potentiometer that should be used to adjust the brightness 
 **REQUIREMENTS**
 * The Function should use the HiL_Poti (DAC1) pin on the HiL Board to produce a stable voltage once a change is requested through the `HiL_task_server_controller` task.
 * The DAC need to be configured as a 12-bit DAC to properly allow all ADC readings to be verified. 
+* Need the HAL_library: `stm32f7xx_hal.h`
 
 **SPECIFIED INPUTS** <br>
 * _**desired_output_voltage**_: <br>
