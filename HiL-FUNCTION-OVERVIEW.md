@@ -5,6 +5,27 @@
 
 ## `HiL_mcu_commands_potentiometer_emulator` (Potentiometer Emulation)
 
+Location: _HiL_mcu_commands(.c/.h)_
+> int HiL_mcu_commands_potentiometer_emulator (int desired_output_voltage);
+
 **DESCRIPTION** <br>
 The MCU shield has a potentiometer that should be used to adjust the brightness of the leds controller by the 74HC595D shift register. The potentiometer can output any value between _0 V_ - _3.3 V_. The potentiometer is connected to a 12-bit ADC. This task emulates the behaviour of the real potentiometer by using a 12-bit DAC on the HiL MCU board. The HiL board will be requested by the server client to produce a certain voltage at the given DAC output, and do so continuously. 
+
+**REQUIREMENTS**
+* The Function should use the HiL_Poti (DAC1) pin on the HiL Board to produce a stable voltage once a change is requested through the `HiL_task_server_controller` task.
+* The DAC need to be configured as a 12-bit DAC to properly allow all ADC readings to be verified. 
+
+**SPECIFIED INPUTS** <br>
+* _**desired_output_voltage**_: <br>
+Type: Integer <br> 
+Function: desired output voltage (in volts)
+
+
+
+**SPECIFIED OUTPUTS**
+* returns an integer as a status indicator <br>
+
+
+*ADDITIONAL COMMENTS** 
+
 
