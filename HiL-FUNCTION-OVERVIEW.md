@@ -17,7 +17,7 @@ The MCU shield has a potentiometer that should be used to adjust the brightness 
 
 **SPECIFIED INPUTS** <br>
 * _**desired_output_voltage**_: <br>
-Type    : Integer <br> 
+Type: Integer <br> 
 Function: Desired output voltage (in percent) 
 
 **SPECIFIED OUTPUT**
@@ -28,6 +28,5 @@ Function: Desired output voltage (in percent)
 
 **ADDITIONAL COMMENTS** 
 * Use the HAL library for DAC interfacing. 
-* 
 
 
