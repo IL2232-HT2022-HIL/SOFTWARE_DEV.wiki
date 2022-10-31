@@ -46,33 +46,17 @@ This task is a "nice to have", and may be implemented if time allows it.
 
 ## `HiL_SHT20_emulator` (Temperature & Humidity Emulation)
 
-Description:
-
+**DESCRIPTION** <br>
 We need to emulate the temperature and humidity of the physical sensor.
 This is done over I2C protocol, and therefore we need to read up on how this data is generated and sent. 
 It is expected that this sensor does not receive any messages, and instead just send data. 
 
-This task can be suspended when not in use. 
-
-INPUTS: 
+**INPUTS** <br>
 * Desired temperature
 * Desired humidity 
 
 OUTPUTS: 
 Unclear at this point. 
-
-
-**REQUIREMENTS**
-
-
-
-**SPECIFIED INPUTS**
-
-**SPECIFIED OUTPUTS**
-
-*ADDITIONAL COMMENTS** 
-
-
 
 
 ## `HiL_74HC595D_emulator` (Shift Register Emulation)
