@@ -17,14 +17,15 @@ In this page, the fundamental functionality of the RTOS tasks is described that 
 | `HiL_task_74HC595D_emulator`      | Shift Register Emulation |
 
 
-**Tasks that may be included in the future are the following:** <br>
-`HiL_task_display`: <br>
+**Tasks that may be included in the future are the following:**
+
+`HiL_task_display` <br>
 This task servers the purpose of emulating the screen. Because the nature of the student lab, it is challenging to test the display feature to a greater extent. Validation of received SPI data can be implemented. However, seeing what is actually is displayed on the screen is a harder task that is out-of-scope for this project. 
 
-`HiL_task_CAN`: <br>
+`HiL_task_CAN` <br>
 On the MCU Shield, a CAN interface exists that could be used in the student lab in the future. <br> Working on a CAN task for communication validation can therefore be a nice addition to the project. At the moment, this task is unspecified. 
 
-`HiL_task_LIS2DW12_emulator`: <br>
+`HiL_task_LIS2DW12_emulator` <br>
 An accelerometer is placed on the shield that communicates over I2C with the MCU. Emulation of the accelerometer is possible.
 This task is a "nice to have", and may be implemented if time allows it. 
 
@@ -63,6 +64,9 @@ Unclear at this point.
 
 
 ## `HiL_Potentiometer_emulator` (Potentiometer Emulation)
+
+### **DESCRIPTION**
+
 
 
 
