@@ -5,11 +5,13 @@
 In this page, we explain the fundamental functionality of the RTOS tasks that we need to include in this project. They all follow the same structure and should be modular enough to plug in and out as common programming functions. 
 
 
-## 💀 SKELETON:
+## `HiL_command_handler`
 
-## Temp & Humidity 
+
+## `HiL_SHT20_emulator`
 
 Description:
+
 We need to emulate the temperature and humidity of the physical sensor.
 This is done over I2C protocol, and therefore we need to read up on how this data is generated and sent. 
 It is expected that this sensor does not receive any messages, and instead just send data. 
@@ -23,10 +25,10 @@ INPUTS:
 OUTPUTS: 
 Unclear at this point. 
 
-## Accelerometer (Nice to have) 
+## `Accelerometer (Nice to have)` 
 
 
-## Shift Register
+## `HiL_74HC595D_emulator` (Shift register)
 DESCRIPTION:
 We need to emulate the shift register on the adapter board.
 
@@ -37,6 +39,12 @@ None
 
 OUTPUTS: 
 None 
+
+## `HiL_Potentiometer_emulator`
+
+
+
+
 
 
 
