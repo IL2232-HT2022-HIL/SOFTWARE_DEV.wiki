@@ -5,13 +5,17 @@
 
 |  `Function Name`                          | **Function Use**        | _**Location**_            | 
 |-------------------------------------------|-------------------------|---------------------------|
-| `HiL_mcu_commands_potentiometer_emulator` | Potentiometer emulation | _HiL_mcu_commands(.c/.h)_ |
+| **HiL_mcu_commands**                      |                         |                           |
+| `HiL_mcu_commands_potentiometer_emulator` | Potentiometer Emulation | _HiL_mcu_commands(.c/.h)_ |
+| **HiL_controller_commands**                      |                         |                           |
+| **HiL_mcu_commands**                      |                         |                           |
 
 
 
 
 
-# Detailed Function Description
+
+# 🔍 Detailed Function Description
 
 ## `HiL_mcu_commands_potentiometer_emulator` (Potentiometer Emulation)
 
