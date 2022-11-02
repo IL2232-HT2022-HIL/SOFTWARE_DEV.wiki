@@ -10,7 +10,7 @@ In this page, the fundamental functionality of the RTOS tasks is described that 
 
 |  `Task Name`                      | **Task Function**        |
 |-----------------------------------|--------------------------|        
-| `HiL_task_server_gateway`         | Ethernet Management      |  
+| `HiL_task_server_gateway`         | Server Management        |  
 | `HiL_task_server_controller`      | Message Management       |  
 | `HiL_task_SHT20_emulator`         | SHT20 Sensor Emulation   |
 | `HiL_task_74HC595D_emulator`      | Shift Register Emulation |
@@ -40,7 +40,22 @@ This task is a "nice to have", and may be implemented if time allows it.
 
 # 🔍 Detailed Task Description 
 
-## `HiL_task_server_gateway` (Ethernet Management)
+## `HiL_task_server_gateway` (Server Management)
+
+**TASK PARAMETERS** <br>
+Task Period: <br>
+
+
+
+**DESCRIPTION** <br>
+In order to stimulate the HiL-board outputs and receive data from the board, a communication link between a Python client and the HiL-board is established over UART that is handled by the onboard ST-link. This task make sure that data is read from the UART peripheral and stored in a buffer for later use by the `HiL_task_server_controller` in order to command the HiL-board. In addition to receiving data and storing it for later use, the task should also be able to send commands back to the python client over the same UART communication link. 
+
+**INPUTS** <br>
+8-bit UART via the ST-link TO the HiL-board
+
+**OUTPUTS** <br>
+8-bit UART via the ST-link FROM the HiL-board
+
 
 ## `HiL_task_server_controller` (Message Management) 
 
@@ -57,7 +72,6 @@ It is expected that this sensor does not receive any messages, and instead just 
 
 OUTPUTS: 
 Unclear at this point. 
-
 
 ## `HiL_74HC595D_emulator` (Shift Register Emulation)
 DESCRIPTION:
