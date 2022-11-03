@@ -1,10 +1,6 @@
 # 📖 Summary of Functions
 
 **The following functions exists as of today:** 
-
-
-
-
 |  `Function Name`                          | **Function Use**           | _**Location**_            | 
 |-------------------------------------------|----------------------------|---------------------------|
 | **HiL_mcu_commands**                      |                            |                           |
@@ -16,17 +12,14 @@
 | **HiL_gateway**                           |                            |                           |
 
 
-
-
-
-
-
-
-
-
 # 🔍 Detailed Function Description
 
-## `HiL_mcu_commands_potentiometer_emulator` (Potentiometer Emulation)
+## HiL_mcu_commands(.c/.h)
+
+<details>
+
+<b>Click me</b>
+### `HiL_mcu_commands_potentiometer_emulator` (Potentiometer Emulation)
 
 Location: _HiL_mcu_commands(.c/.h)_
 > int HiL_mcu_commands_potentiometer_emulator (int desired_output_voltage);
@@ -53,5 +46,5 @@ Function: Desired output voltage (in percent)
 
 **ADDITIONAL COMMENTS** 
 * Use the HAL library for DAC interfacing. 
-
+</details>
 
