@@ -13,7 +13,7 @@ Test "put test name here" <br>
 
 **DESCRIPTION** <br>
 Instruction to turn on a BINARY_OBJECT. Once ON, keeps ON.<br>
-Only accept ONE argument listed in BINARY_OBJECT.
+Only accept ONE argument: [BINARY_OBJECT].
 
 **EXAMPLES** <br>
 `turn on | button3_A`
@@ -22,7 +22,16 @@ Only accept ONE argument listed in BINARY_OBJECT.
 
 **DESCRIPTION** <br>
 Instruction to turn off a BINARY_OBJECT. Once OFF, keeps OFF.<br>
-Only accept ONE argument listed in BINARY_OBJECT.
+Only accept ONE argument: [BINARY_OBJECT].
 
 **EXAMPLES** <br>
 `turn off | button3_A`
+
+## `push`
+
+**DESCRIPTION** <br>
+Instruction to turn on a BINARY_OBJECT for a certain time, then turn it off.<br>
+Only accept FOUR arguments: [BINARY_OBJECT], "for", [An integer], [TIME_UNITS].
+
+**EXAMPLES** <br>
+`push | button3_B for 3 seconds`
