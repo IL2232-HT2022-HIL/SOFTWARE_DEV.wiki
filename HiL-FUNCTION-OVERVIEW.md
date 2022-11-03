@@ -1,17 +1,22 @@
-# 📖 Summary of tasks
+# 📖 Summary of Functions
 
 **The following functions exists as of today:** 
 
 
 
 
-|  `Function Name`                          | **Function Use**        | _**Location**_            | 
-|-------------------------------------------|-------------------------|---------------------------|
-| **HiL_mcu_commands**                      |                         |                           |
-| `HiL_mcu_commands_potentiometer_emulator` | Potentiometer Emulation | _HiL_mcu_commands(.c/.h)_ |
-| **HiL_controller_commands**               |                         |                           |
-| **HiL_controller**                        |                         |                           |
-| **HiL_gateway**                           |                         |                           |
+|  `Function Name`                          | **Function Use**           | _**Location**_            | 
+|-------------------------------------------|----------------------------|---------------------------|
+| **HiL_mcu_commands**                      |                            |                           |
+| `HiL_mcu_commands_potentiometer_emulator` | Potentiometer Emulation    | _HiL_mcu_commands(.c/.h)_ |
+| **HiL_controller**                        |                            |                           |
+| `HiL_controller_read_message`             | communication management   | _HiL_controller(.c/.h)_   |
+| `HiL_controller_send_message`             | communication management   | _HiL_controller(.c/.h)_   |
+| `HiL_controller_copy_array`               | retrieve array instruction | _HiL_controller(.c/.h)_   |
+| **HiL_gateway**                           |                            |                           |
+
+
+
 
 
 
