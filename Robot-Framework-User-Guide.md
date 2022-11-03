@@ -7,14 +7,6 @@ Library RobotFrameworkLib.py <br>
 Test "put test name here" <br>
 put keywords here
 
-Test Button Functionality 
-
-	run status
-	turn on    button3_A
-	
-
-
-
 # 🔑 Keywords
 
 
