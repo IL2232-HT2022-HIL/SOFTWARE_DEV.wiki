@@ -23,7 +23,7 @@
 
 </summary>
 
-Location: _HiL_mcu_commands(.c/.h)_
+> Location: _HiL_mcu_commands(.c/.h)_
 
 ```c
 int HiL_mcu_commands_potentiometer_emulator (int desired_output_voltage);
@@ -39,16 +39,16 @@ The MCU shield has a potentiometer that should be used to adjust the brightness 
 
 **SPECIFIED INPUTS** <br>
 * _**desired_output_voltage**_: <br>
-Type: Integer <br> 
-Function: Desired output voltage (in percent) 
+Type  : Integer <br> 
+usage : Desired output voltage (in percent) 
 
 **SPECIFIED OUTPUT**
 * returns an integer as a status indicator of the change request <br>
-
- 0: Request successful <br>
--1: Request out of bounds (not 0-100) <br>
+```
+ 0: Request successful
+-1: Request out of bounds (not 0-100)
 -2: Any other error (may be updated in the future)  
-
+```
 
 **ADDITIONAL COMMENTS** 
 * Use the `stm32f7xx_hal.h` library for DAC interfacing. 
