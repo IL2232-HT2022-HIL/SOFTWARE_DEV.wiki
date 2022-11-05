@@ -38,17 +38,50 @@ The MCU shield has a potentiometer that should be used to adjust the brightness 
 * Need the HAL_library: `stm32f7xx_hal.h`
 
 **SPECIFIED INPUTS** <br>
-* _**desired_output_voltage**_: <br>
-Type  : Integer <br> 
+```c
+int desired_output_voltage
+```
 usage : Desired output voltage (in percent) 
 
-**SPECIFIED OUTPUT**
-* returns an integer as a status indicator of the change request <br>
+**SPECIFIED OUTPUT** <br>
+returns an integer as a status indicator of the change request <br>
 ```
  0: Request successful
 -1: Request out of bounds (not 0-100)
 -2: Any other error (may be updated in the future)  
 ```
+
+**ADDITIONAL COMMENTS** 
+* Use the `stm32f7xx_hal.h` library for DAC interfacing. 
+
+</details>
+
+## HiL_controller(.c/.h)
+
+<details> 
+<summary>
+
+### `HiL_controller_read_message`
+
+</summary>
+
+> Location: _HiL_controller(.c/.h)_
+
+```c
+void HiL_controller_read_message();
+```
+**DESCRIPTION** <br>
+This function get the latest instruction that is sent to the HiL-board, and parses the message. The instructions are first handled by the `HiL_gateway` task and stored in an agreed upon array which the `HiL_controller_read_message` get from the function `HiL_gateway_get_message`.   The parsing is done through case statements where each instruction, which is encoded as an integer array, has corresponding defines that connects every integer to a corresponding parse tree path. These encodings can be found in `Hil_config.h`. Once the instruction has been decoded, the `HiL_controller_read_message` calls functions that deal with currently supported peripherals that are affected by user commands, such as switch states or potentiometer angle.
+
+**REQUIREMENTS**
+* Uses switch statement for instruction parsing with `HiL_config.h` define encodings
+
+
+**SPECIFIED INPUTS** <br>
+None
+
+**SPECIFIED OUTPUT** <br>
+None
 
 **ADDITIONAL COMMENTS** 
 * Use the `stm32f7xx_hal.h` library for DAC interfacing. 
