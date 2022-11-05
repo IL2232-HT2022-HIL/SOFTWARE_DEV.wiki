@@ -10,6 +10,7 @@
 | `HiL_controller_send_message`             | communication management   | _HiL_controller(.c/.h)_   |
 | `HiL_controller_copy_array`               | retrieve array instruction | _HiL_controller(.c/.h)_   |
 | **HiL_gateway**                           |                            |                           |
+| `HiL_gateway_get_message`                 | instruction locator        | _HiL_gateway(.c/.h)_      | 
 
 
 # 🔍 Detailed Function Description
@@ -75,7 +76,7 @@ This function get the latest instruction that is sent to the HiL-board, and pars
 
 **REQUIREMENTS**
 * Uses switch statement for instruction parsing with `HiL_config.h` define encodings
-
+* If a certain instructions is not supported, this should be sent back to the HiL_board 
 
 **SPECIFIED INPUTS** <br>
 None
@@ -84,7 +85,49 @@ None
 None
 
 **ADDITIONAL COMMENTS** 
-* Use the `stm32f7xx_hal.h` library for DAC interfacing. 
+None
 
 </details>
+
+
+
+
+
+
+
+## HiL_gateway(.c/.h)
+
+
+<details> 
+<summary>
+
+### `HiL_gateway_get_message`
+
+</summary>
+
+> Location: _HiL_gateway(.c/.h)_
+
+```c
+void HiL_gateway_get_message();
+```
+**DESCRIPTION** <br>
+blank
+
+**REQUIREMENTS**
+* blank
+
+**SPECIFIED INPUTS** <br>
+None
+
+**SPECIFIED OUTPUT** <br>
+None
+
+**ADDITIONAL COMMENTS** <br>
+None
+
+</details>
+
+
+
+
 
