@@ -84,10 +84,12 @@ returns an integer as a status indicator of the change request <br>
 int HiL_mcu_commands_binary_action (int binary_object, int desired_state);
 ```
 **DESCRIPTION** <br>
-to be filled.
+This function is used to modify the states of the binary peripherals in the system. It could either be switches or buttons. 
+The main functionality of this function is the use of the `stm32f7xx_hal.h` and the `HiL_config.h` file in order to call the correct HAL_WritePin command. 
 
 **REQUIREMENTS**
 * Need the HAL_library: `stm32f7xx_hal.h`
+* Need the `HiL_config.h` file
 
 **SPECIFIED INPUTS** <br>
 ```c
@@ -110,7 +112,8 @@ returns an integer as a status indicator of the change request <br>
 ```
 
 **ADDITIONAL COMMENTS** <br>
-None. 
+It is important that the HiL_config.h file is properly followed in order to interact with the correct switches and buttons. 
+The naming of the switches in code should be the same as the pin naming found in the stm32 .ioc project file. 
 
 
 </details>
