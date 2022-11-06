@@ -1,21 +1,31 @@
 # 📖 Summary of Functions
 
 **The following functions exists as of today:** 
-|  `Function Name`                          | **Function Use**           | _**Location**_            | 
-|-------------------------------------------|----------------------------|---------------------------|
-| **HiL_mcu_commands**                      |                            |                           |
-| `HiL_mcu_commands_potentiometer_emulator` | Potentiometer Emulation    | _HiL_mcu_commands(.c/.h)_ |
-| **HiL_controller**                        |                            |                           |
-| `HiL_controller_read_message`             | communication management   | _HiL_controller(.c/.h)_   |
-| `HiL_controller_send_message`             | communication management   | _HiL_controller(.c/.h)_   |
-| `HiL_controller_copy_array`               | retrieve array instruction | _HiL_controller(.c/.h)_   |
-| **HiL_gateway**                           |                            |                           |
-| `HiL_gateway_get_message`                 | instruction locator        | _HiL_gateway(.c/.h)_      | 
+|  `Function Name`                          | **Function Use**                | _**Location**_            | 
+|-------------------------------------------|---------------------------------|---------------------------|
+| **HiL_mcu_commands**                      |                                 |                           |
+| `HiL_mcu_commands_potentiometer_emulator` | Potentiometer Emulation         | _HiL_mcu_commands(.c/.h)_ |
+| `HiL_mcu_commands_binary_action`          | Control of binary object states | _HiL_mcu_commands(.c/.h)_ |
+| **HiL_controller**                        |                                 |                           |
+| `HiL_controller_read_message`             | Communication management        | _HiL_controller(.c/.h)_   |
+| `HiL_controller_send_message`             | Communication management        | _HiL_controller(.c/.h)_   |
+| `HiL_controller_copy_array`               | Retrieve array instruction      | _HiL_controller(.c/.h)_   |
+| **HiL_gateway**                           |                                 |                           |
+| `HiL_gateway_get_message`                 | Message locator                 | _HiL_gateway(.c/.h)_      |
+| `HiL_gateway_transmit_message`            | HiL-server message transmission | _HiL_gateway(.c/.h)_      |
 
 
 # 🔍 Detailed Function Description
 
+
+
+
 ## HiL_mcu_commands(.c/.h)
+
+
+
+
+
 
 <details> 
 <summary>
@@ -57,6 +67,56 @@ returns an integer as a status indicator of the change request <br>
 
 </details>
 
+
+
+
+
+
+
+
+
+<details> 
+<summary>
+
+### `HiL_mcu_commands_binary_action` (Switch/Button control)
+
+</summary>
+
+> Location: _HiL_mcu_commands(.c/.h)_
+
+```c
+int HiL_mcu_commands_binary_action (int object, int action);
+```
+**DESCRIPTION** <br>
+
+**REQUIREMENTS**
+* Need the HAL_library: `stm32f7xx_hal.h`
+
+**SPECIFIED INPUTS** <br>
+```c
+int object
+```
+usage : tells function what object state that shall be modified
+
+```c
+int action
+```
+usage : tells function what the desired state of the object is
+
+**SPECIFIED OUTPUT** <br>
+returns an integer as a status indicator of the change request <br>
+```
+ 0: Request successful
+-1: Request out of bounds (not 0-100)
+-2: Any other error (may be updated in the future)  
+```
+
+**ADDITIONAL COMMENTS** 
+* Use the `stm32f7xx_hal.h` library for DAC interfacing. 
+
+</details>
+
+
 ## HiL_controller(.c/.h)
 
 <details> 
@@ -84,7 +144,7 @@ None
 **SPECIFIED OUTPUT** <br>
 None
 
-**ADDITIONAL COMMENTS** 
+**ADDITIONAL COMMENTS** <br>
 None
 
 </details>
@@ -132,14 +192,14 @@ None
 <details> 
 <summary>
 
-### `HiL_gateway_send_message`
+### `HiL_gateway_transmit_message`
 
 </summary>
 
 > Location: _HiL_gateway(.c/.h)_
 
 ```c
-void HiL_gateway_send_message();
+void HiL_gateway_transmit_message();
 ```
 **DESCRIPTION** <br>
 blank
