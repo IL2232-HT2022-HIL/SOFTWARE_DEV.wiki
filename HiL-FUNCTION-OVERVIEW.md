@@ -57,9 +57,9 @@ usage : Desired output voltage (in percent)
 **SPECIFIED OUTPUT** <br>
 returns an integer as a status indicator of the change request <br>
 ```
- 0: Request successful
--1: Request out of bounds (not 0-100)
--2: Any other error (may be updated in the future)  
+0: Request successful
+1: Non-specified error
+2: Request out of bounds (not 0-100)
 ```
 
 **ADDITIONAL COMMENTS** 
@@ -85,7 +85,7 @@ returns an integer as a status indicator of the change request <br>
 > Location: _HiL_mcu_commands(.c/.h)_
 
 ```c
-int HiL_mcu_commands_binary_action (int object, int action);
+int HiL_mcu_commands_binary_action (int object, int desired_state);
 ```
 **DESCRIPTION** <br>
 
@@ -99,7 +99,7 @@ int object
 usage : tells function what object state that shall be modified
 
 ```c
-int action
+int desired_state
 ```
 usage : tells function what the desired state of the object is
 
@@ -107,8 +107,9 @@ usage : tells function what the desired state of the object is
 returns an integer as a status indicator of the change request <br>
 ```
  0: Request successful
--1: Request out of bounds (not 0-100)
--2: Any other error (may be updated in the future)  
+ 1: Non-specified error
+ 2: Object not supported
+ 3: Desired state is not 1 (ON) or 0 (OFF)
 ```
 
 **ADDITIONAL COMMENTS** 
