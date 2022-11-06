@@ -81,7 +81,7 @@ returns an integer as a status indicator of the change request <br>
 > Location: _HiL_mcu_commands(.c/.h)_
 
 ```c
-int HiL_mcu_commands_binary_action (int object, int desired_state);
+int HiL_mcu_commands_binary_action (int binary_object, int desired_state);
 ```
 **DESCRIPTION** <br>
 to be filled.
@@ -91,20 +91,27 @@ to be filled.
 
 **SPECIFIED INPUTS** <br>
 ```c
-int desired_output_voltage
+int binary_object
 ```
-usage : Desired output voltage (in percent) 
+usage : contain the information of what switch or button that shall be modified.
+```c
+int desired_state
+```
+usage : specifies the desired state. <br>
+1: ON, 0: OFF. 
 
 **SPECIFIED OUTPUT** <br>
 returns an integer as a status indicator of the change request <br>
 ```
 0: Request successful
 1: Non-specified error
-2: Request out of bounds (not 0-100)
+2: Object not supported
+3: Non-valid desired state
 ```
 
-**ADDITIONAL COMMENTS** 
-* Use the `stm32f7xx_hal.h` library for DAC interfacing. 
+**ADDITIONAL COMMENTS** <br>
+None. 
+
 
 </details>
 
@@ -154,7 +161,7 @@ returns an integer as a status indicator of the change request <br>
 ```
 
 **ADDITIONAL COMMENTS** 
-* Use the `stm32f7xx_hal.h` library for DAC interfacing. 
+* The function relies on the `HiL_task_SHT20_emulator` task.
 
 </details>
 
