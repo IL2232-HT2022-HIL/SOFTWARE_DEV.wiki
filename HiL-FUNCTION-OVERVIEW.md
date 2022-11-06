@@ -161,7 +161,7 @@ returns an integer as a status indicator of the change request <br>
 ```
 
 **ADDITIONAL COMMENTS** 
-* The function relies on the `HiL_task_SHT20_emulator` task.
+* The function relies on the [`HiL_task_SHT20_emulator`](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/wiki/HiL-TASK-OVERVIEW#hil_task_sht20_emulator-temperature--humidity-emulation) task.
 
 </details>
 
