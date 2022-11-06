@@ -1,5 +1,5 @@
 # 📖 Summary of Functions
-SHT20
+
 **The following functions exists as of today:** 
 |  `Function Name`                          | **Function Use**                | _**Location**_            | **Status**              |
 |-------------------------------------------|---------------------------------|---------------------------|---------------------------|
