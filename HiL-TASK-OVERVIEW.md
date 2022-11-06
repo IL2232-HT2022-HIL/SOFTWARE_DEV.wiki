@@ -59,7 +59,7 @@ In order to stimulate the HiL-board outputs and receive data from the board, a c
 
 ## `HiL_task_server_controller` (Message Management) 
 
-## `HiL_SHT20_emulator` (Temperature & Humidity Emulation)
+## `HiL_task_SHT20_emulator` (Temperature & Humidity Emulation)
 
 **DESCRIPTION** <br>
 We need to emulate the temperature and humidity of the physical sensor.
@@ -73,7 +73,7 @@ It is expected that this sensor does not receive any messages, and instead just 
 OUTPUTS: 
 Unclear at this point. 
 
-## `HiL_74HC595D_emulator` (Shift Register Emulation)
+## `HiL_task_74HC595D_emulator` (Shift Register Emulation)
 DESCRIPTION:
 We need to emulate the shift register on the adapter board.
 
