@@ -1,11 +1,12 @@
 # 📖 Summary of Functions
-
+SHT20
 **The following functions exists as of today:** 
 |  `Function Name`                          | **Function Use**                | _**Location**_            | 
 |-------------------------------------------|---------------------------------|---------------------------|
 | **HiL_mcu_commands**                      |                                 |                           |
 | `HiL_mcu_commands_potentiometer_emulator` | Potentiometer Emulation         | _HiL_mcu_commands(.c/.h)_ |
 | `HiL_mcu_commands_binary_action`          | Control of binary object states | _HiL_mcu_commands(.c/.h)_ |
+| `HiL_mcu_commands_SHT20_control`          | Emulated sensor output control  | _HiL_mcu_commands(.c/.h)_ |
 | **HiL_controller**                        |                                 |                           |
 | `HiL_controller_read_message`             | Communication management        | _HiL_controller(.c/.h)_   |
 | `HiL_controller_send_message`             | Communication management        | _HiL_controller(.c/.h)_   |
@@ -16,7 +17,6 @@
 
 
 # 🔍 Detailed Function Description
-
 
 
 
@@ -71,14 +71,10 @@ returns an integer as a status indicator of the change request <br>
 
 
 
-
-
-
-
 <details> 
 <summary>
 
-### `HiL_mcu_commands_binary_action` (Switch/Button control)
+### `HiL_mcu_commands_binary_action` (Switch/Button state control)
 
 </summary>
 
@@ -88,34 +84,86 @@ returns an integer as a status indicator of the change request <br>
 int HiL_mcu_commands_binary_action (int object, int desired_state);
 ```
 **DESCRIPTION** <br>
+to be filled.
 
 **REQUIREMENTS**
 * Need the HAL_library: `stm32f7xx_hal.h`
 
 **SPECIFIED INPUTS** <br>
 ```c
-int object
+int desired_output_voltage
 ```
-usage : tells function what object state that shall be modified
-
-```c
-int desired_state
-```
-usage : tells function what the desired state of the object is
+usage : Desired output voltage (in percent) 
 
 **SPECIFIED OUTPUT** <br>
 returns an integer as a status indicator of the change request <br>
 ```
- 0: Request successful
- 1: Non-specified error
- 2: Object not supported
- 3: Desired state is not 1 (ON) or 0 (OFF)
+0: Request successful
+1: Non-specified error
+2: Request out of bounds (not 0-100)
 ```
 
 **ADDITIONAL COMMENTS** 
 * Use the `stm32f7xx_hal.h` library for DAC interfacing. 
 
 </details>
+
+
+
+
+
+
+<details> 
+<summary>
+
+### `HiL_mcu_commands_SHT20_control` (Temperature/Humidity emulation control)
+
+</summary>
+
+> Location: _HiL_mcu_commands(.c/.h)_
+
+```c
+int HiL_mcu_commands_SHT20_control (int state_selection, int desired_state_value);
+```
+**DESCRIPTION** <br>
+
+**REQUIREMENTS**
+* Use of task
+
+**SPECIFIED INPUTS** <br>
+```c
+int state_selection
+```
+usage: <br>
+Either selects humidity or temperature to be changed. <br>
+0: humidity, 1: temperature.
+
+
+```c
+int desired_state_value
+```
+usage : placeholder for the desired emulated value. 
+
+**SPECIFIED OUTPUT** <br>
+returns an integer as a status indicator of the change request <br>
+```
+ 0: Request successful
+ 1: Non-specified error
+ 2: Incorrect choice of state (not 0 or 1)
+ 3: Desired state out-of-bounds for sensor values
+```
+
+**ADDITIONAL COMMENTS** 
+* Use the `stm32f7xx_hal.h` library for DAC interfacing. 
+
+</details>
+
+
+
+
+
+
+
 
 
 ## HiL_controller(.c/.h)
