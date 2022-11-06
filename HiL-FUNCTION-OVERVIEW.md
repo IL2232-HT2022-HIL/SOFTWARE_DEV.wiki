@@ -129,5 +129,33 @@ None
 
 
 
+<details> 
+<summary>
+
+### `HiL_gateway_send_message`
+
+</summary>
+
+> Location: _HiL_gateway(.c/.h)_
+
+```c
+void HiL_gateway_send_message();
+```
+**DESCRIPTION** <br>
+blank
+
+**REQUIREMENTS**
+* blank
+
+**SPECIFIED INPUTS** <br>
+None
+
+**SPECIFIED OUTPUT** <br>
+None
+
+**ADDITIONAL COMMENTS** <br>
+None
+
+</details>
 
 
