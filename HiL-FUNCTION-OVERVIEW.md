@@ -21,6 +21,10 @@
 
 
 ## HiL_mcu_commands(.c/.h)
+Includes:<br>
+`"main.h"`
+`"HiL_config.h"`
+`<stdio.h>`
 
 
 
@@ -177,6 +181,12 @@ returns an integer as a status indicator of the change request <br>
 
 
 ## HiL_controller(.c/.h)
+Includes: <br>
+`"main.h"`
+`"HiL_config.h"`
+`<stdio.h>`
+`"HiL_gateway.h"`
+`"HiL_mcu_commands.h"`
 
 <details> 
 <summary>
@@ -215,7 +225,10 @@ None
 
 
 ## HiL_gateway(.c/.h)
-
+Includes:<br>
+`"main.h"`
+`"HiL_config.h"`
+`<stdio.h>`
 
 <details> 
 <summary>
