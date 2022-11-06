@@ -40,7 +40,15 @@ This task is a "nice to have", and may be implemented if time allows it.
 
 # 🔍 Detailed Task Description 
 
+<details> <summary>
+
+
 ## `HiL_task_server_gateway` (Server Management)
+
+
+</summary>
+
+
 
 **TASK PARAMETERS** <br>
 Task Period: <br>
@@ -57,9 +65,27 @@ In order to stimulate the HiL-board outputs and receive data from the board, a c
 8-bit UART via the ST-link FROM the HiL-board
 
 
+
+
+</details>
+
+
+<details> <summary>
+
 ## `HiL_task_server_controller` (Message Management) 
 
+</summary>
+
+</details> 
+
+
+
+<details> <summary>
+
 ## `HiL_task_SHT20_emulator` (Temperature & Humidity Emulation)
+
+</summary>
+
 
 **DESCRIPTION** <br>
 We need to emulate the temperature and humidity of the physical sensor.
@@ -73,7 +99,17 @@ It is expected that this sensor does not receive any messages, and instead just 
 OUTPUTS: 
 Unclear at this point. 
 
+</details> 
+
+
+
+<details> <summary>
+
 ## `HiL_task_74HC595D_emulator` (Shift Register Emulation)
+
+</summary>
+
+
 DESCRIPTION:
 We need to emulate the shift register on the adapter board.
 
@@ -87,6 +123,7 @@ None
 
 
 
+</details> 
 
 
 
