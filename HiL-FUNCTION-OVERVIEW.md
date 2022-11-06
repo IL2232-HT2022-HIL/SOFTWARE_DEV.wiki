@@ -232,7 +232,7 @@ None
 void HiL_controller_send_message();
 ```
 **DESCRIPTION** <br>
-None
+Once the `HiL_controller_read_input` function has identified that information is requested from the board to the server client, this function handle the encoding of the message. Later the `HiL_gateway_transmit_message` function interfaces with the communication link back to the client. 
 
 **REQUIREMENTS** <br>
 None
