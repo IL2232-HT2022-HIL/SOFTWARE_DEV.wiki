@@ -219,6 +219,34 @@ None
 </details>
 
 
+<details> 
+<summary>
+
+### `HiL_controller_send_message`
+
+</summary>
+
+> Location: _HiL_controller(.c/.h)_
+
+```c
+void HiL_controller_send_message();
+```
+**DESCRIPTION** <br>
+None
+
+**REQUIREMENTS** <br>
+None
+
+**SPECIFIED INPUTS** <br>
+None
+
+**SPECIFIED OUTPUT** <br>
+None
+
+**ADDITIONAL COMMENTS** <br>
+None
+
+</details>
 
 
 
@@ -240,19 +268,21 @@ Includes:<br>
 > Location: _HiL_gateway(.c/.h)_
 
 ```c
-void HiL_gateway_get_message();
+int* HiL_gateway_get_message();
 ```
 **DESCRIPTION** <br>
-blank
+The function will make sure that the caller of the function get the next message in the gateway_receive_buffer, independent of what communication strategy is used. 
 
 **REQUIREMENTS**
-* blank
+* Integration with the gateway_recieve_buffer array that will contain messages for the `HiL_controller_read_message` fucntion. 
+* If no message available, a agreed upon strategy should be in place to handle this issue. 
 
 **SPECIFIED INPUTS** <br>
 None
 
 **SPECIFIED OUTPUT** <br>
-None
+Returns an int pointer that supply the caller to an array element from where the next message should be read. <br>
+If no additional message is available, the function shall return the NULL-pointer.
 
 **ADDITIONAL COMMENTS** <br>
 None
