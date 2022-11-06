@@ -1,7 +1,7 @@
 # 📖 Summary of Functions
 SHT20
 **The following functions exists as of today:** 
-|  `Function Name`                          | **Function Use**                | _**Location**_            | _**Status**_              |
+|  `Function Name`                          | **Function Use**                | _**Location**_            | **Status**              |
 |-------------------------------------------|---------------------------------|---------------------------|---------------------------|
 | **HiL_mcu_commands**                      |                                 |                           |                           |
 | `HiL_mcu_commands_potentiometer_emulator` | Potentiometer Emulation         | _HiL_mcu_commands(.c/.h)_ | 🏗️ Under Construction      |
