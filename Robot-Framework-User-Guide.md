@@ -57,3 +57,14 @@ Only accept THREE arguments: "TEMP_SENSOR", "to", [An integer].
 
 **EXAMPLES** <br>
 `set_temp | TEMP_SENSOR to 35`
+
+
+## `set_humi`
+
+**DESCRIPTION** <br>
+Instruction to set the humidity on the humidity sensor to a certain percentage.<br>
+Default unit: percentage (%).<br>
+Only accept THREE arguments: "HUMI_SENSOR", "to", [An integer].
+
+**EXAMPLES** <br>
+`set_humi | HUMI_SENSOR to 44.5`
