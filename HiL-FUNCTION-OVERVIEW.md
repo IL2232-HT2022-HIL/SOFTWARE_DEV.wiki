@@ -6,6 +6,7 @@
 | **HiL_mcu_commands**                      |                                 |                           |                           |
 | `HiL_mcu_commands_potentiometer_emulator` | Potentiometer Emulation         | _HiL_mcu_commands(.c/.h)_ | 🏗️ Under Construction      |
 | `HiL_mcu_commands_binary_action`          | Control of binary object states | _HiL_mcu_commands(.c/.h)_ | 🏗️ Under Construction      |
+| `HiL_mcu_commands_binary_status`          | Gets status from object states  | _HiL_mcu_commands(.c/.h)_ | 🏗️ Under Construction      |
 | `HiL_mcu_commands_SHT20_control`          | Emulated sensor output control  | _HiL_mcu_commands(.c/.h)_ | 💤 Awaiting Implementation |
 | **HiL_controller**                        |                                 |                           |                           |
 | `HiL_controller_read_message`             | Communication management        | _HiL_controller(.c/.h)_   | 🏗️ Under Construction      |
@@ -123,6 +124,42 @@ The naming of the switches in code should be the same as the pin naming found in
 </details>
 
 
+
+<details> 
+<summary>
+
+### `HiL_mcu_commands_binary_status` (Switch/Button state status)
+
+</summary>
+
+> Location: _HiL_mcu_commands(.c/.h)_
+
+```c
+int HiL_mcu_commands_binary_status (int binary_object);
+```
+**DESCRIPTION** <br>
+TO BE FILLED
+
+
+**REQUIREMENTS**
+* Need the HAL_library: `stm32f7xx_hal.h`
+* Need the `HiL_config.h` file
+
+**SPECIFIED INPUTS** <br>
+```c
+int binary_object
+```
+usage : contain the information of what switch or button that shall be modified.
+
+**SPECIFIED OUTPUT** <br>
+TO BE FILLED
+
+**ADDITIONAL COMMENTS** <br>
+It is important that the HiL_config.h file is properly followed in order to interact with the correct switches and buttons. 
+The naming of the switches in code should be the same as the pin naming found in the stm32 .ioc project file. 
+
+
+</details>
 
 
 
