@@ -41,6 +41,7 @@ Only accept FOUR arguments: [BINARY_OBJECT], "for", [An integer], [TIME_UNITS].
 
 **DESCRIPTION** <br>
 Instruction to tune the potentiometer to a certain voltage value.<br>
+Default unit: V.<br>
 Only accept THREE arguments: "POT", "to", [An integer].
 
 **EXAMPLES** <br>
