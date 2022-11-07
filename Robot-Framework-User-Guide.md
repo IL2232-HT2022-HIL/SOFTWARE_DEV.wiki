@@ -46,3 +46,14 @@ Only accept THREE arguments: "POT", "to", [An integer].
 
 **EXAMPLES** <br>
 `tune | POT to 1.5`
+
+
+## `set_temp`
+
+**DESCRIPTION** <br>
+Instruction to set the temperature on the temperature sensor to a certain Celsius degree.<br>
+Default unit: Celsius degree.<br>
+Only accept THREE arguments: "TEMP_SENSOR", "to", [An integer].
+
+**EXAMPLES** <br>
+`set_temp | TEMP_SENSOR to 35`
