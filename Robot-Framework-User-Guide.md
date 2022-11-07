@@ -35,3 +35,13 @@ Only accept FOUR arguments: [BINARY_OBJECT], "for", [An integer], [TIME_UNITS].
 
 **EXAMPLES** <br>
 `push | button3_B for 3 seconds`
+
+
+## `tune`
+
+**DESCRIPTION** <br>
+Instruction to tune the potentiometer to a certain voltage value.<br>
+Only accept THREE arguments: "POT", "to", [An integer].
+
+**EXAMPLES** <br>
+`tune | POT to 1.5`
