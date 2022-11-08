@@ -9,7 +9,9 @@ the communication will be in a form that is by default supported by both C and P
 
 In order to make the communication easily readable for humans, without having to send strings over the communication link, a set of defines found in the _HiL_config.h_ file is established to encode numbers into actual keywords. The idea is that it is desired to handle the parsing of the message in C as if we dealt with strings, but we represent every keyword by an integer instead without losing any readability. From a user perspective, the parsing will look no different compared to using dictionaries since the defined values are replaced in compile time. The only important part is that all messages agree with the defined communication strategy found on this page and that the client side and server side have the same integer selected for every keyword. This can easily be established if a script is developed that auto-generates the __HiL_config.h__ file based on the `HiL_client_config` file. This feature does not exists today, so the developer will have to make sure the config files matches manually.  
 
-The size of a transmitted integer array is as of today 2-4 integers long. What is common for every Client transmission is that the message is composed of three main parts: <br>
+The size of a transmitted integer array is as of today 2-4 integers long. What is common for every Client transmission is that the message is composed of three main parts:
+
+
 `The request:` <br>
 Specifies what kind of action should be taken. It could either be that a certain switch should be actuated or that certain information is wanted from the board. 
 
@@ -40,11 +42,57 @@ and sent as
 The Client is in full control of the messages sent back and forth between the client and server (HiL_board). Every transaction start with a request from the client, IE the computer python client with robot framework as the request source. 
 
 The general strategy for the messages are as following: <br>
-* One message only control one feature of the HiL_board (not multiple buttons at the time for example.
+* One message only control one feature of the HiL_board (not multiple buttons at the time for example). If a user want to engage several buttons at once, this feature has to be abstracted in the python client code.
 * Every message to the HiL_board result in a reply (with request information or status of request).
 * If no reply received, something went wrong and the test is failed.
+* Every keyword or value is 1 Byte in size
 
 ## Message Transaction Definitions
+
+### **`Normal HiL_board peripheral value change`**
+
+**DESCRIPTION** <br>
+This message type is used when a value of a peripheral that the HiL_board controls is going to be changed.
+This can be things like button states, emulated sensor values or initiation of certain functions. 
+
+**TRANSMITTED MESSAGE STRUCURE** <br>
+`To_be_transmitted = [ REQUEST, OBJECT, ACTION1, ACTION2* ]` <br>
+_* ACTION2 might be omitted depending on type of object the message handles_
+
+SUPPORTED REQUEST KEYWORDS:<br>
+`CONTROLLER_GET`     -> Gets wanted information information from the board <br>
+`CONTROLLER_ACTUATE` -> Control of binary peripherals <br>
+
+**RECIEVED MESSAGE STRUCTURE** <br>
+`To_be_recieved = [ VALUE1, VALUE2* ]` <br>
+_* VALUE2 might be omitted depending on type of object the message handles._ <br>
+In case VALUE2 is used, it will be combined with VALUE1 to form a 16-bit number. In this case, VALUE1 is the lower part of the 16-bit number. In other words: 
+> Combined_16_bit_value = (VALUE2 << 8) + VALUE1
+
+
+
+### **`Normal HiL_board peripheral value receive request`**
+
+**DESCRIPTION** <br>
+This message type is used when a value of a peripheral that the HiL_board controls is going to be read back to the client.
+This can be things like button states or outputs from the MCU board that is required to assure a specific test can be verified. 
+
+**TRANSMITTED MESSAGE STRUCURE** <br>
+`To_be_transmitted = [ CONTROLLER_REQUEST, CONTROLLER_GET_GROUP, CONTROLLER_GET_OBJECT]` <br>
+note: CONTROLLER_REQUEST = CONTROLLER_GET
+
+SUPPORTED CONTROLLER_GET_GROUP KEYWORDS:<br>
+`CONTROLLER_BINARY`     -> Gets wanted information information from the board <br>
+
+
+**RECIEVED MESSAGE STRUCTURE** <br>
+`To_be_recieved = [ VALUE1, VALUE2* ]` <br>
+_* VALUE2 might be omitted depending on type of object the message handles._ <br>
+In case VALUE2 is used, it will be combined with VALUE1 to form a 16-bit number. In this case, VALUE1 is the lower part of the 16-bit number. In other words: 
+> Combined_16_bit_value = (VALUE2 << 8) + VALUE1
+
+
+
 
 
 
@@ -54,13 +102,12 @@ The general strategy for the messages are as following: <br>
 
 
 
-# Supported communication as of today: 
+# Summary of supported communication as of today: 
 
-Messages sent from the HiL-board server: <br>
-[ VALUE1, VALUE2 ]
+| **Message Type**         | **Structure**                                                                      |
+|--------------------------|------------------------------------------------------------------------------------|
+| HiL_server reply         | [VALUE1, VALUE2*]                                                                  |
+| peripheral value change  | [ CONTROLLER_REQUEST, CONTROLLER_OBJECT, CONTROLLER_ACTION1, CONTROLLER_ACTION2* ] |
+| peripheral value request | [ CONTROLLER_REQUEST, CONTROLLER_GET_GROUP, CONTROLLER_GET_OBJECT]                 | 
 
-For sending data: <br>
-[ REQUEST, OBJECT, ACTION1, ACTION2 ]
 
-For requesting data: <br>
-[REQUEST, OBJECT_GROUP, OBJECT ]
