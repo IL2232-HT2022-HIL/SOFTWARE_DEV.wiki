@@ -22,7 +22,7 @@ Specifies the actual peripheral or other object that the requested interaction c
 This keyword specifies the actual action that is requested. It could be the requested state of the selected switch or contain the specified value that an emulated sensor should output. Depending on the selected object, the action can be sent as 2 integers to handle situations where 16-bit values are required, for example when a 12-bit DAC value has to be specified. 
 
 
-Independent of the message, the first index of the array will be sent first. In the case for a client transmission to change a peripheral state, the the general input structure would be something like the the following: <br />
+Independent of the message, the first index of the array will be sent first. In the case for a client transmission to change a peripheral state, the general input structure would be something like the following: <br />
 `input_array = [REQUEST, OBJECT, ACTION1, ACTION2*]`
 
 
