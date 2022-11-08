@@ -27,15 +27,14 @@ Independent of the message, the first index of the array will be sent first. In 
 
 
 
-To give a dummy example, that is not related to the actual code, something like this could be sent:
+**To give a dummy example, that is not related to the actual code, something like this could be sent:**
 
 If a user would want to turn on a led, the message composed by keywords found in the __HiL_config.h_ files could be:<br />
 `actuate_SW5_ON` <br>
 with the encoding, it could be translated into: <br>
 `[0,5,1]` <br>
-
-and sent as 
-0 -> 5 -> 1
+and sent as: <br>
+`0 -> 5 -> 1`
 
 # 💬 Message Transactions
 
@@ -57,11 +56,11 @@ This can be things like button states, emulated sensor values or initiation of c
 
 **TRANSMITTED MESSAGE STRUCURE** <br>
 `To_be_transmitted = [ CONTROLLER_REQUEST, CONTROLLER_OBJECT, CONTROLLER_ACTION1, CONTROLLER_ACTION2* ]` <br>
-_* CONTROLLER_ACTION2 might be omitted depending on type of object the message handles_
+_* CONTROLLER_ACTION2 might be omitted depending on type of object the message handles._
 
-Supported `CONTROLLER_REQUEST` keywords<br>
-`CONTROLLER_GET`     -> Gets wanted information information from the board <br>
-`CONTROLLER_ACTUATE` -> Control of binary peripherals <br>
+Supported `CONTROLLER_REQUEST` keywords: <br>
+`CONTROLLER_GET`     -> Gets wanted information information from the board. <br>
+`CONTROLLER_ACTUATE` -> Control of binary peripherals. <br>
 
 **RECIEVED MESSAGE STRUCTURE** <br>
 `To_be_recieved = [ VALUE1, VALUE2* ]` <br>
@@ -78,10 +77,10 @@ This can be things like button states or outputs from the MCU board that is requ
 
 **TRANSMITTED MESSAGE STRUCURE** <br>
 `To_be_transmitted = [ CONTROLLER_REQUEST, CONTROLLER_GET_GROUP, CONTROLLER_GET_OBJECT]` <br>
-note: CONTROLLER_REQUEST = CONTROLLER_GET
+note: CONTROLLER_REQUEST = CONTROLLER_GET.
 
-SUPPORTED CONTROLLER_GET_GROUP KEYWORDS:<br>
-`CONTROLLER_BINARY` -> Gets wanted information information from the board <br>
+Supported `CONTROLLER_GET_GROUP` keywords:<br>
+`CONTROLLER_BINARY` -> Gets wanted information information from the board. <br>
 
 
 **RECIEVED MESSAGE STRUCTURE** <br>
