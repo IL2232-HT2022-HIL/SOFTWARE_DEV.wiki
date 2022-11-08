@@ -70,7 +70,6 @@ In case VALUE2 is used, it will be combined with VALUE1 to form a 16-bit number.
 > Combined_16_bit_value = (VALUE2 << 8) + VALUE1
 
 
-
 ### **`Normal HiL_board peripheral value receive request`**
 
 **DESCRIPTION** <br>
@@ -98,6 +97,8 @@ In case VALUE2 is used, it will be combined with VALUE1 to form a 16-bit number.
 
 ## Examples of Transaction flow 
 
+
+TO BE FILLED :)
 
 
 
