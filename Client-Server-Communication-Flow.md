@@ -35,7 +35,7 @@ with the encoding, it could be translated into: <br>
 and sent as 
 0 -> 5 -> 1
 
-## 💬 Message Transactions
+# 💬 Message Transactions
 
 The Client is in full control of the messages sent back and forth between the client and server (HiL_board). Every transaction start with a request from the client, IE the computer python client with robot framework as the request source. 
 
@@ -44,6 +44,11 @@ The general strategy for the messages are as following: <br>
 * Every message to the HiL_board result in a reply (with request information or status of request).
 * If no reply received, something went wrong and the test is failed.
 
+## Message Transaction Definitions
+
+
+
+## Examples of Transaction flow 
 
 
 
