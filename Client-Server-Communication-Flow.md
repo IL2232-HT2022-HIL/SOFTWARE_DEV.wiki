@@ -59,8 +59,8 @@ This can be things like button states, emulated sensor values or initiation of c
 _* CONTROLLER_ACTION2 might be omitted depending on type of object the message handles._
 
 Supported `CONTROLLER_REQUEST` keywords: <br>
-`CONTROLLER_GET`     -> Gets wanted information information from the board. <br>
-`CONTROLLER_ACTUATE` -> Control of binary peripherals. <br>
+`CONTROLLER_REQUEST_GET`     -> Gets wanted information information from the board. <br>
+`CONTROLLER_REQUEST_ACTUATE` -> Control of binary peripherals. <br>
 
 **RECIEVED MESSAGE STRUCTURE** <br>
 `To_be_recieved = [ VALUE1, VALUE2* ]` <br>
@@ -80,7 +80,7 @@ This can be things like button states or outputs from the MCU board that is requ
 note: CONTROLLER_REQUEST = CONTROLLER_GET.
 
 Supported `CONTROLLER_GET_GROUP` keywords:<br>
-`CONTROLLER_BINARY` -> Gets wanted information information from the board. <br>
+`CONTROLLER_GET_GROUP_BINARY` -> Gets wanted information information from the board. <br>
 
 
 **RECIEVED MESSAGE STRUCTURE** <br>
