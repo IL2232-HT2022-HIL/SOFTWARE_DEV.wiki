@@ -46,7 +46,7 @@ The general strategy for the messages are as following: <br>
 * If no reply received, something went wrong and the test is failed.
 * Every keyword or value is 1 Byte in size
 
-## Message Transaction Definitions
+## 🔖 Message Transaction Definitions
 
 ### **`Normal HiL_board peripheral value change`**
 
@@ -94,7 +94,7 @@ In case VALUE2 is used, it will be combined with VALUE1 to form a 16-bit number.
 
 
 
-## Examples of Transaction flow 
+## ❔ Examples of Transaction flow 
 
 
 TO BE FILLED :)
@@ -102,12 +102,15 @@ TO BE FILLED :)
 
 
 
-# Summary of supported communication as of today: 
+# 🗒️  Summary of supported communication as of today: 
 
 | **Message Type**         | **Structure**                                                                      |
 |--------------------------|------------------------------------------------------------------------------------|
 | HiL_server reply         | [VALUE1, VALUE2*]                                                                  |
 | peripheral value change  | [ CONTROLLER_REQUEST, CONTROLLER_OBJECT, CONTROLLER_ACTION1, CONTROLLER_ACTION2* ] |
 | peripheral value request | [ CONTROLLER_REQUEST, CONTROLLER_GET_GROUP, CONTROLLER_GET_OBJECT]                 | 
+
+
+# 🔑  Table of supported keywords:
 
 
