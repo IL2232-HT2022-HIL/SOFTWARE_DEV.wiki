@@ -4,13 +4,13 @@
 |  `Function Name`                          | **Function Use**                | _**Location**_                | **Status**                |
 |-------------------------------------------|---------------------------------|-------------------------------|---------------------------|
 | **RobotFrameworkLib.py**                  |                                 |                               |                           |
-| **`run_status`**                          | board diagnostics               | _RobotFrameworkLib.py_        |                           |
-| **`turn_on`**                             | turn on instruction             | _RobotFrameworkLib.py_        |                           |
-| **`turn_off`**                            | turn off instruction            | _RobotFrameworkLib.py_        |                           |
-| **`push`**                                | push instruction                | _RobotFrameworkLib.py_        |                           |
-| **`tune`**                                | tune instruction                | _RobotFrameworkLib.py_        |                           |
-| **`set_temp`**                            | set temperature instruction     | _RobotFrameworkLib.py_        |                           |
-| **`set_humi`**                            | set humidity instruction        | _RobotFrameworkLib.py_        |                           |
+| **`run_status`**                          | board diagnostics               | _RobotFrameworkLib.py_        |  ✅ Functional            |
+| **`turn_on`**                             | turn on instruction             | _RobotFrameworkLib.py_        |  ✅ Functional            |
+| **`turn_off`**                            | turn off instruction            | _RobotFrameworkLib.py_        |  ✅ Functional            |
+| **`push`**                                | push instruction                | _RobotFrameworkLib.py_        |  ✅ Functional            |
+| **`tune`**                                | tune instruction                | _RobotFrameworkLib.py_        |  ✅ Functional            |
+| **`set_temp`**                            | set temperature instruction     | _RobotFrameworkLib.py_        |  ✅ Functional            |
+| **`set_humi`**                            | set humidity instruction        | _RobotFrameworkLib.py_        |  ✅ Functional            |
 | **HiL_client.py**                         |                                 |                               |                           |
 | **`HiL_client_turn_on_instruction`**      | turns on binary object          | _HiL_client.py_               |                           |
 | **`HiL_client_turn_off_instruction`**     | turns off binary object         | _HiL_client.py_               |                           |
