@@ -1,11 +1,15 @@
 # 📖 Summary of Functions
 
 **The following functions exists as of today:** 
-|  `Function Name`                          | **Function Use**                | _**Location**_            | **Status**                |
-|-------------------------------------------|---------------------------------|---------------------------|---------------------------|
-| **RobotFrameworkLib.py**                  |                                 |                           |                           |
-| **HiL_client.py**                         |                                 |                           |                           |
-| **HiL_client_communication.py**           |                                 |                           |                           |
+|  `Function Name`                          | **Function Use**                | _**Location**_                | **Status**                |
+|-------------------------------------------|---------------------------------|-------------------------------|---------------------------|
+| **RobotFrameworkLib.py**                  |                                 |                               |                           |
+| **HiL_client.py**                         |                                 |                               |                           |
+| **HiL_client_communication.py**           |                                 |                               |                           |
+| **`HiL_client_communication_encode`**       | Encode message for transmission | _HiL_client_communication.py_ |                           |
+| **`HiL_client_communication_decode`**       | Decode received message         | _HiL_client_communication.py_ |                           |
+| **`HiL_client_communication_transmit`**     | transmit message                | _HiL_client_communication.py_ |                           |
+| **`HiL_client_communication_recieve`**      | receive  message                | _HiL_client_communication.py_ |                           |
 
 # 🔍 Detailed Function Description
 
