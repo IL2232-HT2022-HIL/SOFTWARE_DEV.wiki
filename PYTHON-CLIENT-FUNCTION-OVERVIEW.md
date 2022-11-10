@@ -8,7 +8,7 @@
 | **HiL_client_communication.py**           |                                 |                           |                           |
 
 # 🔍 Detailed Function Description
-
+s
 
 
 ## HiL_mcu_commands(.c/.h)
