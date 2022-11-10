@@ -1,21 +1,11 @@
 # 📖 Summary of Functions
 
 **The following functions exists as of today:** 
-|  `Function Name`                          | **Function Use**                | _**Location**_            | **Status**              |
+|  `Function Name`                          | **Function Use**                | _**Location**_            | **Status**                |
 |-------------------------------------------|---------------------------------|---------------------------|---------------------------|
-| **HiL_mcu_commands**                      |                                 |                           |                           |
-| `HiL_mcu_commands_potentiometer_emulator` | Potentiometer Emulation         | _HiL_mcu_commands(.c/.h)_ | 🏗️ Under Construction      |
-| `HiL_mcu_commands_binary_action`          | Control of binary object states | _HiL_mcu_commands(.c/.h)_ | 🏗️ Under Construction      |
-| `HiL_mcu_commands_binary_status`          | Gets status from object states  | _HiL_mcu_commands(.c/.h)_ | 🏗️ Under Construction      |
-| `HiL_mcu_commands_SHT20_control`          | Emulated sensor output control  | _HiL_mcu_commands(.c/.h)_ | 💤 Awaiting Implementation |
-| **HiL_controller**                        |                                 |                           |                           |
-| `HiL_controller_read_message`             | Communication management        | _HiL_controller(.c/.h)_   | 🏗️ Under Construction      |
-| `HiL_controller_send_message`             | Communication management        | _HiL_controller(.c/.h)_   | 💤 Awaiting Implementation |
-| `HiL_controller_copy_array`               | Retrieve array instruction      | _HiL_controller(.c/.h)_   | 💤 Awaiting Implementation |
-| **HiL_gateway**                           |                                 |                           |                           |
-| `HiL_gateway_get_message`                 | Message locator                 | _HiL_gateway(.c/.h)_      | 💤 Awaiting Implementation |
-| `HiL_gateway_transmit_message`            | HiL-server message transmission | _HiL_gateway(.c/.h)_      | 💤 Awaiting Implementation |
-
+| **RobotFrameworkLib.py**                  |                                 |                           |                           |
+| **HiL_client.py**                         |                                 |                           |                           |
+| **HiL_client_communication.py**           |                                 |                           |                           |
 
 # 🔍 Detailed Function Description
 
