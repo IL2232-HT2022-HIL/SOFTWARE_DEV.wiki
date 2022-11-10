@@ -4,6 +4,11 @@
 |  `Function Name`                          | **Function Use**                | _**Location**_                | **Status**                |
 |-------------------------------------------|---------------------------------|-------------------------------|---------------------------|
 | **RobotFrameworkLib.py**                  |                                 |                               |                           |
+| **`run_status`**                          | turns on binary object          | _HiL_client.py_               |                           |
+
+
+
+
 | **HiL_client.py**                         |                                 |                               |                           |
 | **`HiL_client_turn_on_instruction`**      | turns on binary object          | _HiL_client.py_               |                           |
 | **`HiL_client_turn_off_instruction`**     | turns off binary object         | _HiL_client.py_               |                           |
