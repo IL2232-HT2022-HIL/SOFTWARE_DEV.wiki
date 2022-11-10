@@ -5,11 +5,17 @@
 |-------------------------------------------|---------------------------------|-------------------------------|---------------------------|
 | **RobotFrameworkLib.py**                  |                                 |                               |                           |
 | **HiL_client.py**                         |                                 |                               |                           |
+| **`HiL_client_turn_on_instruction`**      | turns on binary object          | _HiL_client.py_               |                           |
+| **`HiL_client_turn_off_instruction`**     | turns off binary object         | _HiL_client.py_               |                           |
+| **`HiL_client_push_instruction`**         | time based activation           | _HiL_client.py_               |                           |
+| **`HiL_client_tune_instruction`**         | potentiometer control           | _HiL_client.py_               |                           |
+| **`HiL_client_set_temp_instruction`**     | SHT20 temperature selection     | _HiL_client.py_               |                           |
+| **`HiL_client_set_humi_instruction`**     | SHT20 humidity selection        | _HiL_client.py_               |                           |
 | **HiL_client_communication.py**           |                                 |                               |                           |
-| **`HiL_client_communication_encode`**       | Encode message for transmission | _HiL_client_communication.py_ |                           |
-| **`HiL_client_communication_decode`**       | Decode received message         | _HiL_client_communication.py_ |                           |
-| **`HiL_client_communication_transmit`**     | transmit message                | _HiL_client_communication.py_ |                           |
-| **`HiL_client_communication_recieve`**      | receive  message                | _HiL_client_communication.py_ |                           |
+| **`HiL_client_communication_encode`**     | Encode message for transmission | _HiL_client_communication.py_ |                           |
+| **`HiL_client_communication_decode`**     | Decode received message         | _HiL_client_communication.py_ |                           |
+| **`HiL_client_communication_transmit`**   | transmit message                | _HiL_client_communication.py_ |                           |
+| **`HiL_client_communication_recieve`**    | receive  message                | _HiL_client_communication.py_ |                           |
 
 # 🔍 Detailed Function Description
 
