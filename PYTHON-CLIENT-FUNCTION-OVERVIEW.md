@@ -125,31 +125,31 @@ Includes:<br>
 <details> 
 <summary>
 
-### `HiL_client_turn_on_instruction`
+### `HiL_client_communication_encode`
 
 </summary>
 
-> Location: _HiL_client.py_
+> Location: _HiL_client_communication.py_
 
 ```Python
-def turn_on_instruction(instruction):
+def HiL_client_communication_encode(instruction):
 ```
 **DESCRIPTION** <br>
-None
+This function take an instruction and convert it to an integer array according to the keywords found in the `HiL_config.py` file. 
 
-**REQUIREMENTS**
+**REQUIREMENTS** <br>
 None
 
 **SPECIFIED INPUTS** <br>
 ```Python
-None
+instruction
 ```
-usage : None
+usage : A string containing the message to be sent to the HiL server. 
 
 **SPECIFIED OUTPUT** <br>
-None
+An integer array containing the encoded message.
 
-**ADDITIONAL COMMENTS** 
+**ADDITIONAL COMMENTS** <br>
 None 
 
 </details>
