@@ -339,19 +339,19 @@ None
 def HiL_client_communication_transmit(message_array):
 ```
 **DESCRIPTION** <br>
-This function take the received array from the HiL_server. The array consists of two bytes that are going to be added together by forming a 16-bit value where the first element is the lower 8 bits and the second element contain the upper 8 bits.   
+This function take the encoded array that is supplied from the `HiL_client_encode` function and transmit it with the chosen communication link. The array consists of four bytes that will later be decoded in the HiL-server. 
 
 **REQUIREMENTS** <br>
-None
+Element 0 of the array is sent first. 
 
 **SPECIFIED INPUTS** <br>
 ```Python
 message_array
 ```
-usage : 2-byte integer array. 
+usage : 4-byte integer array. 
 
 **SPECIFIED OUTPUT** <br>
-A 16-bit value that is created by the two array elements
+None 
 
 **ADDITIONAL COMMENTS** <br>
 None 
@@ -371,22 +371,19 @@ None
 > Location: _HiL_client_communication.py_
 
 ```Python
-def HiL_client_communication_recieve(message_array):
+def HiL_client_communication_recieve():
 ```
 **DESCRIPTION** <br>
-This function take the received array from the HiL_server. The array consists of two bytes that are going to be added together by forming a 16-bit value where the first element is the lower 8 bits and the second element contain the upper 8 bits.   
+After the `HiL_client_communication_transmit` has been executed, this function make sure that the expected response from the HiL-server gets captured over the selected communication link and supplied to the client as a 2-byte integer array. 
 
 **REQUIREMENTS** <br>
-None
+None 
 
 **SPECIFIED INPUTS** <br>
-```Python
-message_array
-```
-usage : 2-byte integer array. 
+None
 
 **SPECIFIED OUTPUT** <br>
-A 16-bit value that is created by the two array elements
+A 2-byte integer array where element 0 is the first byte that was received.
 
 **ADDITIONAL COMMENTS** <br>
 None 
