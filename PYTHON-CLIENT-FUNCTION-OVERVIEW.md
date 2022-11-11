@@ -250,9 +250,11 @@ None
 
 
 
+
 ## HiL_client_communication.py
 **Includes** <br>
 `HiL_config.py`
+`serial`
 
 
 <details> 
@@ -300,6 +302,76 @@ None
 
 ```Python
 def HiL_client_communication_decode(message_array):
+```
+**DESCRIPTION** <br>
+This function take the received array from the HiL_server. The array consists of two bytes that are going to be added together by forming a 16-bit value where the first element is the lower 8 bits and the second element contain the upper 8 bits.   
+
+**REQUIREMENTS** <br>
+None
+
+**SPECIFIED INPUTS** <br>
+```Python
+message_array
+```
+usage : 2-byte integer array. 
+
+**SPECIFIED OUTPUT** <br>
+A 16-bit value that is created by the two array elements
+
+**ADDITIONAL COMMENTS** <br>
+None 
+
+</details>
+
+
+
+
+<details> 
+<summary>
+
+### `HiL_client_communication_transmit`
+
+</summary>
+
+> Location: _HiL_client_communication.py_
+
+```Python
+def HiL_client_communication_transmit(message_array):
+```
+**DESCRIPTION** <br>
+This function take the received array from the HiL_server. The array consists of two bytes that are going to be added together by forming a 16-bit value where the first element is the lower 8 bits and the second element contain the upper 8 bits.   
+
+**REQUIREMENTS** <br>
+None
+
+**SPECIFIED INPUTS** <br>
+```Python
+message_array
+```
+usage : 2-byte integer array. 
+
+**SPECIFIED OUTPUT** <br>
+A 16-bit value that is created by the two array elements
+
+**ADDITIONAL COMMENTS** <br>
+None 
+
+</details>
+
+
+
+
+<details> 
+<summary>
+
+### `HiL_client_communication_recieve`
+
+</summary>
+
+> Location: _HiL_client_communication.py_
+
+```Python
+def HiL_client_communication_recieve(message_array):
 ```
 **DESCRIPTION** <br>
 This function take the received array from the HiL_server. The array consists of two bytes that are going to be added together by forming a 16-bit value where the first element is the lower 8 bits and the second element contain the upper 8 bits.   
