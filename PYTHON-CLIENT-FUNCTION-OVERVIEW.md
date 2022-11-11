@@ -282,7 +282,7 @@ instruction
 usage : A string containing the message to be sent to the HiL server. 
 
 **SPECIFIED OUTPUT** <br>
-An integer array containing the encoded message.
+A 4-byte integer array containing the encoded message.
 
 **ADDITIONAL COMMENTS** <br>
 None 
