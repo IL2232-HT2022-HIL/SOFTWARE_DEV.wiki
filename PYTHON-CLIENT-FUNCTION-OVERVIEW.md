@@ -27,7 +27,7 @@
 # 🔍 Detailed Function Description
 
 ## RobotFrameworkLib.py
-Includes:<br>
+**Includes** <br>
 `HiL_client.py`
 
 
@@ -36,7 +36,7 @@ Includes:<br>
 
 
 ## HiL_client.py
-Includes: <br>
+**Includes** <br>
 `time`
 `HiL_config.py`
 
@@ -55,7 +55,7 @@ def HiL_client_turn_on_instruction(instruction):
 **DESCRIPTION** <br>
 None
 
-**REQUIREMENTS**
+**REQUIREMENTS** <br>
 None
 
 **SPECIFIED INPUTS** <br>
@@ -67,7 +67,7 @@ usage : None
 **SPECIFIED OUTPUT** <br>
 None
 
-**ADDITIONAL COMMENTS** 
+**ADDITIONAL COMMENTS** <br>
 None 
 
 </details>
@@ -90,7 +90,7 @@ def HiL_client_turn_off_instruction(instruction):
 **DESCRIPTION** <br>
 None
 
-**REQUIREMENTS**
+**REQUIREMENTS** <br>
 None
 
 **SPECIFIED INPUTS** <br>
@@ -102,7 +102,7 @@ usage : None
 **SPECIFIED OUTPUT** <br>
 None
 
-**ADDITIONAL COMMENTS** 
+**ADDITIONAL COMMENTS** <br>
 None 
 
 </details>
@@ -124,7 +124,7 @@ def HiL_client_push_instruction(instruction):
 **DESCRIPTION** <br>
 None
 
-**REQUIREMENTS**
+**REQUIREMENTS** <br>
 None
 
 **SPECIFIED INPUTS** <br>
@@ -136,7 +136,7 @@ usage : None
 **SPECIFIED OUTPUT** <br>
 None
 
-**ADDITIONAL COMMENTS** 
+**ADDITIONAL COMMENTS** <br>
 None 
 
 </details>
@@ -158,7 +158,7 @@ def HiL_client_tune_instruction(instruction):
 **DESCRIPTION** <br>
 None
 
-**REQUIREMENTS**
+**REQUIREMENTS** <br>
 None
 
 **SPECIFIED INPUTS** <br>
@@ -170,7 +170,77 @@ usage : None
 **SPECIFIED OUTPUT** <br>
 None
 
-**ADDITIONAL COMMENTS** 
+**ADDITIONAL COMMENTS** <br>
+None 
+
+</details>
+
+
+
+
+<details> 
+<summary>
+
+### `HiL_client_set_temp_instruction`
+
+</summary>
+
+> Location: _HiL_client.py_
+
+```Python
+def HiL_client_set_temp_instruction(instruction):
+```
+**DESCRIPTION** <br>
+None
+
+**REQUIREMENTS** <br>
+None
+
+**SPECIFIED INPUTS** <br>
+```Python
+None
+```
+usage : None
+
+**SPECIFIED OUTPUT** <br>
+None
+
+**ADDITIONAL COMMENTS** <br>
+None 
+
+</details>
+
+
+
+
+<details> 
+<summary>
+
+### `HiL_client_set_humi_instruction`
+
+</summary>
+
+> Location: _HiL_client.py_
+
+```Python
+def HiL_client_set_humi_instruction(instruction):
+```
+**DESCRIPTION** <br>
+None
+
+**REQUIREMENTS** <br>
+None
+
+**SPECIFIED INPUTS** <br>
+```Python
+None
+```
+usage : None
+
+**SPECIFIED OUTPUT** <br>
+None
+
+**ADDITIONAL COMMENTS** <br>
 None 
 
 </details>
@@ -180,12 +250,8 @@ None
 
 
 
-
-
-
-
 ## HiL_client_communication.py
-Includes:<br>
+**Includes** <br>
 `HiL_config.py`
 
 
