@@ -30,6 +30,16 @@
 Includes:<br>
 `HiL_client.py`
 
+
+
+
+
+
+## HiL_client.py
+Includes: <br>
+`time`
+`HiL_config.py`
+
 <details> 
 <summary>
 
@@ -40,7 +50,7 @@ Includes:<br>
 > Location: _HiL_client.py_
 
 ```Python
-def turn_on_instruction(instruction):
+def HiL_client_turn_on_instruction(instruction):
 ```
 **DESCRIPTION** <br>
 None
@@ -65,28 +75,85 @@ None
 
 
 
-
-
-
-
-
-
-## HiL_client.py
-Includes: <br>
-`time`
-`HiL_config.py`
-
 <details> 
 <summary>
 
-### `HiL_client_turn_on_instruction`
+### `HiL_client_turn_off_instruction`
 
 </summary>
 
 > Location: _HiL_client.py_
 
 ```Python
-def turn_on_instruction(instruction):
+def HiL_client_turn_off_instruction(instruction):
+```
+**DESCRIPTION** <br>
+None
+
+**REQUIREMENTS**
+None
+
+**SPECIFIED INPUTS** <br>
+```Python
+None
+```
+usage : None
+
+**SPECIFIED OUTPUT** <br>
+None
+
+**ADDITIONAL COMMENTS** 
+None 
+
+</details>
+
+
+
+<details> 
+<summary>
+
+### `HiL_client_push_instruction`
+
+</summary>
+
+> Location: _HiL_client.py_
+
+```Python
+def HiL_client_push_instruction(instruction):
+```
+**DESCRIPTION** <br>
+None
+
+**REQUIREMENTS**
+None
+
+**SPECIFIED INPUTS** <br>
+```Python
+None
+```
+usage : None
+
+**SPECIFIED OUTPUT** <br>
+None
+
+**ADDITIONAL COMMENTS** 
+None 
+
+</details>
+
+
+
+<details> 
+<summary>
+
+### `HiL_client_tune_instruction`
+
+</summary>
+
+> Location: _HiL_client.py_
+
+```Python
+def HiL_client_tune_instruction(instruction):
 ```
 **DESCRIPTION** <br>
 None
