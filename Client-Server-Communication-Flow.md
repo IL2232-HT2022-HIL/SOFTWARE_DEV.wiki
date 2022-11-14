@@ -113,15 +113,15 @@ TO BE FILLED :)
 
 # 🔑  Table of supported keywords:
 
-| **Keyword**                | **Defined Value**   | **Description**    |
-|----------------------------|---------------------|--------------------|
-| CONTROLLER_REQUEST         | 0                   |                    |
-| CONTROLLER_REQUEST_GET     | 0                   |                    |
-| CONTROLLER_REQUEST_ACTUATE | 1                   |                    |
-|                            |                     |                    |
-| CONTROLLER_OBJECT          | 1                   |                    |
-|                            |                     |                    |
-| CONTROLLER_ACTION1         | 2                   |                    |
-| CONTROLLER_ACTION2         | 3                   |                    |
+| **Keyword** (`structure keyword`, **content keyword**)| **Defined Value**   | **Description**    |
+|-------------------------------------------------------|---------------------|--------------------|
+| ´CONTROLLER_REQUEST                                   | 0                   |                    |
+| CONTROLLER_REQUEST_GET                                | 0                   |                    |
+| CONTROLLER_REQUEST_ACTUATE                            | 1                   |                    |
+|                                                       |                     |                    |
+| CONTROLLER_OBJECT                                     | 1                   |                    |
+|                                                       |                     |                    |
+| CONTROLLER_ACTION1                                    | 2                   |                    |
+| CONTROLLER_ACTION2                                    | 3                   |                    |
 
 
