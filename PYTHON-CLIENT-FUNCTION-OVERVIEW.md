@@ -19,7 +19,7 @@
 | **`HiL_client_set_temp_instruction`**     | SHT20 temperature selection     | _HiL_client.py_               |                           |
 | **`HiL_client_set_humi_instruction`**     | SHT20 humidity selection        | _HiL_client.py_               |                           |
 | **HiL_client_communication.py**           |                                 |                               |                           |
-| **`HiL_client_communication_encode`**     | Encode message for transmission | _HiL_client_communication.py_ |                           |
+| **`HiL_client_communication_encode`**     | Encode message for transmission | _HiL_client_communication.py_ | ✅ Functional             |
 | **`HiL_client_communication_decode`**     | Decode received message         | _HiL_client_communication.py_ | ✔️  Implemented            |
 | **`HiL_client_communication_transmit`**   | transmit message                | _HiL_client_communication.py_ |                           |
 | **`HiL_client_communication_recieve`**    | receive  message                | _HiL_client_communication.py_ |                           |
@@ -268,18 +268,40 @@ None
 
 ```Python
 def HiL_client_communication_encode(instruction):
+
+    string_list = message.split(" ")
+    
+    controller_request = CONTROLLER_REQUEST[string_list[0]]
+    controller_object  = CONTROLLER_OBJECTS[string_list[1]]
+
+    if string_list[2] in CONTROLLER_ACTIONS:
+        controller_action1 = CONTROLLER_ACTIONS[string_list[2]]
+    else:
+        controller_action1 = int(string_list[2])
+
+    if len(string_list) != 4: # in case last byte not used
+        controller_action2 = 0 # dummy byte
+    
+    elif string_list[3] in CONTROLLER_ACTIONS:
+        controller_action2 = CONTROLLER_ACTIONS[string_list[3]]
+    
+    else:
+        controller_action2 = int(string_list[3])
+    
+    return [controller_request, controller_object, controller_action1, controller_action2]
 ```
 **DESCRIPTION** <br>
 This function take an instruction and convert it to an integer array according to the keywords found in the `HiL_config.py` file. 
+All messages are converted into 4 bytes of data sent from the HiL_client to the HiL_board. As described in the [`Client Server Communication Flow`](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/wiki/Client-Server-Communication-Flow#-message-transaction-definitions) page, the message follows a standard such that all current and future messages are using the same format. 
 
 **REQUIREMENTS** <br>
-None
+Must follow the [`Client Server Communication Flow`](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/wiki/Client-Server-Communication-Flow#-message-transaction-definitions) specification
 
 **SPECIFIED INPUTS** <br>
 ```Python
 instruction
 ```
-usage : A string containing the message to be sent to the HiL server. 
+usage : A string containing the message to be sent to the HiL server, which is in the intermediate message format found in the [Client Server Communication Flow](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/wiki/Client-Server-Communication-Flow) wiki page.
 
 **SPECIFIED OUTPUT** <br>
 A 4-byte integer array containing the encoded message.
