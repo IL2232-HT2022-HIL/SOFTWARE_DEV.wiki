@@ -29,6 +29,8 @@
 ## RobotFrameworkLib.py
 **Includes** <br>
 `HiL_client.py`
+`HiL_client_communication.py`
+`HiL_config`
 
 
 
@@ -39,6 +41,44 @@
 **Includes** <br>
 `time`
 `HiL_config.py`
+
+<details> 
+<summary>
+
+### `HiL_client_POTEN_DAC`
+
+</summary>
+
+> Location: _HiL_client.py_
+
+```Python
+def HiL_client_POTEN_ADC(decimal_string):
+```
+**DESCRIPTION** <br>
+This function works as an "Analog to Digital Converter" for the potentiometer in Python client. To match the 12-bit ADC on the board, the aimed voltage (a decimal string from the Robot Framework side) should also be transferred into a 12-bit value. Restricted by the USB communication protocol, only 8 bits can be transferred at one time. Therefore, we use two integers (16 bits) to represent this 12-bit ADC value. 
+
+In this function, the decimal value will first be quantized to 2^ADC_RESOLUTION(12) levels with regard to the ADC_REFERENCE(3.3) for the potentiometer. Then this generated bit value will then be presented in 2 integers. The first integer (8 bits) presents the lower part of this bit value, and the second integer (8 bits) presents the upper part of this bit value.
+
+**REQUIREMENTS** <br>
+* Input is a string, and it is split from a string that is generated from the user(TA) input on Robot Framework.
+* This function should be used in close relation to the encoding part for communication protocol.
+
+**SPECIFIED INPUTS** <br>
+```Python
+decimal_string
+```
+usage : Decimal string split from a string that is generated from the user(TA) input on Robot Framework
+
+**SPECIFIED OUTPUT** <br>
+[int_lower,int_upper]
+
+**ADDITIONAL COMMENTS** <br>
+* The output of this function is rounded.
+
+</details>
+
+
+
 
 <details> 
 <summary>
