@@ -1,17 +1,16 @@
 # 📖 Overview
 
-In order to make the communication scalable in the future, the communication strategy is kept simple. It is expected that additional complexity can be implemented in the server client if needed. 
+This section explains how the communication between the Client and the Server is designed in order to translate a test script written in the Robot Framework file format to data streams that can be sent over a data link, such as Ethernet or USB. 
 
 ## 🛰️ Message structure between client and server
 
 This project heavily relies that code is written in both Python and C. It is therefore sought after to establish a communication strategy that is both easy to handle in respective programming languages. Since C does not natively support data structures such as dictionaries or strings, 
 the communication is in a form that is by default supported by both C and Python. It should also be easy to encode messages into something that can be transmitted over ETHERNET or UART, and at the same time also be analyse-able with measurement tools, such as oscilloscopes. Because of this, integer arrays became the chosen structure for the communication. All these parameters created the "Two language breakdown" communication strategy that was developed by the project group. It is a high priority that it should be possible to maintain a high level of readably and intuitiveness of the test script that the user of the HiL-system writes. The reason for this is that the HiL-system replaces the work that a human would do at a testing event. In one of such events, the tester would get a set of instructions to execute in order to validate the function of the design under test. It is therefore undesired that the tester should need to write lines of test commands with abstract language use or abbreviations for words instead of writing real sentences. 
 
-In order to realise this desire, it was decided to divide up every line of test code into two stages:
+In order to realise this desire, it was decided to divide up every line of test code into **two stages**: <br>
 First, every line of code is treated as one _instruction_. The _instruction_ should be the equivalent of a lab instruction that a person could have received in order to test the functionality of a product. After the instruction is read by the python client, that is interfacing with the test-script, it is translated into several _messages_. While instructions might not be trivial to directly translate into an array of integers to be sent from the client, the messages are aimed to be easier to translate to lower abstraction forms. The _messages_ are still readable, but only to the point where debugging of the code is achievable.
 
 To best explain the difference between an _instruction_ and _messages_, an example of pushing a button is shown: 
-
 
 The instruction:
 ```
@@ -23,14 +22,7 @@ ACTUATE SW5 ON
 ..followed by 1 second of delay generated in the client..
 ACTUATE SW5 OFF
 ```
-
-
-
-
-
-In order to make the communication easily readable for humans, without having to send strings over the communication link, a set of defines found in the _HiL_config.h_ file on the HiL-server side and the [_HiL_config.py_](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_config.py) file on the HiL_client side are established to encode numbers into actual keywords. The idea is that it is desired to handle the parsing of the message in C as if we dealt with strings, but we represent every keyword by an integer instead without losing any readability. From a user perspective, the parsing will look no different compared to using dictionaries since the defined values are replaced in compile time. The only crucial part is that all messages agree with the defined communication strategy found on this page, and that the client side and server side have the same integer selected for every keyword. This can easily be established if a script is developed that auto-generates the __HiL_config.h__ file based on the [_HiL_config.py_](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_config.py) file. This feature does not exists today, so the developer will have to make sure the config files matches manually.  
-
-
+In order to make the communication easily readable for humans, without having to send strings over the communication link, a set of defines found in the _HiL_config.h_ file on the HiL-server side and the [_HiL_config.py_](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_config.py) file on the HiL_client side are established to encode keywords into numbers. The idea is that it is desired to handle the parsing of the message in C as if we dealt with strings, but we represent every keyword by an integer instead without losing any readability. From a user perspective, the parsing will look no different compared to using dictionaries since the defined values are replaced in compile time. The only crucial part is that all messages agree with the defined communication strategy found on this page, and that the client side and server side have the same integer selected for every keyword. This can easily be established if a script is developed that auto-generates the __HiL_config.h__ file based on the [_HiL_config.py_](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_config.py) file. This feature does not exists today, so the developer will have to make sure the config files matches manually.  
 
 The size of a transmitted integer array is as of today 2-4 integers long. What is common for every Client transmission is that the message is composed of three main parts:
 
@@ -43,20 +35,54 @@ Specifies the actual peripheral or other object that the requested interaction c
 `The action:` <br>
 This keyword specifies the actual action that is requested. It could be the requested state of the selected switch or contain the specified value that an emulated sensor should output. Depending on the selected object, the action can be sent as 2 integers to handle situations where 16-bit values are required, for example when a 12-bit DAC value has to be specified. 
 
-
-Independent of the message, the first index of the array will be sent first. In the case for a client transmission to change a peripheral state, the general input structure would be something like the following: <br />
+Independent of the type of message, the first index of the array will be sent first. In the case for a client transmission to change a peripheral state, the general input structure would be something like the following: <br />
 `input_array = [REQUEST, OBJECT, ACTION1, ACTION2*]`
 
-
-
-**To give a dummy example, that is not related to the actual code, something like this could be sent:**
+**To give a dummy example, something like this could be sent:**
 
 If a user would want to turn on a led, the message composed by keywords found in the __HiL_config.h_ files could be:<br />
-`actuate_SW5_ON` <br>
+`ACTUATE SW5 ON` <br>
 with the encoding, it could be translated into: <br>
-`[0,5,1]` <br>
+`[0,0,1]` <br>
 and sent as: <br>
-`0 -> 5 -> 1`
+`0 -> 0 -> 1`
+
+If the two examples given in this part are combined, the whole structure of the HiL-Client can be displayed. <br>
+Let's assume that it is desired to turn on switch SW5 for one second. This is what would happen in the HiL-Client: 
+
+**The overall structure** <br>
+`Instruction` -> `Messages` -> `Arrays`
+
+**Step-by-step** <br>
+
+`Instruction` <br>
+
+```
+push SW5 for 1 second
+```
+
+`Messages` <br>
+
+```
+ACTUATE SW5 ON
+..followed by 1 second of delay generated in the client..
+ACTUATE SW5 OFF
+```
+
+`Arrays` <br>
+```
+[1,0,1,0]
+..1 second delay..
+[1,0,0,0]
+```
+
+
+
+
+
+
+
+
 
 # 💬 Message Transactions
 
