@@ -3,7 +3,7 @@
 **The following functions exists as of today:** 
 |  `Function Name`                          | **Function Use**                | _**Location**_                | **Status**                |
 |-------------------------------------------|---------------------------------|-------------------------------|---------------------------|
-| **RobotFrameworkLib.py**                  |                                 |                               |                           |
+| [**RobotFrameworkLib.py**](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/RobotFrameworkLib.py)          | | | |
 | **`run_status`**                          | board diagnostics               | _RobotFrameworkLib.py_        |  ✅ Functional            |
 | **`turn_on`**                             | turn on instruction             | _RobotFrameworkLib.py_        |  ✅ Functional            |
 | **`turn_off`**                            | turn off instruction            | _RobotFrameworkLib.py_        |  ✅ Functional            |
@@ -11,14 +11,14 @@
 | **`tune`**                                | tune instruction                | _RobotFrameworkLib.py_        |  ✅ Functional            |
 | **`set_temp`**                            | set temperature instruction     | _RobotFrameworkLib.py_        |  ✅ Functional            |
 | **`set_humi`**                            | set humidity instruction        | _RobotFrameworkLib.py_        |  ✅ Functional            |
-| **HiL_client.py**                         |                                 |                               |                           |
+| [**HiL_client.py**](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_client.py)                        | | | |
 | **`HiL_client_turn_on_instruction`**      | turns on binary object          | _HiL_client.py_               |                           |
 | **`HiL_client_turn_off_instruction`**     | turns off binary object         | _HiL_client.py_               |                           |
 | **`HiL_client_push_instruction`**         | time based activation           | _HiL_client.py_               |                           |
 | **`HiL_client_tune_instruction`**         | potentiometer control           | _HiL_client.py_               |                           |
 | **`HiL_client_set_temp_instruction`**     | SHT20 temperature selection     | _HiL_client.py_               |                           |
 | **`HiL_client_set_humi_instruction`**     | SHT20 humidity selection        | _HiL_client.py_               |                           |
-| **HiL_client_communication.py**           |                                 |                               |                           |
+| [**HiL_client_communication.py**](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_client_communication.py)| | | |
 | **`HiL_client_communication_encode`**     | Encode message for transmission | _HiL_client_communication.py_ | ✅ Functional             |
 | **`HiL_client_communication_decode`**     | Decode received message         | _HiL_client_communication.py_ | ✔️  Implemented            |
 | **`HiL_client_communication_transmit`**   | transmit message                | _HiL_client_communication.py_ |                           |
