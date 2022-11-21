@@ -119,7 +119,7 @@ TO BE FILLED :)
 | CONTROLLER_REQUEST_GET                                | 0                   |                    |
 | CONTROLLER_REQUEST_ACTUATE                            | 1                   |                    |
 | CONTROLLER_REQUEST_POTENTIOMETER                      | 2                   |                    |
-| CONTROLLER_REQUEST_SH20T                              | 3                   |                    |
+| CONTROLLER_REQUEST_SHT20                              | 3                   |                    |
 |                                                       |                     |                    |
 | `CONTROLLER_OBJECTS`                                  |                     |                    |
 | `BINARY_OBJECTS`                                      |                     |                    |
