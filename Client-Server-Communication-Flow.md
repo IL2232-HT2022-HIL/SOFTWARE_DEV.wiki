@@ -5,9 +5,32 @@ In order to make the communication scalable in the future, the communication str
 ## 🛰️ Message structure between client and server
 
 This project heavily relies that code is written in both Python and C. It is therefore sought after to establish a communication strategy that is both easy to handle in respective programming languages. Since C does not natively support data structures such as dictionaries or strings, 
-the communication will be in a form that is by default supported by both C and Python. It should also be easy to encode messages into something that can be transmitted over ETHERNET or UART, and at the same time also be analyse-able with measurement tools, such as oscilloscopes. Because of this, integer arrays became the chosen structure for the communication. 
+the communication is in a form that is by default supported by both C and Python. It should also be easy to encode messages into something that can be transmitted over ETHERNET or UART, and at the same time also be analyse-able with measurement tools, such as oscilloscopes. Because of this, integer arrays became the chosen structure for the communication. All these parameters created the "Two language breakdown" communication strategy that was developed by the project group. It is a high priority that it should be possible to maintain a high level of readably and intuitiveness of the test script that the user of the HiL-system writes. The reason for this is that the HiL-system replaces the work that a human would do at a testing event. In one of such events, the tester would get a set of instructions to execute in order to validate the function of the design under test. It is therefore undesired that the tester should need to write lines of test commands with abstract language use or abbreviations for words instead of writing real sentences. 
+
+In order to realise this desire, it was decided to divide up every line of test code into two stages:
+First, every line of code is treated as one _instruction_. The _instruction_ should be the equivalent of a lab instruction that a person could have received in order to test the functionality of a product. After the instruction is read by the python client, that is interfacing with the test-script, it is translated into several _messages_. While instructions might not be trivial to directly translate into an array of integers to be sent from the client, the messages are aimed to be easier to translate to lower abstraction forms. The _messages_ are still readable, but only to the point where debugging of the code is achievable.
+
+To best explain the difference between an _instruction_ and _messages_, an example of pushing a button is shown: 
+
+
+The instruction:
+```
+push SW5 for 1 second
+```
+Becomes the following messages:
+```
+ACTUATE SW5 ON
+..followed by 1 second of delay generated in the client..
+ACTUATE SW5 OFF
+```
+
+
+
+
 
 In order to make the communication easily readable for humans, without having to send strings over the communication link, a set of defines found in the _HiL_config.h_ file on the HiL-server side and the [_HiL_config.py_](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_config.py) file on the HiL_client side are established to encode numbers into actual keywords. The idea is that it is desired to handle the parsing of the message in C as if we dealt with strings, but we represent every keyword by an integer instead without losing any readability. From a user perspective, the parsing will look no different compared to using dictionaries since the defined values are replaced in compile time. The only crucial part is that all messages agree with the defined communication strategy found on this page, and that the client side and server side have the same integer selected for every keyword. This can easily be established if a script is developed that auto-generates the __HiL_config.h__ file based on the [_HiL_config.py_](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_config.py) file. This feature does not exists today, so the developer will have to make sure the config files matches manually.  
+
+
 
 The size of a transmitted integer array is as of today 2-4 integers long. What is common for every Client transmission is that the message is composed of three main parts:
 
@@ -37,13 +60,15 @@ and sent as: <br>
 
 # 💬 Message Transactions
 
-The Client is in full control of the messages sent back and forth between the client and server (HiL_board). Every transaction start with a request from the client, IE the computer python client with robot framework as the request source. 
+The communication scheme consists of a classic Client-Server interaction, where the Python script is the Client side and the HiL_board is the server side. The Client is in full control of the messages sent back and forth between the client and server. Every transaction start with an asynchronous request from the client. In order to validate every message that is sent from the Python Client, the server is expected to respond with a status message. For example, if the client would send a message to turn on a particular switch, the server would try to decode the message, perform the request and return a command indicating if the message was successfully sent. However, if the server is not able to complete the request from the client, an error code can be sent back, which will be handled inside the client with pre-defined meaning of every error code. The Python Client could for example receive an error code indicating that the switch the user tries to actuate is in fact non-existent. This could for example happen if the code developer updates the python client with new switch functionality, but forgets to update the code on the board side. Another possible cause could be that the code developer is using a configure file that is meant to be used for another HiL-platform. The message transactions are designed in such way that debugging the code should be easy and be assisting the user of what might have gone wrong. 
 
 The general strategy for the messages are as following: <br>
 * One message only control one feature of the HiL_board (not multiple buttons at the time for example). If a user want to engage several buttons at once, this feature has to be abstracted in the python client code.
 * Every message to the HiL_board result in a reply (with request information or status of request).
 * If no reply received, something went wrong and the test is failed.
-* Every keyword or value is 1 Byte in size
+* Every keyword or value is 1 Byte in size.
+
+
 
 ## 🔖 Message Transaction Definitions
 
