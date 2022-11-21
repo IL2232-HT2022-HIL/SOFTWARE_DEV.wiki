@@ -41,6 +41,7 @@
 **Includes** <br>
 `time`
 `HiL_config.py`
+`HiL_client_communication.py`
 
 <details> 
 <summary>
@@ -52,28 +53,38 @@
 > Location: _HiL_client.py_
 
 ```Python
-def HiL_client_POTEN_ADC(decimal_string):
+def HiL_client_POTEN_DAC(decimal_string):
+    
+    decimal_value = float(decimal_string)
+    bit_value     = int(round(2**ADC_RESOLUTION*(decimal_value)/ADC_REFERENCE))
+   
+    int_upper = (bit_value >> 8) & 0xff
+    int_lower =        bit_value & 0xff
+
+    if DEBUG_L:
+        print("Your value will be rounded.")
+        print(bit_value)
+    return [int_lower,int_upper]
 ```
 **DESCRIPTION** <br>
 This function works as an "Analog to Digital Converter" for the potentiometer in Python client. To match the 12-bit ADC on the board, the aimed voltage (a decimal string from the Robot Framework side) should also be transferred into a 12-bit value. Restricted by the USB communication protocol, only 8 bits can be transferred at one time. Therefore, we use two integers (16 bits) to represent this 12-bit ADC value. 
 
-In this function, the decimal value will first be quantized to 2^ADC_RESOLUTION(12) levels with regard to the ADC_REFERENCE(3.3) for the potentiometer. Then this generated bit value will then be presented in 2 integers. The first integer (8 bits) presents the lower part of this bit value, and the second integer (8 bits) presents the upper part of this bit value.
+In this function, the decimal value will first be quantized to 2^ADC_RESOLUTION (12) levels with regard to the ADC_REFERENCE (3.3) for the potentiometer. Then this generated bit value will be presented in 2 integers. The first integer (8 bits) presents the lower part of this bit value, and the second integer (8 bits) presents the upper part of this bit value.
 
 **REQUIREMENTS** <br>
-* Input is a string, and it is split from a string that is generated from the user(TA) input on Robot Framework.
-* This function should be used in close relation to the encoding part for communication protocol.
+* Need the `HiL_config.py` file
 
 **SPECIFIED INPUTS** <br>
 ```Python
 decimal_string
 ```
-usage : Decimal string split from a string that is generated from the user(TA) input on Robot Framework
+usage : This input is split from a string that is written in a standard format.
 
 **SPECIFIED OUTPUT** <br>
 [int_lower,int_upper]
 
 **ADDITIONAL COMMENTS** <br>
-* The output of this function is rounded.
+* The output of this function will be rounded.
 
 </details>
 
@@ -90,22 +101,30 @@ usage : Decimal string split from a string that is generated from the user(TA) i
 > Location: _HiL_client.py_
 
 ```Python
-def HiL_client_turn_on_instruction(instruction):
+def HiL_client_turn_on_instruction(binary_object):
+
+python_instruction = "CONTROLLER_REQUEST_ACTUATE " + binary_object + " ON"
+	encoded_message = HiL_client_communication.HiL_client_communication_encode(python_instruction)
+	
+	if DEBUG_L:
+		print(python_instruction)
+		print(encoded_message)
 ```
 **DESCRIPTION** <br>
-None
+This function is designed to generate an encoded message for turning on binary objects. Using the input object, one readable Python instruction will be generated in the form of `"CONTROLLER_REQUEST_ACTUATE " + binary_object + " ON"`. This instruction will be further encoded using `HiL_client_communication_encode()` from `HiL_client_communication.py`. 
 
 **REQUIREMENTS** <br>
-None
+* Need the `HiL_client_communication.py` file
 
 **SPECIFIED INPUTS** <br>
 ```Python
-None
+binary_object
 ```
-usage : None
+usage : It should belong to `BINARY_OBJECTS` in `HiL_config.py`
 
 **SPECIFIED OUTPUT** <br>
-None
+None<br>
+*If debug mode is on, then both the Python instruction and the encoded message will be printed out.
 
 **ADDITIONAL COMMENTS** <br>
 None 
@@ -126,24 +145,33 @@ None
 
 ```Python
 def HiL_client_turn_off_instruction(instruction):
+
+	python_instruction = "CONTROLLER_REQUEST_ACTUATE " + binary_object + " OFF"
+	encoded_message = HiL_client_communication.HiL_client_communication_encode(python_instruction)
+
+	if DEBUG_L:
+		print(python_instruction)
+		print(encoded_message)
 ```
 **DESCRIPTION** <br>
-None
+This function is designed to generate an encoded message for turning off binary objects. Using the input object, one readable Python instruction will be generated in the form of `"CONTROLLER_REQUEST_ACTUATE " + binary_object + " OFF"`. This instruction will be further encoded using `HiL_client_communication_encode()` from `HiL_client_communication.py`. 
 
 **REQUIREMENTS** <br>
-None
+* Need the `HiL_client_communication.py` file
 
 **SPECIFIED INPUTS** <br>
 ```Python
-None
+binary_object
 ```
-usage : None
+usage : It should belong to `BINARY_OBJECTS` in `HiL_config.py`
 
 **SPECIFIED OUTPUT** <br>
-None
+None<br>
+*If debug mode is on, then both the Python instruction and the encoded message will be printed out.
 
 **ADDITIONAL COMMENTS** <br>
 None 
+
 
 </details>
 
@@ -160,21 +188,41 @@ None
 
 ```Python
 def HiL_client_push_instruction(instruction):
+
+	binary_object = string_list[0]
+	wait_time     = int (string_list[2])
+	time_unit     = string_list[3]
+
+
+	HiL_client_turn_on_instruction(binary_object)
+
+	
+	print("Pushing {} for {} {}...".format(binary_object, wait_time, time_unit))
+	sleep_time = wait_time / (TIME_UNITS[time_unit])
+	time.sleep(sleep_time)
+
+
+	HiL_client_turn_off_instruction(binary_object)
 ```
 **DESCRIPTION** <br>
-None
+This function is designed to generate an encoded message for pushing binary objects for a certain time. Unlike `HiL_client_turn_on_instruction` and `HiL_client_turn_off_instruction`, this function is more complex by combining these two functions. Information including `binary_object`, `wait_time`, and `time_unit `will be extracted from the input list. This binary object will be turned on using `HiL_client_turn_on_instruction`, sleep for a defined time interval, and be turned off using `HiL_client_turn_off_instruction`. 
 
 **REQUIREMENTS** <br>
-None
+* Need the `HiL_client_communication.py` file
+* Need the `time` library
 
 **SPECIFIED INPUTS** <br>
 ```Python
-None
+string_list
 ```
-usage : None
+usage : 
+* It should be a string written based on a standard format.
+* `string_list[0]` should belong to `BINARY_OBJECTS` in `HiL_config.py`
 
 **SPECIFIED OUTPUT** <br>
-None
+None<br>
+*The waiting time between turning on and off functions will be printed out.
+*If debug mode is on, then the Python instruction and the encoded message in turning on and off functions will be printed out.
 
 **ADDITIONAL COMMENTS** <br>
 None 
@@ -194,24 +242,39 @@ None
 
 ```Python
 def HiL_client_tune_instruction(instruction):
+
+	controller_object = string_list[0]
+	decimal_value     = float(string_list[2])
+	split_integer     = [str(i) for i in HiL_client_POTEN_DAC(decimal_value)]
+
+	python_instruction = "CONTROLLER_REQUEST_POTEN {} {} {}".format(controller_object,split_integer[0],split_integer[1])
+	encoded_message = HiL_client_communication.HiL_client_communication_encode(python_instruction)
+
+	if DEBUG_L:
+		print(python_instruction)
+		print(encoded_message)
+
 ```
 **DESCRIPTION** <br>
-None
+This function is designed to generate an encoded message for tuning the potentiometer. The aimed object (`controller_object`) and encoded aimed value for the potentiometer (`split_integer`, 2-byte long) will be generated from the input string list and the `HiL_client_POTEN_ADC` function. Using this information, one readable Python instruction will be generated in the form of `"CONTROLLER_REQUEST_POTEN controller_object split_integer"`. This instruction will be further encoded using `HiL_client_communication_encode()` from `HiL_client_communication.py`.
 
 **REQUIREMENTS** <br>
-None
+* Need the `HiL_client_communication.py` file
 
 **SPECIFIED INPUTS** <br>
 ```Python
-None
+string_list
 ```
-usage : None
+usage : 
+* It should be a string written based on a standard format.
+* `string_list[0]` should belong to `POT_OBJECTS` in `HiL_config.py`
 
 **SPECIFIED OUTPUT** <br>
-None
+None<br>
+*If debug mode is on, then both the Python instruction and the encoded message will be printed out.
 
 **ADDITIONAL COMMENTS** <br>
-None 
+None
 
 </details>
 
@@ -229,25 +292,36 @@ None
 
 ```Python
 def HiL_client_set_temp_instruction(instruction):
+
+	python_instruction = "CONTROLLER_REQUEST_SHT20 {} {}".format(string_list[0], string_list[2])
+	encoded_message = HiL_client_communication.HiL_client_communication_encode(python_instruction)
+
+	if DEBUG_L:
+		print(python_instruction)
+		print(encoded_message)
 ```
 **DESCRIPTION** <br>
-None
+This function is designed to generate an encoded message for setting the value for the temperature sensor on SHT20. <br>
+**Note: The following content is based on the assumption that there will also be ADC for SHT20:<br>**
+The aimed object (`controller_object`) and encoded aimed value for the temperature sensor on SHT20 (`split_integer`, 2-byte long) will be generated from the input string list and the `HiL_client_SHT20_ADC` function. Using this information, one readable Python instruction will be generated in the form of `"CONTROLLER_REQUEST_SHT20 controller_object split_integer"`. This instruction will be further encoded using `HiL_client_communication_encode()` from `HiL_client_communication.py`.
 
 **REQUIREMENTS** <br>
-None
+* Need the `HiL_client_communication.py` file
 
 **SPECIFIED INPUTS** <br>
 ```Python
-None
+string_list
 ```
-usage : None
+usage : 
+* It should be a string written based on a standard format.
+* `string_list[0]` should belong to `SHT20_OBJECTS` in `HiL_config.py`
 
 **SPECIFIED OUTPUT** <br>
-None
+None<br>
+*If debug mode is on, then both the Python instruction and the encoded message will be printed out.
 
 **ADDITIONAL COMMENTS** <br>
-None 
-
+None
 </details>
 
 
@@ -264,24 +338,36 @@ None
 
 ```Python
 def HiL_client_set_humi_instruction(instruction):
+
+	python_instruction = "CONTROLLER_REQUEST_SHT20 {} {}".format(string_list[0], string_list[2])
+	encoded_message = HiL_client_communication.HiL_client_communication_encode(python_instruction)
+
+	if DEBUG_L:
+		print(python_instruction)
+		print(encoded_message)
 ```
 **DESCRIPTION** <br>
-None
+This function is designed to generate an encoded message for setting the value for the humidity sensor on SHT20. <br>
+**Note: The following content is based on the assumption that there will also be ADC for SHT20:<br>**
+The aimed object (`controller_object`) and encoded aimed value for the humidity sensor on SHT20 (`split_integer`, 2-byte long) will be generated from the input string list and the `HiL_client_SHT20_ADC` function. Using this information, one readable Python instruction will be generated in the form of `"CONTROLLER_REQUEST_SHT20 controller_object split_integer"`. This instruction will be further encoded using `HiL_client_communication_encode()` from `HiL_client_communication.py`.
 
 **REQUIREMENTS** <br>
-None
+* Need the `HiL_client_communication.py` file
 
 **SPECIFIED INPUTS** <br>
 ```Python
-None
+string_list
 ```
-usage : None
+usage : 
+* It should be a string written based on a standard format.
+* `string_list[0]` should belong to `SHT20_OBJECTS` in `HiL_config.py`
 
 **SPECIFIED OUTPUT** <br>
-None
+None<br>
+*If debug mode is on, then both the Python instruction and the encoded message will be printed out.
 
 **ADDITIONAL COMMENTS** <br>
-None 
+None
 
 </details>
 
