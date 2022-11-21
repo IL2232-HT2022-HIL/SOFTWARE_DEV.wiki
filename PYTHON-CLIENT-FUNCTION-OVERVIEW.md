@@ -26,8 +26,8 @@
 | [**HiL_client_communication.py**](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_client_communication.py)| | | |
 | **`HiL_client_communication_encode`**     | Encode message for transmission | _HiL_client_communication.py_ | ✅ Functional             |
 | **`HiL_client_communication_decode`**     | Decode received message         | _HiL_client_communication.py_ | ✔️  Implemented            |
-| **`HiL_client_communication_transmit`**   | transmit message                | _HiL_client_communication.py_ |                           |
-| **`HiL_client_communication_recieve`**    | receive  message                | _HiL_client_communication.py_ |                           |
+| **`HiL_client_communication_transmit`**   | transmit message                | _HiL_client_communication.py_ | Under Test                |
+| **`HiL_client_communication_recieve`**    | receive  message                | _HiL_client_communication.py_ | Under Test                |
 
 # 🔍 Detailed Function Description
 
