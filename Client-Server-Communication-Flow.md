@@ -164,10 +164,10 @@ TO BE FILLED :)
 
 # 🔑  Table of supported keywords:
 
+## **`value change`** transaction frame
 | **Keyword** (`structure keyword`, **content keyword**)| **Defined Value**   | **Description**    |
 |-------------------------------------------------------|---------------------|--------------------|
 | `CONTROLLER_REQUEST`                                  |                     |                    |
-| CONTROLLER_REQUEST_GET                                | 0                   |                    |
 | CONTROLLER_REQUEST_ACTUATE                            | 1                   |                    |
 | CONTROLLER_REQUEST_POTENTIOMETER                      | 2                   |                    |
 | CONTROLLER_REQUEST_SHT20                              | 3                   |                    |
@@ -199,5 +199,34 @@ TO BE FILLED :)
 | `CONTROLLER_ACTION2`                                  |                     |                    |
 | OFF                                                   | 0                   |                    |
 | ON                                                    | 1                   |                    |
+
+## **`value receive`** transaction frame
+
+| **Keyword** (`structure keyword`, **content keyword**)| **Defined Value**   | **Description**    |
+|-------------------------------------------------------|---------------------|--------------------|
+| `CONTROLLER_REQUEST`                                  |                     |                    |
+| CONTROLLER_REQUEST_GET                                | 0                   |                    |
+|                                                       |                     |                    |
+| `CONTROLLER_GET_GROUP`                                |                     |                    |
+| `CONTROLLER_GET_GROUP_BINARY`                         | 0                   |                    |
+| SW5                                                   | 0                   |                    |
+| SW6                                                   | 1                   |                    |
+| SW7                                                   | 2                   |                    |
+| SW8                                                   | 3                   |                    |
+| button3_A                                             | 4                   |                    |
+| button3_B                                             | 5                   |                    |
+| button3_C                                             | 6                   |                    |
+| button3_D                                             | 7                   |                    |
+| button3_center                                        | 8                   |                    |
+| TL1_Car                                               | 9                   |                    |
+| TL2_Car                                               | 10                  |                    |
+| TL3_Car                                               | 11                  |                    |
+| TL4_Car                                               | 12                  |                    |
+
+
+
+
+
+
 
 
