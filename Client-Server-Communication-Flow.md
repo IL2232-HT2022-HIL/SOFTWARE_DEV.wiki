@@ -157,9 +157,9 @@ TO BE FILLED :)
 
 | **Message Type**         | **Structure**                                                                      |
 |--------------------------|------------------------------------------------------------------------------------|
-| HiL_server reply         | [VALUE1, VALUE2*]                                                                  |
-| peripheral value change  | [ CONTROLLER_REQUEST, CONTROLLER_OBJECT, CONTROLLER_ACTION1, CONTROLLER_ACTION2* ] |
-| peripheral value request | [ CONTROLLER_REQUEST, CONTROLLER_GET_GROUP, CONTROLLER_GET_OBJECT]                 | 
+| **`reply`**              | [VALUE1, VALUE2*]                                                                  |
+| **`value change`**       | [ CONTROLLER_REQUEST, CONTROLLER_OBJECT, CONTROLLER_ACTION1, CONTROLLER_ACTION2* ] |
+| **`value receive`**      | [ CONTROLLER_REQUEST, CONTROLLER_GET_GROUP, CONTROLLER_GET_OBJECT]                 | 
 
 
 # 🔑  Table of supported keywords:
