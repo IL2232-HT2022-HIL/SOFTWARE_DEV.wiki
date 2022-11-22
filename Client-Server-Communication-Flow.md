@@ -21,15 +21,14 @@ ACTUATE SW5 ON
 ..followed by 1 second of delay generated in the client..
 ACTUATE SW5 OFF
 ```
-In order to make the communication easily readable for humans, without having to send strings over the communication link, a set of defines found in the _HiL_config.h_ file on the HiL-server side and the [_HiL_config.py_](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_config.py) file on the HiL_client side are established to encode keywords into numbers. The idea is that it is desired to handle the parsing of the message in C as if we dealt with strings, but we represent every keyword by an integer instead without losing any readability. From a user perspective, the parsing will look no different compared to using dictionaries since the defined values are replaced in compile time. The only crucial part of the encoding and decoding process is that all messages agree with the defined communication strategy found on this page, and that the client side and server side have the same integer selected for every keyword. This can easily be established if a script is developed that auto-generates the __HiL_config.h__ file based on the [_HiL_config.py_](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_config.py) file. This feature does not exists today, so the developer will have to make sure the config files matches manually.  
+In order to make the communication easily readable for humans, without having to send strings over the communication link, a set of defines found in the _HiL_config.h_ file on the HiL-server side and the [`HiL_config.py`](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_config.py) file on the HiL_client side are established to encode keywords into numbers. The idea is that it is desired to handle the parsing of the message in C as if we dealt with strings, but we represent every keyword by an integer instead without losing any readability. From a user perspective, the parsing will look no different compared to using dictionaries since the defined values are replaced in compile time. The only crucial part of the encoding and decoding process is that all messages agree with the defined communication strategy found on this page, and that the client side and server side have the same integer selected for every keyword. This can easily be established if a script is developed that auto-generates the `HiL_config.h` file based on the [`HiL_config.py`](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_config.py) file. This feature does not exists today, so the developer will have to make sure the config files matches manually.  
 
-The instructions are broken down into messages that can be transmitted with three to four integers. What is common for every Client message is that the transmission is composed of three main parts:
+The instructions are broken down into messages that can be transmitted with three to four integers. What is common for every Client message is that the transmission is composed of **three main parts**:
 
 `The request:` (1 Byte) <br>
 The request specifies what kind of message that is sent. It could for example specify that we want to change one of the button states, change an emulated sensor value or demand specific data from the Server. 
 
 `The object:` (1 Byte) <br>
-
 While the request specifies the type of message, the object keyword specifies more precisely what state is going to be changed. For example, if the request specified that a button will change state, the object would specify which button should be changed. In the case where the request would be to change a particular emulated sensor value coming from a task with multiple states, like the SHT20 sensor emulator, the object would specify which of the emulated values that should change. 
 
 `The action:` (1-2 Bytes) <br>
@@ -92,7 +91,9 @@ The general strategy for the messages are as following: <br>
 In this section, the different frameworks for the transactions that may take place are described and shown. As of today, there exists three distinct frames that can be used for the transaction: the `value change`, the `value receive` and the `reply` frames. The transaction is defined as a message sent from the Python Client together with the corresponding reply to that message that is sent back from the Server hardware. The message sent from the Python Client in the beginning of every transaction is either a `value change` frame or a `value receive` frame. As of today, the reply will always have the same appearance, independently of the first transmitted frame. However, if the need of larger data frames to be sent as a reply to a request, this framework can change to accommodate that need. 
 
 
-### **`Normal HiL_board peripheral value change`**
+***
+
+### **`value change`**
 
 **DESCRIPTION** <br>
 This message type is used when a value of a peripheral that the HiL_board controls is going to be changed.
@@ -102,9 +103,12 @@ This can be things like button states, emulated sensor values or initiation of c
 `To_be_transmitted = [ CONTROLLER_REQUEST, CONTROLLER_OBJECT, CONTROLLER_ACTION1, CONTROLLER_ACTION2* ]` <br>
 _* CONTROLLER_ACTION2 might be omitted depending on type of object the message handles._
 
-Supported `CONTROLLER_REQUEST` keywords: <br>
-`CONTROLLER_REQUEST_GET`     -> Gets wanted information information from the board. <br>
-`CONTROLLER_REQUEST_ACTUATE` -> Control of binary peripherals. <br>
+**Supported `CONTROLLER_REQUEST` keywords:** <br>
+| **Message Type**                 | **Description**                            |
+|----------------------------------|--------------------------------------------|
+| CONTROLLER_REQUEST_ACTUATE       | Control of binary peripherals.             |
+| CONTROLLER_REQUEST_POTENTIOMETER | Control of emulated potentiometers.        |
+| CONTROLLER_REQUEST_SHT20         | Control of the SHT20 emulator task states. |
 
 **RECIEVED MESSAGE STRUCTURE** <br>
 `To_be_recieved = [ VALUE1, VALUE2* ]` <br>
@@ -112,8 +116,9 @@ _* VALUE2 might be omitted depending on type of object the message handles._ <br
 In case VALUE2 is used, it will be combined with VALUE1 to form a 16-bit number. In this case, VALUE1 is the lower part of the 16-bit number. In other words: 
 > Combined_16_bit_value = (VALUE2 << 8) + VALUE1
 
+***
 
-### **`Normal HiL_board peripheral value receive request`**
+### **`value receive`**
 
 **DESCRIPTION** <br>
 This message type is used when a value of a peripheral that the HiL_board controls is going to be read back to the client.
@@ -121,10 +126,12 @@ This can be things like button states or outputs from the MCU board that is requ
 
 **TRANSMITTED MESSAGE STRUCURE** <br>
 `To_be_transmitted = [ CONTROLLER_REQUEST, CONTROLLER_GET_GROUP, CONTROLLER_GET_OBJECT]` <br>
-note: CONTROLLER_REQUEST = CONTROLLER_GET.
+(note: CONTROLLER_REQUEST = CONTROLLER_REQUEST_GET.)
 
-Supported `CONTROLLER_GET_GROUP` keywords:<br>
-`CONTROLLER_GET_GROUP_BINARY` -> Gets wanted information information from the board. <br>
+**Supported `CONTROLLER_GET_GROUP` keywords:**<br>
+| **Message Type**                 | **Description**                            |
+|----------------------------------|--------------------------------------------|
+| CONTROLLER_GET_GROUP_BINARY      | get state of binary peripherals.           |
 
 
 **RECIEVED MESSAGE STRUCTURE** <br>
