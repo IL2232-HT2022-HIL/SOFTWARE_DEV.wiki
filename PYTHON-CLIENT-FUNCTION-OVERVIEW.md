@@ -4,7 +4,7 @@
 |  `Function Name`                              | **Function Use**                | _**Location**_                | **Status**                |
 |-----------------------------------------------|---------------------------------|-------------------------------|-----------------------|
 | [**RobotFrameworkLib.py**](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/RobotFrameworkLib.py)          | | | |
-| **`run_status`**                              | board diagnostics               | _RobotFrameworkLib.py_        |  ✅ Functional        |
+| **`run_status`**                              | board diagnostics               | _RobotFrameworkLib.py_        |  To be completed      |
 | **`turn_on`**                                 | turn on instruction             | _RobotFrameworkLib.py_        |  ✅ Functional        |
 | **`turn_off`**                                | turn off instruction            | _RobotFrameworkLib.py_        |  ✅ Functional        |
 | **`push`**                                    | push instruction                | _RobotFrameworkLib.py_        |  ✅ Functional        |
