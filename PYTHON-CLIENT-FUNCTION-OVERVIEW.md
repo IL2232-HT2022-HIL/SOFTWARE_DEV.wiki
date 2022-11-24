@@ -9,8 +9,9 @@
 | **`turn_off`**                                | turn off instruction            | _RobotFrameworkLib.py_        |  ✅ Functional        |
 | **`push`**                                    | push instruction                | _RobotFrameworkLib.py_        |  ✅ Functional        |
 | **`tune`**                                    | tune instruction                | _RobotFrameworkLib.py_        |  ✅ Functional        |
-| **`set_temp`**                                | set temperature instruction     | _RobotFrameworkLib.py_        |  ✅ Functional        |
-| **`set_humi`**                                | set humidity instruction        | _RobotFrameworkLib.py_        |  ✅ Functional        |
+| **`set_temperature`**                         | set temperature instruction     | _RobotFrameworkLib.py_        |  ✅ Functional        |
+| **`set_humidity`**                            | set humidity instruction        | _RobotFrameworkLib.py_        |  ✅ Functional        |
+| **`check_if`**                                | expected vs actual value compare| _RobotFrameworkLib.py_        |  ✅ Prototype exists  |
 | [**HiL_client.py**](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_client.py)                        | | | |
 | **`HiL_client_DAC_conversion`**               | DAC bit conversion for transmit | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_SHT20_humidity_conversion`**    | SHT20 humidity conversion       | _HiL_client.py_               |  ✅ Functional        |
