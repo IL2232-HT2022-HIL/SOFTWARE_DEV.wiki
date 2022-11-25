@@ -59,10 +59,10 @@ Task Period: <br>
 In order to stimulate the HiL-board outputs and receive data from the board, a communication link between a Python client and the HiL-board is established over UART that is handled by the onboard ST-link. This task make sure that data is read from the UART peripheral and stored in a buffer for later use by the `HiL_task_server_controller` in order to command the HiL-board. In addition to receiving data and storing it for later use, the task should also be able to send commands back to the python client over the same UART communication link. 
 
 **INPUTS** <br>
-8-bit UART via the ST-link TO the HiL-board
+8-bit USB TO the HiL-board
 
 **OUTPUTS** <br>
-8-bit UART via the ST-link FROM the HiL-board
+8-bit USB FROM the HiL-board
 
 
 
