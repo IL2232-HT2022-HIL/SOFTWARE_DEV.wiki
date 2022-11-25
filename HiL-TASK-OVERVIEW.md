@@ -10,21 +10,21 @@ In this page, the fundamental functionality of the RTOS tasks is described that 
 
 |  `Task Name`                      | **Task Function**        |
 |-----------------------------------|--------------------------|        
-| `HiL_task_server_gateway`         | Server Management        |  
-| `HiL_task_server_controller`      | Message Management       |  
-| `HiL_task_SHT20_emulator`         | SHT20 Sensor Emulation   |
-| `HiL_task_74HC595D_emulator`      | Shift Register Emulation |
+| `Task_gateway`                    | Server Management        |  
+| `Task_controller`                 | Message Management       |  
+| `Task_SHT20`                      | SHT20 Sensor Emulation   |
+| `Task_74HC595D`                   | Shift Register Emulation |
 
 
 **Tasks that may be included in the future are the following:**
 
-`HiL_task_display` <br>
+`Task_display` <br>
 This task servers the purpose of emulating the screen. Because the nature of the student lab, it is challenging to test the display feature to a greater extent. Validation of received SPI data can be implemented. However, seeing what is actually is displayed on the screen is a harder task that is out-of-scope for this project. 
 
-`HiL_task_CAN` <br>
+`Task_CAN` <br>
 On the MCU Shield, a CAN interface exists that could be used in the student lab in the future. <br> Working on a CAN task for communication validation can therefore be a nice addition to the project. At the moment, this task is unspecified. 
 
-`HiL_task_LIS2DW12_emulator` <br>
+`Task_LIS2DW12` <br>
 An accelerometer is placed on the shield that communicates over I2C with the MCU. Emulation of the accelerometer is possible.
 This task is a "nice to have", and may be implemented if time allows it. 
 
@@ -43,7 +43,7 @@ This task is a "nice to have", and may be implemented if time allows it.
 <details> <summary>
 
 
-## `HiL_task_server_gateway` (Server Management)
+## `Task_gateway` (Server Management)
 
 
 </summary>
@@ -72,7 +72,7 @@ In order to stimulate the HiL-board outputs and receive data from the board, a c
 
 <details> <summary>
 
-## `HiL_task_server_controller` (Message Management) 
+## `Task_controller` (Message Management) 
 
 </summary>
 
@@ -82,7 +82,7 @@ In order to stimulate the HiL-board outputs and receive data from the board, a c
 
 <details> <summary>
 
-## `HiL_task_SHT20_emulator` (Temperature & Humidity Emulation)
+## `Task_SHT20` (Temperature & Humidity Emulation)
 
 </summary>
 
@@ -105,7 +105,7 @@ Unclear at this point.
 
 <details> <summary>
 
-## `HiL_task_74HC595D_emulator` (Shift Register Emulation)
+## `Task_74HC595D` (Shift Register Emulation)
 
 </summary>
 
