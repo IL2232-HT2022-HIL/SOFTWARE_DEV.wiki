@@ -1,6 +1,6 @@
 
 
-In this page, the fundamental functionality of the RTOS tasks is described that is required in this project. They all follow the same structure and should be modular enough to plug in and out as common programming functions.
+In this page, the fundamental functionality of the RTOS tasks is described that is required in this project. They all follow the same structure and should be modular enough to plug in and out as common programming functions. Keep in mind that task names are limited to 15 characters in STM32CubeIDE.
 
 
 # 📖 Summary of tasks
