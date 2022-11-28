@@ -262,7 +262,7 @@ def HiL_client_tune_instruction(instruction):
 
 ```
 **DESCRIPTION** <br>
-This function is designed to generate an encoded message for tuning the potentiometer. The aimed object (`controller_object`) and encoded aimed value for the potentiometer (`split_integer`, 2-byte long) will be generated from the input string list and the `HiL_client_POTEN_ADC` function. Using this information, one readable Python instruction will be generated in the form of `"CONTROLLER_REQUEST_POTEN controller_object split_integer"`. This instruction will be further encoded using `HiL_client_communication_encode()` from `HiL_client_communication.py`.
+This function is designed to generate an encoded message for tuning the potentiometer. The aimed object (`controller_object`) and encoded aimed value for the potentiometer (`split_integer`, 2-byte long) will be generated from the input string list and the `HiL_client_POTEN_DAC` function. Using this information, one readable Python instruction will be generated in the form of `"CONTROLLER_REQUEST_POTEN controller_object split_integer"`. This instruction will be further encoded using `HiL_client_communication_encode()` from `HiL_client_communication.py`.
 
 **REQUIREMENTS** <br>
 * Need the `HiL_client_communication.py` file
@@ -308,8 +308,8 @@ def HiL_client_set_temp_instruction(instruction):
 ```
 **DESCRIPTION** <br>
 This function is designed to generate an encoded message for setting the value for the temperature sensor on SHT20. <br>
-**Note: The following content is based on the assumption that there will also be ADC for SHT20:<br>**
-The aimed object (`controller_object`) and encoded aimed value for the temperature sensor on SHT20 (`split_integer`, 2-byte long) will be generated from the input string list and the `HiL_client_SHT20_ADC` function. Using this information, one readable Python instruction will be generated in the form of `"CONTROLLER_REQUEST_SHT20 controller_object split_integer"`. This instruction will be further encoded using `HiL_client_communication_encode()` from `HiL_client_communication.py`.
+**Note: The following content is based on the assumption that there will also be DAC for SHT20:<br>**
+The aimed object (`controller_object`) and encoded aimed value for the temperature sensor on SHT20 (`split_integer`, 2-byte long) will be generated from the input string list and the `HiL_client_SHT20_DAC` function. Using this information, one readable Python instruction will be generated in the form of `"CONTROLLER_REQUEST_SHT20 controller_object split_integer"`. This instruction will be further encoded using `HiL_client_communication_encode()` from `HiL_client_communication.py`.
 
 **REQUIREMENTS** <br>
 * Need the `HiL_client_communication.py` file
@@ -354,8 +354,8 @@ def HiL_client_set_humi_instruction(instruction):
 ```
 **DESCRIPTION** <br>
 This function is designed to generate an encoded message for setting the value for the humidity sensor on SHT20. <br>
-**Note: The following content is based on the assumption that there will also be ADC for SHT20:<br>**
-The aimed object (`controller_object`) and encoded aimed value for the humidity sensor on SHT20 (`split_integer`, 2-byte long) will be generated from the input string list and the `HiL_client_SHT20_ADC` function. Using this information, one readable Python instruction will be generated in the form of `"CONTROLLER_REQUEST_SHT20 controller_object split_integer"`. This instruction will be further encoded using `HiL_client_communication_encode()` from `HiL_client_communication.py`.
+**Note: The following content is based on the assumption that there will also be DAC for SHT20:<br>**
+The aimed object (`controller_object`) and encoded aimed value for the humidity sensor on SHT20 (`split_integer`, 2-byte long) will be generated from the input string list and the `HiL_client_SHT20_DAC` function. Using this information, one readable Python instruction will be generated in the form of `"CONTROLLER_REQUEST_SHT20 controller_object split_integer"`. This instruction will be further encoded using `HiL_client_communication_encode()` from `HiL_client_communication.py`.
 
 **REQUIREMENTS** <br>
 * Need the `HiL_client_communication.py` file
