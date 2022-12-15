@@ -23,7 +23,7 @@
 | **`HiL_client_tune_instruction`**             | potentiometer control           | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_set_temp_instruction`**         | SHT20 temperature selection     | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_set_humi_instruction`**         | SHT20 humidity selection        | _HiL_client.py_               |  ✅ Functional        |
-| **`HiL_client_check_if_instruction`**         | server data handler             | _HiL_client.py_               |  ✔️  Implemented       |
+| **`HiL_client_check_if_instruction`**         | server data handler             | _HiL_client.py_               |  ✅ Functional        |
 | [**HiL_client_communication.py**](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_client_communication.py)| | | |
 | **`HiL_client_communication_encode`**     | Encode message for transmission | _HiL_client_communication.py_ | ✅ Functional              |
 | **`HiL_client_communication_decode`**     | Decode received message         | _HiL_client_communication.py_ | ✅ Functional              |
