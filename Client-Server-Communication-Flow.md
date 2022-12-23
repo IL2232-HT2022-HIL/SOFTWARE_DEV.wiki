@@ -131,7 +131,10 @@ This can be things like button states or outputs from the MCU board that is requ
 **Supported `CONTROLLER_GET_GROUP` keywords:**<br>
 | **Message Type**                 | **Description**                            |
 |----------------------------------|--------------------------------------------|
-| CONTROLLER_GET_GROUP_BINARY      | get state of binary peripherals.           |
+| CONTROLLER_GET_GROUP_BINARY      | Get state of binary peripherals.           |
+| CONTROLLER_GET_GROUP_PWM         | Get duty cycle of PWM.                     |
+| CONTROLLER_GET_GROUP_DATA_STREAMS| Get data received over UART                |
+| CONTROLLER_GET_GROUP_SPI1        | Get data received over SPI1                |
 
 
 **RECIEVED MESSAGE STRUCTURE** <br>
