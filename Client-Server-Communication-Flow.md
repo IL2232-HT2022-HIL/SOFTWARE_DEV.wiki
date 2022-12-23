@@ -224,6 +224,14 @@ TO BE FILLED :)
 | TL2_Car                                               | 10                  |                    |
 | TL3_Car                                               | 11                  |                    |
 | TL4_Car                                               | 12                  |                    |
+| `CONTROLLER_GET_GROUP_PWM`                            | 1                   |                    |
+| PWM_MEASUREMENT                                       | 0                   |                    |
+| `CONTROLLER_GET_GROUP_POT_OBJECTS`                    | 2                   |                    |
+| HiL_Poti                                              | 0                   |                    |
+| `CONTROLLER_GET_GROUP_DATA_STREAMS`                   | 3                   |                    |
+| DATA_STREAM_OBJECTS_UART                              | 0                   |                    |
+| DATA_STREAM_OBJECTS_DISPLAY                           | 1                   |                    |
+| DATA_STREAM_OBJECTS_LIGHTS                            | 2                   |                    |
 
 
 
