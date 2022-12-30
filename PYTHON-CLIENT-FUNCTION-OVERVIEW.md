@@ -211,7 +211,64 @@ def HiL_client_push_instruction(instruction):
 	HiL_client_turn_off_instruction(binary_object)
 ```
 **DESCRIPTION** <br>
-This function is designed to generate an encoded message for pushing binary objects for a certain time. Unlike `HiL_client_turn_on_instruction` and `HiL_client_turn_off_instruction`, this function is more complex by combining these two functions. Information including `binary_object`, `wait_time`, and `time_unit `will be extracted from the input list. This binary object will be turned on using `HiL_client_turn_on_instruction`, sleep for a defined time interval, and be turned off using `HiL_client_turn_off_instruction`. 
+This function is designed to generate an encoded message for pushing binary objects active high for a certain time. Unlike `HiL_client_turn_on_instruction` and `HiL_client_turn_off_instruction`, this function is more complex by combining these two functions. Information including `binary_object`, `wait_time`, and `time_unit `will be extracted from the input list. This binary object will be turned on using `HiL_client_turn_on_instruction`, sleep for a defined time interval, and be turned off using `HiL_client_turn_off_instruction`. 
+
+**REQUIREMENTS** <br>
+* Need the `HiL_client_communication.py` file
+* Need the `time` library
+
+**SPECIFIED INPUTS** <br>
+```Python
+string_list
+```
+usage : 
+* It should be a string written based on a standard format.
+* `string_list[0]` should belong to `BINARY_OBJECTS` in `HiL_config.py`
+
+**SPECIFIED OUTPUT** <br>
+None<br>
+*The waiting time between turning on and off functions will be printed out.
+*If debug mode is on, then the Python instruction and the encoded message in turning on and off functions will be printed out.
+
+**ADDITIONAL COMMENTS** <br>
+None 
+
+</details>
+
+
+
+<details> 
+<summary>
+
+### `HiL_client_push_low_instruction`
+
+</summary>
+
+> Location: _HiL_client.py_
+
+```Python
+def HiL_client_push_low_instruction(string_list):
+		#Active low version of the push instruction
+	binary_object = string_list[0]
+	wait_time     = float(string_list[2])
+	time_unit     = string_list[3]
+
+	transaction_status = HiL_client_turn_off_instruction(binary_object)
+
+	if transaction_status is not OK:
+		return transaction_status # something bad happened, return error code
+
+
+	print("Pushing {} low for {} {}...".format(binary_object, wait_time, time_unit))
+	sleep_time = wait_time / (TIME_UNITS[time_unit])
+	time.sleep(sleep_time)
+
+	transaction_status = HiL_client_turn_on_instruction(binary_object)
+
+	return transaction_status
+```
+**DESCRIPTION** <br>
+This function is designed to generate an encoded message for pushing binary objects as active low for a certain time. Unlike `HiL_client_turn_on_instruction` and `HiL_client_turn_off_instruction`, this function is more complex by combining these two functions. Information including `binary_object`, `wait_time`, and `time_unit `will be extracted from the input list. This binary object will be turned off using `HiL_client_turn_off_instruction`, sleep for a defined time interval, and be turned on using `HiL_client_turn_on_instruction`. 
 
 **REQUIREMENTS** <br>
 * Need the `HiL_client_communication.py` file
