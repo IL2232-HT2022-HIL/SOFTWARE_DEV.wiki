@@ -20,6 +20,7 @@
 | **`HiL_client_turn_on_instruction`**          | turns on binary object          | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_turn_off_instruction`**         | turns off binary object         | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_push_instruction`**             | time based activation           | _HiL_client.py_               |  ✅ Functional        |
+| **`HiL_client_push_low:instruction`**         | time based activation           | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_tune_instruction`**             | potentiometer control           | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_set_temp_instruction`**         | SHT20 temperature selection     | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_set_humi_instruction`**         | SHT20 humidity selection        | _HiL_client.py_               |  ✅ Functional        |
