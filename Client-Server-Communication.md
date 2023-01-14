@@ -1,15 +1,44 @@
 # 📖 Overview
 
-This section explains how the communication between the Client and the Server is designed in order to translate a test script written in the Robot Framework file format to data streams that can be sent over a data link, such as Ethernet or USB. First, the fundamental principle of the message strategy is explained.
+Once the adapter board has been developed, it is physically possible to connect the system under test to the HiL-board. The HiL-board is now in charge of both providing the stimulus needed to validate the system that is being tested, and also record the stimulus response. In order to extract any useful use case out of the HiL-board, a communication strategy needs to be established to tell the system what should be done, and how the information about the system performance is going to be provided back to its user. One way of commanding the HiL-board is to pre-program its onboard flash with a set of instructions that need to be carried out and later use visual queues to represent the test result. However, this strategy is limiting the system to only perform one set of tests and the user has to visually inspect the system to know if the test is successful or not. If a middle step is failed, this would be complex to track down, due to the lacking human interface or logging possibilities.  
+
+In order to extend the functionality of the system, a self-developed HiL-client is introduced that will dynamically transmit, and receive data from the HiL-system. This client will receive a set of standardized instructions from a Robot Framework test file and will provide feedback on the test executions back to its user via logged Robot Framework reports. An overview of how the whole system is related can be found in the figure below: 
+
+The HiL-client can be run on any personal computer with a USB interface. Communication between the HiL-client and the HiL-board is established through this USB link. The user starts by writing its test instructions in a .robot-file. This file supplies the Python Client with the necessary information on what instructions need to be executed, and what responses are expected back. The HiL-client translates the instructions to messages that are sent over the communication link. The messages follow a self-developed communication standard, which will be described later in this section. Once the messages reach the HiL-board, dedicated software handles the requests from the client and ensures that appropriate firmware actions are taken. The stimulus or response is then transmitted, or received, via the adapter board to the system-under-test. This section aims to explain how the communication between the Client and the Server is designed in order to translate a test case written in Robot Framework to actual hardware-altering events in the HiL-board. First, the fundamental principle of how instructions are written is explained. This part is then followed by an in-depth look at how the self-developed communication protocol is defined and what properties it is offering.
+
+
+
 
 ## 🛰️ Message structure between client and server
 
-This project heavily relies that code is written in both the programming languages Python and C. It is therefore sought after to establish a communication strategy that is both easy to handle in respective programming languages. Since C does not natively support data structures such as dictionaries or strings, the communication is in a form that is by default supported by both C and Python. It should also be trivial to encode messages into a form that can be transmitted over ETHERNET or UART, and at the same time also be analyse-able with measurement tools, such as oscilloscopes. Because of this, integer arrays became the chosen structure for the communication. If all aspects were combined, it became evident that a "Two language breakdown" communication strategy was required to solve the task. It is of high priority that it should be possible to maintain a high level of readably and intuitiveness of the test script that the user of the HiL-system writes. The reason for this is that the HiL-system replaces the work that a human would do at a testing event. In one of such events, the tester would get a set of instructions to execute in order to validate the function of the design under test. It is therefore undesired that the tester should need to write lines of test commands with abstract language use or abbreviations for words instead of writing real sentences. 
+This project heavily relies on that code is written in both the programming languages Python and
+C. It is therefore sought after to establish a communication strategy that is both easy to handle
+in respective programming languages. Since C does not natively support data structures such
+as dictionaries or strings, the communication is in a form that is by default supported by both
+C and Python. It should also be trivial to encode messages into a form that can be transmitted
+over Ethernet, UART or any other common communication protocol. At the same time, the
+transmitted code should also be analyzable with measurement tools, such as oscilloscopes or
+logic analyzers to make the system easily debuggable.
+If all aspects were combined, it became evident through a first-principle design approach that
+a ”Two language breakdown” communication strategy was desired to solve the task. It is of
+high priority that it should be possible to maintain a high level of readability and intuitiveness
+of the test script that the user of the HiL-system writes, as shown in section 4.2.2. However, if
+these instructions were sent over to the HiL-server in its raw form, one might have difficulties
+implementing code in C to parse this information into useful actions. It is evidently undesired
+that the tester should need to write lines of actions with abstract language use or abbreviations
+for words instead of writing real sentences in order to make the parsing trivial. In order to get
+around the issue, it was decided to divide up every line of test instruction found in the .robot-
+file into several messages. The messages are sent one by one to the server, where they can be
+decoded and be responded to.
 
-In order to realise this desire, it was decided to divide up every line of test code into **two stages**: <br>
-First, every line of code is treated as one _instruction_. The _instruction_ should be the equivalent of a lab instruction that a person could have received in order to test the functionality of a product. After the instruction is read by the python client, that is interfacing with the test-script, it is translated into several _messages_. While instructions might not be trivial to directly translate into an array of integers that is sent from the client, the messages are aimed to be easier to translate to lower abstraction forms. The _messages_ are still readable, but only to the point where debugging of the code is achievable.
+After the instruction is read by the python client, which is interfacing with the test script, it
+is broken down into its atomic components. While instructions might not be trivial to directly
+translate into an array of integers that is sent from the client to the server, the messages are
+aimed to be in a low abstraction form that is easy to decode on the server side. The messages
+are still readable for humans, but only to the point where debugging the code is achievable.
 
-To best explain the difference between an _instruction_ and _messages_, an example of pushing a button is shown: 
+To best explain the difference between an instruction and messages, an example of pushing a
+button is shown:
 
 The instruction:
 ```
@@ -21,22 +50,106 @@ ACTUATE SW5 ON
 ..followed by 1 second of delay generated in the client..
 ACTUATE SW5 OFF
 ```
-In order to make the communication easily readable for humans, without having to send strings over the communication link, a set of defines found in the _HiL_config.h_ file on the HiL-server side and the [`HiL_config.py`](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_config.py) file on the HiL_client side are established to encode keywords into numbers. The idea is that it is desired to handle the parsing of the message in C as if we dealt with strings, but we represent every keyword by an integer instead without losing any readability. From a user perspective, the parsing will look no different compared to using dictionaries since the defined values are replaced in compile time. The only crucial part of the encoding and decoding process is that all messages agree with the defined communication strategy found on this page, and that the client side and server side have the same integer selected for every keyword. This can easily be established if a script is developed that auto-generates the `HiL_config.h` file based on the [`HiL_config.py`](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_config.py) file. This feature does not exists today, so the developer will have to make sure the config files matches manually.  
 
-The instructions are broken down into messages that can be transmitted with three to four integers. What is common for every Client message is that the transmission is composed of **three main parts**:
+Similar to how modern computers can run complex programs based on just a few different
+CPU instructions, the same principle can be applied to this self-developed message structure.
+Instructions can be based on simple messages, and those instructions can later be composed of
+even more complex instructions, creating the endless potential for reusability and instruction
+complexity.
+
+
+
+
+## Message Breakdown 
+
+Every instruction, no matter how complex or trivial it might be, is broken down into messages
+that are four bytes in size. What is common for every message sent from the client is that they
+will always be four bytes. As of today, there exist two distinct message types that can be used
+for transmission to the server. One of the message types is used when outputting states of the
+HiL-board is requested and one type is used for data collection from the HiL-board
+
+
+### `Message Type: value change (4 Bytes)`
+
+**Structure:** <br>
+`[CONTROLLER_REQUEST, CONTROLLER_OBJECT, CONTROLLER_ACTION1, CONTROLLER_ACTION2*]`
+
+**Description**
+
+This message type is used when a value of a peripheral that the HiL-board controls are going to be changed. This can be things like button states, emulated sensor values or initiation of certain functions. The message consists of three distinct parts: The Request, The Object and The Action. 
+
 
 `The request:` (1 Byte) <br>
-The request specifies what kind of message that is sent. It could for example specify that we want to change one of the button states, change an emulated sensor value or demand specific data from the Server. 
+The request specifies what kind of message that is sent. It could for example specify that we want to change one of the button states, change an emulated sensor value or demand specific data from the Server.
+
 
 `The object:` (1 Byte) <br>
-While the request specifies the type of message, the object keyword specifies more precisely what state is going to be changed. For example, if the request specified that a button will change state, the object would specify which button should be changed. In the case where the request would be to change a particular emulated sensor value coming from a task with multiple states, like the SHT20 sensor emulator, the object would specify which of the emulated values that should change. 
-
-`The action:` (1-2 Bytes) <br>
-Now when both the type of message, and the specific object that is being change has been identified, it is now time to specify the new state that is requested from the client. The action keywords contain the actual requested state that will be enforced on a specific peripheral or emulated state. If a switch is going to be switched on, the action keyword would specify this. Depending on the selected object, the action can be sent as 2 integers to handle situations where 16-bit values are required, for example when a 12-bit DAC value has to be specified.
+While the request specifies the type of message, the object keyword specifies more precisely what state is going to be changed. For example, if the request specified that a button will change state, the object would specify which button should be changed. In the case where the request would be to change a particular emulated sensor value coming from a task with multiple states, like the SHT20 sensor emulator, the object would specify which of the emulated values should change.
 
 
-Independent of the type of message, the first index of the array will be sent first. In the case for a client transmission to change a peripheral state, the general input structure would be something like the following: <br />
-`input_array = [REQUEST, OBJECT, ACTION1, ACTION2*]`
+`The action:` (1-2 Byte(s)) <br>
+Now when both the type of message, and the specific object that is being changed has been identified, it is now time to specify the new state that is requested from the client. The action keywords contain the actual requested state that will be enforced on a specific peripheral or emulated state. If a switch is going to be switched on, the action keyword would specify this. Depending on the selected object, the action can be sent as 2 integers to handle situations where 16-bit values are required, for example when a 12-bit DAC value has to be specified.
+\vspace{10pt}
+
+
+### `Message Type: value recieve (4 Bytes)`
+
+**Structure:** <br>
+`[CONTROLLER_REQUEST,CONTROLLER_GET_GROUP,CONTROLLER_GET_OBJECT, CONTROLLER_GET_ACTION]`
+
+**Description**
+
+This message type is used when a value of a peripheral that the HiL-board controls are going to be read back to the client. This can be things like button states or outputs from the MCU board that are required to assure a specific test can be verified. The structure of this message is similar to the `value change` frame, with a few modifications. The reason why this message type exists is that it was found that the decoding of the message in the server would be simplified by introducing a different type of message. The message contains the following fields: The Request, The Object group, The object and the Action. 
+
+`The request: (1 Byte)`<br>
+The request value is reserved to be GET, which is the state that will tell the server to start decoding a value receive message type instead of a value change type. 
+
+`The object group: (1 Byte)` <br>
+The object group specifies what type of information is desired. Objects with similar state structures can be handled in the same way. For example, all binary state objects could be grouped together and be treated the same. Similarly, every type of buffer that needs to be read back to the client also shares the same kind of properties. 
+
+`The object: (1 Byte)` <br>
+To be able to distinguish between different objects with similar properties, a byte is reserved to be able to select one particular object. This byte replaces one of the action bytes in the receive type, which is the primary reason why the receive type was created. 
+
+`The Action: (1 Byte)´ <br>
+The action byte is a byte that may be used to further break down the request. If, for example, an object is a buffer, one value of the action could reset the buffer to be read, and another value could tell the server to supply the next value. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+***
+
+
+
+
+
+
+In order to make the communication easily readable for humans, without having to send strings over the communication link, a set of defines found in the _HiL_config.h_ file on the HiL-server side and the [`HiL_config.py`](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_config.py) file on the HiL_client side are established to encode keywords into numbers. The idea is that it is desired to handle the parsing of the message in C as if we dealt with strings, but we represent every keyword by an integer instead without losing any readability. From a user perspective, the parsing will look no different compared to using dictionaries since the defined values are replaced in compile time. The only crucial part of the encoding and decoding process is that all messages agree with the defined communication strategy found on this page, and that the client side and server side have the same integer selected for every keyword. This can easily be established if a script is developed that auto-generates the `HiL_config.h` file based on the [`HiL_config.py`](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_config.py) file. This feature does not exists today, so the developer will have to make sure the config files matches manually.  
+
+
+
 
 **To give a dummy example, something like this could be sent:**
 
