@@ -64,18 +64,21 @@ complexity.
 
 Every instruction, no matter how complex or trivial it might be, is broken down into messages
 that are four bytes in size. What is common for every message sent from the client is that they
-will always be four bytes. As of today, there exist two distinct message types that can be used
+will always be four bytes. As of today, there exist two distinct message types, `value change` and `value receive`, that can be used
 for transmission to the server. One of the message types is used when outputting states of the
 HiL-board is requested and one type is used for data collection from the HiL-board
 
+<details> 
+<summary>
 
 ### `Message Type: value change (4 Bytes)`
+
+</summary>
 
 **Structure:** <br>
 `[CONTROLLER_REQUEST, CONTROLLER_OBJECT, CONTROLLER_ACTION1, CONTROLLER_ACTION2*]`
 
-**Description**
-
+**Description** <br>
 This message type is used when a value of a peripheral that the HiL-board controls are going to be changed. This can be things like button states, emulated sensor values or initiation of certain functions. The message consists of three distinct parts: The Request, The Object and The Action. 
 
 
@@ -89,16 +92,27 @@ While the request specifies the type of message, the object keyword specifies mo
 
 `The action:` (1-2 Byte(s)) <br>
 Now when both the type of message, and the specific object that is being changed has been identified, it is now time to specify the new state that is requested from the client. The action keywords contain the actual requested state that will be enforced on a specific peripheral or emulated state. If a switch is going to be switched on, the action keyword would specify this. Depending on the selected object, the action can be sent as 2 integers to handle situations where 16-bit values are required, for example when a 12-bit DAC value has to be specified.
-\vspace{10pt}
 
+</details> 
+
+
+
+
+
+<details> 
+<summary>
 
 ### `Message Type: value recieve (4 Bytes)`
+
+</summary>
+
+
+
 
 **Structure:** <br>
 `[CONTROLLER_REQUEST,CONTROLLER_GET_GROUP,CONTROLLER_GET_OBJECT, CONTROLLER_GET_ACTION]`
 
-**Description**
-
+**Description** <br>
 This message type is used when a value of a peripheral that the HiL-board controls are going to be read back to the client. This can be things like button states or outputs from the MCU board that are required to assure a specific test can be verified. The structure of this message is similar to the `value change` frame, with a few modifications. The reason why this message type exists is that it was found that the decoding of the message in the server would be simplified by introducing a different type of message. The message contains the following fields: The Request, The Object group, The object and the Action. 
 
 `The request: (1 Byte)`<br>
@@ -110,33 +124,10 @@ The object group specifies what type of information is desired. Objects with sim
 `The object: (1 Byte)` <br>
 To be able to distinguish between different objects with similar properties, a byte is reserved to be able to select one particular object. This byte replaces one of the action bytes in the receive type, which is the primary reason why the receive type was created. 
 
-`The Action: (1 Byte)´ <br>
+`The Action: (1 Byte)` <br>
 The action byte is a byte that may be used to further break down the request. If, for example, an object is a buffer, one value of the action could reset the buffer to be read, and another value could tell the server to supply the next value. 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+</details> 
 
 
 ***
