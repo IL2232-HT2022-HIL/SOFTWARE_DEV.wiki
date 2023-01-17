@@ -4,10 +4,11 @@ Once the adapter board has been developed, it is physically possible to connect 
 
 In order to extend the functionality of the system, a self-developed HiL-client is introduced that will dynamically transmit, and receive data from the HiL-system. This client will receive a set of standardized instructions from a Robot Framework test file and will provide feedback on the test executions back to its user via logged Robot Framework reports. An overview of how the whole system is related can be found in the figure below: 
 
-The HiL-client can be run on any personal computer with a USB interface. Communication between the HiL-client and the HiL-board is established through this USB link. The user starts by writing its test instructions in a .robot-file. This file supplies the Python Client with the necessary information on what instructions need to be executed, and what responses are expected back. The HiL-client translates the instructions to messages that are sent over the communication link. The messages follow a self-developed communication standard, which will be described later in this section. Once the messages reach the HiL-board, dedicated software handles the requests from the client and ensures that appropriate firmware actions are taken. The stimulus or response is then transmitted, or received, via the adapter board to the system-under-test. This section aims to explain how the communication between the Client and the Server is designed in order to translate a test case written in Robot Framework to actual hardware-altering events in the HiL-board. First, the fundamental principle of how instructions are written is explained. This part is then followed by an in-depth look at how the self-developed communication protocol is defined and what properties it is offering.
+![Stack_overview](https://user-images.githubusercontent.com/51445907/212887756-a09875a1-2321-4c63-9fed-e6944e6f0725.png)
 
 
 
+The HiL-client can be run on any personal computer with a USB interface. Communication between the HiL-client and the HiL-board is established through this USB link. The user starts by writing its test instructions in a .robot-file. This file supplies the Python Client with the necessary information on what instructions need to be executed, and what responses are expected back. The HiL-client translates the instructions to messages that are sent over the communication link. The messages follow a self-developed communication standard, which will be described later on this page. Once the messages reach the HiL-board, dedicated software handles the requests from the client and ensures that appropriate firmware actions are taken. The stimulus or response is then transmitted, or received, via the adapter board to the system-under-test. This page aims to explain how the communication between the Client and the Server is designed in order to translate a test case written in Robot Framework to actual hardware-altering events in the HiL-board. First, the fundamental principle of how instructions are written is explained. This part is then followed by an in-depth look at how the self-developed communication protocol is defined and what properties it is offering.
 
 ## 🛰️ Message structure between client and server
 
@@ -18,20 +19,21 @@ as dictionaries or strings, the communication is in a form that is by default su
 C and Python. It should also be trivial to encode messages into a form that can be transmitted
 over Ethernet, UART or any other common communication protocol. At the same time, the
 transmitted code should also be analyzable with measurement tools, such as oscilloscopes or
-logic analyzers to make the system easily debuggable.
-If all aspects were combined, it became evident through a first-principle design approach that
-a ”Two language breakdown” communication strategy was desired to solve the task. It is of
-high priority that it should be possible to maintain a high level of readability and intuitiveness
-of the test script that the user of the HiL-system writes, as shown in section 4.2.2. However, if
-these instructions were sent over to the HiL-server in its raw form, one might have difficulties
-implementing code in C to parse this information into useful actions. It is evidently undesired
-that the tester should need to write lines of actions with abstract language use or abbreviations
-for words instead of writing real sentences in order to make the parsing trivial. In order to get
-around the issue, it was decided to divide up every line of test instruction found in the .robot-
-file into several messages. The messages are sent one by one to the server, where they can be
-decoded and be responded to.
+logic analyzers to make the system trivial to debug.
 
-After the instruction is read by the python client, which is interfacing with the test script, it
+
+If all aspects were combined, it became evident through a first-principle design approach that
+a **”Two language breakdown”** communication strategy was desired to solve the task. It is of
+high priority that it should be possible to maintain a high level of readability and intuitiveness
+of the test script that the user of the HiL-system writes. However, if these instructions were sent 
+over to the HiL-server in its raw form, one might have difficulties implementing code in C to parse 
+this information into useful actions. It is evidently undesired that the tester should need to write 
+lines of actions with abstract language use or abbreviations for words instead of writing real sentences 
+in order to make the parsing in the HiL-board software trivial. 
+
+In order to get around the issue, it was decided to divide up every line of test instruction found in the
+ .robot-file into several primitive "messages". The messages are sent one by one to the server, where they can be 
+decoded and be responded to. After the instruction is read by the python client, which is interfacing with the test script, it
 is broken down into its atomic components. While instructions might not be trivial to directly
 translate into an array of integers that is sent from the client to the server, the messages are
 aimed to be in a low abstraction form that is easy to decode on the server side. The messages
@@ -50,23 +52,26 @@ ACTUATE SW5 ON
 ..followed by 1 second of delay generated in the client..
 ACTUATE SW5 OFF
 ```
-
 Similar to how modern computers can run complex programs based on just a few different
 CPU instructions, the same principle can be applied to this self-developed message structure.
 Instructions can be based on simple messages, and those instructions can later be composed of
 even more complex instructions, creating the endless potential for reusability and instruction
-complexity.
-
-
-
+complexity. In this way, we can limit the amount of C code that need to be written and instead
+use the great potential of python to let a developer quickly implement instructions that might 
+fit the need of the application that will be tested. Furthermore, a developer implementing 
+functions in python will not be dependent on board hardware in order to further develop the system. 
 
 ## Message Breakdown 
+
+
+
+**From Client to Server:**
 
 Every instruction, no matter how complex or trivial it might be, is broken down into messages
 that are four bytes in size. What is common for every message sent from the client is that they
 will always be four bytes. As of today, there exist two distinct message types, `value change` and `value receive`, that can be used
 for transmission to the server. One of the message types is used when outputting states of the
-HiL-board is requested and one type is used for data collection from the HiL-board
+HiL-board is requested and one type is used for data collection from the HiL-board.
 
 <details> 
 <summary>
@@ -107,8 +112,6 @@ Now when both the type of message, and the specific object that is being changed
 </summary>
 
 
-
-
 **Structure:** <br>
 `[CONTROLLER_REQUEST,CONTROLLER_GET_GROUP,CONTROLLER_GET_OBJECT, CONTROLLER_GET_ACTION]`
 
@@ -130,14 +133,48 @@ The action byte is a byte that may be used to further break down the request. If
 </details> 
 
 
-***
+**From Server to Client:**
+
+A single type of message from the server to the client exist as of today, which is conveniently called the `response message`.
+This lightweight message type is a reply coming from the server that only consists of two bytes. In order to provide validity of every response back to the client, 4 bits are reserved for status messages and 12 bits are reserved for the actual response. If the
+user of the system tries to access a button state that does not exist, an message with content in bits 12-15 can be sent back to the client from the server, indicating that an error has been generated while the request was received. 16 different error codes can therefore be defined for each type of message and the returned status bits can be assigned a meaning in the client. 
+
+![Response_structure](https://user-images.githubusercontent.com/51445907/212887548-5fae599a-5a89-40cf-ae5b-dcbe9e04951b.png)
+
+**Structure:** <br>
+`[VALUE1,VALUE2]`
 
 
 
 
+### Encoding and Decoding of Messages
 
 
-In order to make the communication easily readable for humans, without having to send strings over the communication link, a set of defines found in the _HiL_config.h_ file on the HiL-server side and the [`HiL_config.py`](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_config.py) file on the HiL_client side are established to encode keywords into numbers. The idea is that it is desired to handle the parsing of the message in C as if we dealt with strings, but we represent every keyword by an integer instead without losing any readability. From a user perspective, the parsing will look no different compared to using dictionaries since the defined values are replaced in compile time. The only crucial part of the encoding and decoding process is that all messages agree with the defined communication strategy found on this page, and that the client side and server side have the same integer selected for every keyword. This can easily be established if a script is developed that auto-generates the `HiL_config.h` file based on the [`HiL_config.py`](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_config.py) file. This feature does not exists today, so the developer will have to make sure the config files matches manually.  
+In order to make the communication easily readable for humans, without having to send strings
+over the communication link, a configuration file format is defined as a part of the communication strategy. 
+There exist a file on the client side ([`HiL_config.py`](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_config.py)) and a file on the server side ()
+
+and one file on the server side with information about the particular HiL-platform
+that is in use. The vital aspect of the files is that all information about what requests, objects
+and object groups are available to use. This file could be different for every platform, and be
+adapted to every need. For example, one HiL-platform may have a different set of buttons
+with different names compared to another system under test.
+
+Additionally, the idea is that it is
+desired to handle the parsing of the message in C as if we dealt with strings, but we replace every
+defined keyword found in the configuration file with an integer in compile time. Additionally,
+this strategy would make the name of the requests, objects and object group have no effect on
+computational time since the defined keywords are just placeholders in the code until compile
+time. From a user perspective, the parsing will look no different compared to using dictionaries
+since the defined values are replaced in compile time. The vital part of this strategy is that
+the file that the python client uses for encoding all messages matches the decoding file in the
+HiL-Server
+
+In order to make the communication easily readable for humans, without having to send strings over the communication link, a set of defines found in the _HiL_config.h_ file on the HiL-server side and the  file on the HiL_client side are established to encode keywords into numbers. 
+
+The only crucial part of the encoding and decoding process is that all messages agree with the defined communication strategy found on this page, and that the client side and server side have the same integer selected for every keyword. This can easily be established if a script is developed that auto-generates the `HiL_config.h` file based on the [`HiL_config.py`](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_config.py) file. This feature does not exists today, so the developer will have to make sure the config files matches manually.  
+
+
 
 
 
