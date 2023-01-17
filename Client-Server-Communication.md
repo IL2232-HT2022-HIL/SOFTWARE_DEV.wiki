@@ -144,21 +144,22 @@ user of the system tries to access a button state that does not exist, an messag
 **Structure:** <br>
 `[VALUE1,VALUE2]`
 
+## Encoding and Decoding of Messages
+
+In order to make the core messages sent from the client easily readable for humans, easy to decode in the C-code and always be able to maintain a constant 4 byte size, a CAN dbc-file like encoding/decoding strategy is put in place. In a dbc-file, the meaning of every bit and byte of a message with a unique message ID is stored locally on the device that receives the messages. In that way, the naming of variables have no impact on the amount of information that needs to be sent from one point to another in a network. The HiL-system share a lot of similarities to how a system with a CAN bus would interact with its surrounding. A key aspect of the HiL system is that the client should only be seen as an extension of the HiL-server from a functionality perspective. Since the offered functionality of the HiL-server is known, and that code can be rewritten and uploaded for both the server and the client, we can anticipate every message that is going to be sent from the client. Therefore, applying the same methodology of detaching names from content that is used in CAN-bus systems can be applied to this system. 
+
+There exist a file on the client side ([`HiL_config.py`](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_config.py)) and a file on the server side ([`HiL_config.h`](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Board-code/HiL_Board/HiL_code/Inc/HiL_config.h)). These two files contain the encoding and decoding instructions to convert strings of any size in the client to 8-bit integers that is sent to the HiL-server. 
 
 
+This file could be different for every platform, and be
+adapted to every need. For example, one HiL-platform may have a different set of buttons
+with different names compared to another system under test.
 
-### Encoding and Decoding of Messages
 
-
-In order to make the communication easily readable for humans, without having to send strings
-over the communication link, a configuration file format is defined as a part of the communication strategy. 
-There exist a file on the client side ([`HiL_config.py`](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_config.py)) and a file on the server side ()
 
 and one file on the server side with information about the particular HiL-platform
 that is in use. The vital aspect of the files is that all information about what requests, objects
-and object groups are available to use. This file could be different for every platform, and be
-adapted to every need. For example, one HiL-platform may have a different set of buttons
-with different names compared to another system under test.
+and object groups are available to use. 
 
 Additionally, the idea is that it is
 desired to handle the parsing of the message in C as if we dealt with strings, but we replace every
@@ -170,9 +171,53 @@ since the defined values are replaced in compile time. The vital part of this st
 the file that the python client uses for encoding all messages matches the decoding file in the
 HiL-Server
 
-In order to make the communication easily readable for humans, without having to send strings over the communication link, a set of defines found in the _HiL_config.h_ file on the HiL-server side and the  file on the HiL_client side are established to encode keywords into numbers. 
+
+
+
+Since 
+
+
+
+```C
+switch(recieved_data[CONTROLLER_REQUEST])
+{
+	case CONTROLLER_REQUEST_GET: 
+
+		HiL_controller_send_message();
+		break;
+
+	case CONTROLLER_REQUEST_ACTUATE:
+			
+		controller_reply[CONTROLLER_VALUE1] =  HiL_mcu_commands_binary_action( recieved_data[CONTROLLER_OBJECT],
+										       recieved_data[CONTROLLER_ACTION1]);	
+		HiL_gateway_transmit_message(controller_reply[CONTROLLER_VALUE1],
+	                                     controller_reply[CONTROLLER_VALUE2]);			
+		break;
+
+	case CONTROLLER_REQUEST_POTENTIOMETER:
+	
+		controller_reply[CONTROLLER_VALUE1] = HiL_mcu_commands_potentiometer_emulator( recieved_data[CONTROLLER_ACTION1],
+											       recieved_data[CONTROLLER_ACTION2]);
+		HiL_gateway_transmit_message(controller_reply[CONTROLLER_VALUE1],
+		                             controller_reply[CONTROLLER_VALUE2]);
+		break;
+
+       default: 
+
+		// Reply with error
+		controller_reply[CONTROLLER_VALUE1] = CONTROLLER_ERROR_UNSPECIFIED;
+
+		HiL_gateway_transmit_message( controller_reply[CONTROLLER_VALUE1],
+			                      controller_reply[CONTROLLER_VALUE2]);
+....
+```
+
 
 The only crucial part of the encoding and decoding process is that all messages agree with the defined communication strategy found on this page, and that the client side and server side have the same integer selected for every keyword. This can easily be established if a script is developed that auto-generates the `HiL_config.h` file based on the [`HiL_config.py`](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_config.py) file. This feature does not exists today, so the developer will have to make sure the config files matches manually.  
+
+
+
+
 
 
 
