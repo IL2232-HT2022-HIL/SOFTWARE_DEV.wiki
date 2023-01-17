@@ -146,38 +146,14 @@ user of the system tries to access a button state that does not exist, an messag
 
 ## Encoding and Decoding of Messages
 
-In order to make the core messages sent from the client easily readable for humans, easy to decode in the C-code and always be able to maintain a constant 4 byte size, a CAN dbc-file like encoding/decoding strategy is put in place. In a dbc-file, the meaning of every bit and byte of a message with a unique message ID is stored locally on the device that receives the messages. In that way, the naming of variables have no impact on the amount of information that needs to be sent from one point to another in a network. The HiL-system share a lot of similarities to how a system with a CAN bus would interact with its surrounding. A key aspect of the HiL system is that the client should only be seen as an extension of the HiL-server from a functionality perspective. Since the offered functionality of the HiL-server is known, and that code can be rewritten and uploaded for both the server and the client, we can anticipate every message that is going to be sent from the client. Therefore, applying the same methodology of detaching names from content that is used in CAN-bus systems can be applied to this system. 
+In order to make the core messages sent from the client easily readable for humans, easy to decode in the C-code and always be able to maintain a constant 4 byte size, a CAN dbc-file like encoding/decoding strategy is put in place. In a dbc-file, the meaning of every bit and byte of a message with a unique message ID is stored locally on the device that receives the messages. In that way, the naming of variables have no impact on the amount of information that needs to be sent from one point to another in a network. The HiL-system share a lot of similarities to how a system with a CAN bus connection would interact with its surrounding. A key aspect of the HiL system is that the client should only be seen as an extension of the HiL-server from a functionality perspective. Since the offered functionality of the HiL-server is known, and that code can be rewritten and uploaded to both the server and the client, we can anticipate every message that is going to be sent from the client and make update to the firmware if needed. Therefore, applying the same methodology of detaching names from content that is used in CAN-bus systems can be applied to this system. 
 
-There exist a file on the client side ([`HiL_config.py`](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_config.py)) and a file on the server side ([`HiL_config.h`](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Board-code/HiL_Board/HiL_code/Inc/HiL_config.h)). These two files contain the encoding and decoding instructions to convert strings of any size in the client to 8-bit integers that is sent to the HiL-server. 
-
-
-This file could be different for every platform, and be
-adapted to every need. For example, one HiL-platform may have a different set of buttons
+In order to achieve this behaviour, there exist a file on the client side ([`HiL_config.py`](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_config.py)) and a file on the server side ([`HiL_config.h`](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Board-code/HiL_Board/HiL_code/Inc/HiL_config.h)) that are referred to as configure files. These two files contain the encoding and decoding instructions to convert strings of any size in the client to 8-bit integers that is sent to the HiL-server. Additionally, peripheral parameters such as ADC resolution and voltage reference values can be stored in these files. These files could be different for every platform, and be adapted to every need. For example, one HiL-platform may have a different set of buttons
 with different names compared to another system under test.
 
+A great addition to encode data as integers instead of strings is the fact that the programming language C does not handle strings very well. However, we still want to be able to produce readable code without if-statements containing pure integers as reference values for certain actions. The reader should be remembered that this project should not be dependent on the target system-under-test. It should rather be able to adapt itself for future project that may need to be tested automatically. The core idea is to find a way to to handle the parsing of the incoming message in C as if we dealt with strings, but we use integers as compare values instead. In order to solve this task, [switch statements](https://en.wikipedia.org/wiki/Switch_statement) are used alongside with names of the requests, objects and actions as pre-defined values coming from the configure file as the cases. Since the constant values are simply placeholders for integers that gets replaced in compile time, the name length will have no impact on computational time. From a user perspective, the parsing will look no different compared to using python dictionaries. By using the `default` case, undefined keywords, names, objects and actions can be caught and error messages can be sent back to the client. This strategy therefore also offers great input protection and mitigate the risk of crashes due to undefined input code. 
 
-
-and one file on the server side with information about the particular HiL-platform
-that is in use. The vital aspect of the files is that all information about what requests, objects
-and object groups are available to use. 
-
-Additionally, the idea is that it is
-desired to handle the parsing of the message in C as if we dealt with strings, but we replace every
-defined keyword found in the configuration file with an integer in compile time. Additionally,
-this strategy would make the name of the requests, objects and object group have no effect on
-computational time since the defined keywords are just placeholders in the code until compile
-time. From a user perspective, the parsing will look no different compared to using dictionaries
-since the defined values are replaced in compile time. The vital part of this strategy is that
-the file that the python client uses for encoding all messages matches the decoding file in the
-HiL-Server
-
-
-
-
-Since 
-
-
-
+The code below illustrate an example of how a message can be decoded using switch cases. The request (byte 0) can be found by comparing the incoming byte value, located in `recieved_data[CONTROLLER_REQUEST]` to the defined values of GET (0), ACTUATE (1), POTENTIOMETER (2):
 ```C
 switch(recieved_data[CONTROLLER_REQUEST])
 {
@@ -212,16 +188,13 @@ switch(recieved_data[CONTROLLER_REQUEST])
 ....
 ```
 
+This list summarises the clear benefits of the encoding/decode strategy:
+* Every message is always 4 bytes long.
+* Every message variable name have no effect on computational time.
+* Undefined messages get easily captured by default switch cases, and can be dealt with accordingly. 
+* The C code is readable until compile time, but does not utilise any string comparisons. 
 
-The only crucial part of the encoding and decoding process is that all messages agree with the defined communication strategy found on this page, and that the client side and server side have the same integer selected for every keyword. This can easily be established if a script is developed that auto-generates the `HiL_config.h` file based on the [`HiL_config.py`](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_config.py) file. This feature does not exists today, so the developer will have to make sure the config files matches manually.  
-
-
-
-
-
-
-
-
+The only crucial part of the encoding and decoding process is that all messages agree with the defined communication strategy found on this page, and that the client side and server side have the same integer selected for every keyword. This can easily be established if a script is developed that auto-generates the configure [`HiL_config.py`](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_config.py) based on the [`HiL_config.h`](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Board-code/HiL_Board/HiL_code/Inc/HiL_config.h) file. This feature does not exists today, so the developer will have to make sure the config files matches manually.  
 
 
 **To give a dummy example, something like this could be sent:**
