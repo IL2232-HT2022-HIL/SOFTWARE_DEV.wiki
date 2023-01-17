@@ -196,54 +196,28 @@ This list summarises the clear benefits of the encoding/decode strategy:
 
 The only crucial part of the encoding and decoding process is that all messages agree with the defined communication strategy found on this page, and that the client side and server side have the same integer selected for every keyword. This can easily be established if a script is developed that auto-generates the configure [`HiL_config.py`](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_config.py) based on the [`HiL_config.h`](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Board-code/HiL_Board/HiL_code/Inc/HiL_config.h) file. This feature does not exists today, so the developer will have to make sure the config files matches manually.  
 
+## 💬 Message Transactions
 
-**To give a dummy example, something like this could be sent:**
+## Core Concept
+The final step in the communication protocol is the transaction structure. The communication scheme consists of a "Call-and-response" interaction, where the Client is in full control of the messages sent back and forth between the client and server.
 
-If a user would want to turn on a led, the message composed by keywords found in the __HiL_config.h_ files could be:<br />
-`ACTUATE SW5 ON` <br>
-with the encoding, it could be translated into: <br>
-`[0,0,1]` <br>
-and sent as: <br>
-`0 -> 0 -> 1`
+Every transaction start with an asynchronous request from the client. In order to validate every message that is sent from the Python Client, the server is expected to respond. For example, if the client would send a message to turn on a particular switch, the server would try to decode the message, perform the request and return a command indicating if the message was successfully managed. The same behaviour is utilised when information is sent from the server. As previously mentioned, 12 bits will be used to send back reply information, and 4 bits are reserved for status/error codes. 
 
-If the two examples given in this part are combined, the whole structure of the HiL-Client can be displayed. <br>
-Let's assume that it is desired to turn on switch SW5 for one second. This is what would happen in the HiL-Client: 
+If the server is not able to complete the request from the client, an error code can be sent back, which will be handled inside the client with pre-defined meaning of every error code. The Python Client could for example receive an error code indicating that the switch the user tries to actuate is in fact non-existent. This could for example happen if the code developer updates the python client with new switch functionality, but forgets to update the code on the board side. Another possible cause could be that the code developer is using a configure file that is meant to be used for another HiL-platform. The transactions are designed in this way to be able to track down errors down to a single message and also mitigate the risk of overflowing message buffers on the HiL-server side. 
 
-**The overall structure** <br>
-`Instruction` -> `Messages` -> `Arrays`
+## Message manipulation
 
-**Step-by-step** <br>
+A big challenge with the communication transaction design is the fact that only one command can get sent at a time and only 2 bytes of data can be received at a time. This means that particular actions, such as turning on all buttons at once, is not natively supported as of today. Furthermore, receiving a data stream might seem like an impossible task too. In order to still be able to receive a data buffer from the server, the messages sent from the client can be creatively implemented. To motivate this claim, a transmission of a UART buffer could serve as a good example:
 
-`Instruction` <br>
+If the buffer is 128 bytes long, it can't be sent with one reply back to the server. In order to still receive all 128 bytes, the client can utilise the define message structure to command the server to reply with 1 byte of the buffer at a time. Two `action` values of the `value receive` message type can be defined: one value that will reset the buffer pointer, and one value that will get the value being pointed at, and then iterate the pointer value by one. In this way, a reset message can be sent first, followed by 128 "get next byte" messages. This makes the system be able to extract a buffer of any size, only using 4 bytes of command information. 
 
-```
-push SW5 for 1 second
-```
+## Summary 
 
-`Messages` <br>
-
-```
-ACTUATE SW5 ON
-..followed by 1 second of delay generated in the client..
-ACTUATE SW5 OFF
-```
-
-`Arrays` <br>
-```
-[1,0,1,0]
-..1 second delay..
-[1,0,0,0]
-```
-
-# 💬 Message Transactions
-
-The communication scheme consists of a classic Client-Server interaction, where the Python script is the Client side and the HiL_board is the server side. The Client is in full control of the messages sent back and forth between the client and server. Every transaction start with an asynchronous request from the client. In order to validate every message that is sent from the Python Client, the server is expected to respond with a status message. For example, if the client would send a message to turn on a particular switch, the server would try to decode the message, perform the request and return a command indicating if the message was successfully sent. However, if the server is not able to complete the request from the client, an error code can be sent back, which will be handled inside the client with pre-defined meaning of every error code. The Python Client could for example receive an error code indicating that the switch the user tries to actuate is in fact non-existent. This could for example happen if the code developer updates the python client with new switch functionality, but forgets to update the code on the board side. Another possible cause could be that the code developer is using a configure file that is meant to be used for another HiL-platform. The message transactions are designed in such way that debugging the code should be easy and be assisting the user of what might have gone wrong. 
-
-The general strategy for the messages are as following: <br>
+The general strategy for the message transactions are as following: <br>
 * One message only control one feature of the HiL_board (not multiple buttons at the time for example). If a user want to engage several buttons at once, this feature has to be abstracted in the python client code.
 * Every message to the HiL_board result in a reply (with request information or status of request).
-* If no reply received, something went wrong and the test is failed.
-* Every keyword or value is 1 Byte in size.
+* If no reply received, something went wrong and the test is failed due to server timeout.
+* If more than 12 bits of data is requested from the server at a time, several requests need to be sent from the client and later be stitched together in the client software. 
 
 ## 🔖 Message Transaction Definitions
 
@@ -300,18 +274,6 @@ This can be things like button states or outputs from the MCU board that is requ
 _* VALUE2 might be omitted depending on type of object the message handles._ <br>
 In case VALUE2 is used, it will be combined with VALUE1 to form a 16-bit number. In this case, VALUE1 is the lower part of the 16-bit number. In other words: 
 > Combined_16_bit_value = (VALUE2 << 8) + VALUE1
-
-
-
-
-
-
-## ❔ Examples of Transaction flow 
-
-
-TO BE FILLED :)
-
-
 
 
 # 🗒️  Summary of supported communication as of today: 
@@ -394,6 +356,48 @@ TO BE FILLED :)
 
 
 
+# Examples of The Communication Strategy in Action
+
+
+
+
+**To give a dummy example, something like this could be sent:**
+
+If a user would want to turn on a led, the message composed by keywords found in the __HiL_config.h_ files could be:<br />
+`ACTUATE SW5 ON` <br>
+with the encoding, it could be translated into: <br>
+`[0,0,1]` <br>
+and sent as: <br>
+`0 -> 0 -> 1`
+
+If the two examples given in this part are combined, the whole structure of the HiL-Client can be displayed. <br>
+Let's assume that it is desired to turn on switch SW5 for one second. This is what would happen in the HiL-Client: 
+
+**The overall structure** <br>
+`Instruction` -> `Messages` -> `Arrays`
+
+**Step-by-step** <br>
+
+`Instruction` <br>
+
+```
+push SW5 for 1 second
+```
+
+`Messages` <br>
+
+```
+ACTUATE SW5 ON
+..followed by 1 second of delay generated in the client..
+ACTUATE SW5 OFF
+```
+
+`Arrays` <br>
+```
+[1,0,1,0]
+..1 second delay..
+[1,0,0,0]
+```
 
 
 
