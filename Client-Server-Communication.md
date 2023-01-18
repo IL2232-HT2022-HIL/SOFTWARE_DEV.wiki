@@ -294,7 +294,7 @@ The `value receive` message type composed by keywords found in the __HiL_config.
 `Object` = UART (defined as 1)<br>
 `Action` = reset (defined as 0), next_byte (defined as 1) <br>
 
-.. Which create the message(s):
+.. Which create the message(s): <br>
 `GET DATA_STREAMS UART reset` <br>
 `GET DATA_STREAMS UART next_byte` <br>
 
@@ -317,29 +317,39 @@ read UART
 
 ```
 `GET DATA_STREAMS UART reset` <br>
-
-ACTUATE SW5 OFF
+`GET DATA_STREAMS UART next_byte` <br>
+`GET DATA_STREAMS UART next_byte` <br>
+...
+`GET DATA_STREAMS UART next_byte` <br>
 ```
 
 `Arrays` <br>
 ```
-[1,0,1,0]
-..1 second delay..
-[1,0,0,0]
+`[0,4,1,0]` <br>
+`[0,4,1,1]` <br>
+`[0,4,1,1]` <br>
+...
+`[0,4,1,1]` <br>
 ```
 
 **Client Server interaction** <br>
 **Client:** 
-`ACTUATE SW5 ON` <br>
+`GET DATA_STREAMS UART reset` <br>
 **Server:** 
 `OK`<br>
-
-..1 second delay..
-
 **Client:** 
-`ACTUATE SW5 OFF` <br>
+`GET DATA_STREAMS UART next_byte` <br>
 **Server:** 
-`OK`<br>
+`H`<br>
+**Client:** 
+`GET DATA_STREAMS UART next_byte` <br>
+**Server:** 
+`E`<br>
+**Client:** 
+`GET DATA_STREAMS UART next_byte` <br>
+**Server:** 
+`L`<br>
+....
 
 
 
