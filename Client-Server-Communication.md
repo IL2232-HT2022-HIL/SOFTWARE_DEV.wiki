@@ -221,6 +221,131 @@ The general strategy for the message transactions are as following: <br>
 * If no reply received, something went wrong and the test is failed due to server timeout.
 * If more than 12 bits of data is requested from the server at a time, several requests need to be sent from the client and later be stitched together in the client software. 
 
+
+
+
+# Examples of The Communication Strategy in Action
+
+## Commanding digital outputs
+
+If a user would want to turn on a led with a switch (SW5), the `value change` message type composed by keywords found in the __HiL_config.h_ files could be:<br />
+`Request` = ACUTATE (defined as 0)<br>
+`Object `  = SW5 (defined as 0)<br>
+`Action1` = ON (defined as 1)<br>
+`Action2` = Not used <br>
+
+.. Which create the message:
+`ACTUATE SW5 ON` <br>
+With encoding, it could be translated into: <br>
+`[0,0,1,0]` <br>
+and sent as: <br>
+`0 -> 0 -> 1 -> 0`
+
+Let's now assume that it is desired to turn on switch SW5 for one second. This is what would happen in the HiL-Client: 
+
+**The overall structure** <br>
+`Instruction` -> `Messages` -> `Arrays`
+
+**Step-by-step** <br>
+
+`Instruction` <br>
+
+```
+push SW5 for 1 second
+```
+
+`Messages` <br>
+
+```
+ACTUATE SW5 ON
+..followed by 1 second of delay generated in the client..
+ACTUATE SW5 OFF
+```
+
+`Arrays` <br>
+```
+[1,0,1,0]
+..1 second delay..
+[1,0,0,0]
+```
+
+**Client Server interaction** <br>
+**Client:** 
+`ACTUATE SW5 ON` <br>
+**Server:** 
+`OK`<br>
+
+..1 second delay..
+
+**Client:** 
+`ACTUATE SW5 OFF` <br>
+**Server:** 
+`OK`<br>
+
+
+## Reading buffers
+
+If a user would want to read a UART buffer stored in memory of the server: 
+
+
+The `value receive` message type composed by keywords found in the __HiL_config.h_ files could be:<br />
+`Request` = GET (defined as 0)<br>
+`Object Group` = DATA_STREAMS (defined as 4)<br>
+`Object` = UART (defined as 1)<br>
+`Action` = reset (defined as 0), next_byte (defined as 1) <br>
+
+.. Which create the message(s):
+`GET DATA_STREAMS UART reset` <br>
+`GET DATA_STREAMS UART next_byte` <br>
+
+With encoding, it could be translated into: <br>
+`[0,4,1,0]` <br>
+`[0,4,1,1]` <br>
+
+**The overall structure** <br>
+`Instruction` -> `Messages` -> `Arrays`
+
+**Step-by-step** <br>
+
+`Instruction` <br>
+
+```
+read UART
+```
+
+`Messages` <br>
+
+```
+`GET DATA_STREAMS UART reset` <br>
+
+ACTUATE SW5 OFF
+```
+
+`Arrays` <br>
+```
+[1,0,1,0]
+..1 second delay..
+[1,0,0,0]
+```
+
+**Client Server interaction** <br>
+**Client:** 
+`ACTUATE SW5 ON` <br>
+**Server:** 
+`OK`<br>
+
+..1 second delay..
+
+**Client:** 
+`ACTUATE SW5 OFF` <br>
+**Server:** 
+`OK`<br>
+
+
+
+
+
+
 ## 🔖 Message Transaction Definitions
 
 In this section, the different frameworks for the transactions that may take place are described and shown. As of today, there exists three distinct frames that can be used for the transaction: the `value change`, the `value receive` and the `reply` frames. The transaction is defined as a message sent from the Python Client together with the corresponding reply to that message that is sent back from the Server hardware. The message sent from the Python Client in the beginning of every transaction is either a `value change` frame or a `value receive` frame. As of today, the reply will always have the same appearance, independently of the first transmitted frame. However, if the need of larger data frames to be sent as a reply to a request, this framework can change to accommodate that need. 
@@ -356,50 +481,6 @@ In case VALUE2 is used, it will be combined with VALUE1 to form a 16-bit number.
 | DATA_STREAM_OBJECTS_DISPLAY                           | 1                   |                    |
 | DATA_STREAM_OBJECTS_LIGHTS                            | 2                   |                    |
 
-
-
-# Examples of The Communication Strategy in Action
-
-
-
-
-**To give a dummy example, something like this could be sent:**
-
-If a user would want to turn on a led, the message composed by keywords found in the __HiL_config.h_ files could be:<br />
-`ACTUATE SW5 ON` <br>
-with the encoding, it could be translated into: <br>
-`[0,0,1]` <br>
-and sent as: <br>
-`0 -> 0 -> 1`
-
-If the two examples given in this part are combined, the whole structure of the HiL-Client can be displayed. <br>
-Let's assume that it is desired to turn on switch SW5 for one second. This is what would happen in the HiL-Client: 
-
-**The overall structure** <br>
-`Instruction` -> `Messages` -> `Arrays`
-
-**Step-by-step** <br>
-
-`Instruction` <br>
-
-```
-push SW5 for 1 second
-```
-
-`Messages` <br>
-
-```
-ACTUATE SW5 ON
-..followed by 1 second of delay generated in the client..
-ACTUATE SW5 OFF
-```
-
-`Arrays` <br>
-```
-[1,0,1,0]
-..1 second delay..
-[1,0,0,0]
-```
 
 
 
