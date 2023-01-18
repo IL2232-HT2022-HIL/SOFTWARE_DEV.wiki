@@ -73,6 +73,8 @@ will always be four bytes. As of today, there exist two distinct message types, 
 for transmission to the server. One of the message types is used when outputting states of the
 HiL-board is requested and one type is used for data collection from the HiL-board.
 
+Since the supported messages may be different for every HiL-system in existence, this section only specifies the guidelines to how a particular message type is going to be defined. It is completely up to a developer of a HiL-system utilising this communication framework what messages will be supported, and what the particular keywords should be.
+
 <details> 
 <summary>
 
@@ -88,7 +90,7 @@ This message type is used when a value of a peripheral that the HiL-board contro
 
 
 `The request:` (1 Byte) <br>
-The request specifies what kind of message that is sent. It could for example specify that we want to change one of the button states, change an emulated sensor value or demand specific data from the Server.
+The request specifies what kind of message that is sent. It could for example specify that we want to change one of the button states, change an emulated sensor value or demand specific data from the Server. The request keyword enable a developer to group together peripherals and objects with similar behaviour. For example, since all binary digital outputs from a microcontroller will use the same micro controller commands and be treated the same way, peripheral specific parsing can be done on this general level to cover all digital outputs specified in the message. This lead to great modularity and reusability of the code. 
 
 
 `The object:` (1 Byte) <br>
@@ -113,7 +115,7 @@ Now when both the type of message, and the specific object that is being changed
 
 
 **Structure:** <br>
-`[CONTROLLER_REQUEST,CONTROLLER_GET_GROUP,CONTROLLER_GET_OBJECT, CONTROLLER_GET_ACTION]`
+`[CONTROLLER_REQUEST, CONTROLLER_GET_GROUP, CONTROLLER_GET_OBJECT, CONTROLLER_GET_ACTION]`
 
 **Description** <br>
 This message type is used when a value of a peripheral that the HiL-board controls are going to be read back to the client. This can be things like button states or outputs from the MCU board that are required to assure a specific test can be verified. The structure of this message is similar to the `value change` frame, with a few modifications. The reason why this message type exists is that it was found that the decoding of the message in the server would be simplified by introducing a different type of message. The message contains the following fields: The Request, The Object group, The object and the Action. 
