@@ -30,8 +30,8 @@
 | **`HiL_client_turn_off_instruction`**         | turns off binary object         | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_wait_instruction`**             | Delays further client action    | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_tune_instruction`**             | potentiometer control           | _HiL_client.py_               |  ✅ Functional        |
-| **`HiL_client_set_temp_instruction`**         | SHT20 temperature selection     | _HiL_client.py_               |  ✅ Functional        |
-| **`HiL_client_set_humi_instruction`**         | SHT20 humidity selection        | _HiL_client.py_               |  ✅ Functional        |
+| **`HiL_client_set_temperature_instruction`**  | SHT20 temperature selection     | _HiL_client.py_               |  ✅ Functional        |
+| **`HiL_client_set_humidity_instruction`**     | SHT20 humidity selection        | _HiL_client.py_               |  ✅ Functional        |
 | **Abstracted Instructions**                   | | | |
 | **`HiL_client_push_instruction`**             | time based activation           | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_read_shift_register_instruction`** | Obtains traffic light state  | _HiL_client.py_               |  ✅ Functional        |
@@ -575,25 +575,37 @@ None
 > Location: _HiL_client.py_
 
 ```Python
-def HiL_client_push_instruction(instruction):
+def HiL_client_push_instruction(string_list):
 
-	binary_object = string_list[0]
-	wait_time     = int (string_list[2])
-	time_unit     = string_list[3]
+	binary_object      = string_list[0]
+	inital_logic_value = string_list[1]
+	wait_time          = float(string_list[3])
+	time_unit          = string_list[4]
+
+	if inital_logic_value == "high":
+		transaction_status = HiL_client_turn_on_instruction(binary_object)
+	else: 
+		transaction_status = HiL_client_turn_off_instruction(binary_object)
+
+	if transaction_status is not OK:
+		return transaction_status # something bad happened, return error code
 
 
-	HiL_client_turn_on_instruction(binary_object)
-
-	
-	print("Pushing {} for {} {}...".format(binary_object, wait_time, time_unit))
+	print("Pushing {} {} for {} {}...".format(binary_object, inital_logic_value, wait_time, time_unit))
 	sleep_time = wait_time / (TIME_UNITS[time_unit])
 	time.sleep(sleep_time)
 
 
-	HiL_client_turn_off_instruction(binary_object)
+	if inital_logic_value == "high":
+		transaction_status = HiL_client_turn_off_instruction(binary_object)
+	else: 
+		transaction_status = HiL_client_turn_on_instruction(binary_object)
+	
+	
+	return transaction_status
 ```
 **DESCRIPTION** <br>
-This function is designed to generate an encoded message for pushing binary objects active high for a certain time. Unlike `HiL_client_turn_on_instruction` and `HiL_client_turn_off_instruction`, this function is more complex by combining these two functions. Information including `binary_object`, `wait_time`, and `time_unit `will be extracted from the input list. This binary object will be turned on using `HiL_client_turn_on_instruction`, sleep for a defined time interval, and be turned off using `HiL_client_turn_off_instruction`. 
+This function is designed to generate an encoded message for pushing binary objects active high for a certain time. Unlike `HiL_client_turn_on_instruction` and `HiL_client_turn_off_instruction`, this function is more complex by combining these two functions. Information including `binary_object`, `wait_time`, and `time_unit` will be extracted from the input list. This binary object will be turned on using `HiL_client_turn_on_instruction`, sleep for a defined time interval, and be turned off using `HiL_client_turn_off_instruction`. In addition to specifying a particular button, the "on" state can be defined as either high or low via the `inital_logic_value` input parameter. 
 
 **REQUIREMENTS** <br>
 * Requires the `HiL_client_communication.py` file
@@ -605,12 +617,113 @@ string_list
 ```
 usage : 
 * It should be a string written based on a standard format.
-* `string_list[0]` should belong to `BINARY_OBJECTS` in `HiL_config.py`
 
 **SPECIFIED OUTPUT** <br>
 None<br>
 *The waiting time between turning on and off functions will be printed out.
-*If debug mode is on, then the Python instruction and the encoded message in turning on and off functions will be printed out.
+
+**ADDITIONAL COMMENTS** <br>
+None 
+
+</details>
+
+
+
+
+
+
+
+<details> 
+<summary>
+
+ `HiL_client_read_shift_register_instruction`
+
+</summary>
+
+> Location: _HiL_client.py_
+
+```Python
+def HiL_client_read_shift_register_instruction(controller_object):
+
+	object_group = CONTROLLER_OBJECTS[controller_object].object_get_group
+
+	received_shift_register_state = 0 # every bit, starting from 0 represent a led 
+
+	for frame_index in range(2):
+	
+		python_instruction = "CONTROLLER_REQUEST_GET {} {}".format(object_group,frame_index) #zero indicates reset pointer
+		print(python_instruction) 
+		reply = HiL_client_transaction(python_instruction)
+
+		print(bin(reply))
+
+		transaction_status = (reply >> 12) & 0xff # status code embedded in last 4 bits
+		received_frame = (reply & 0x1ff) # extract 9 led state from frame
+
+		if (transaction_status != 0):
+			return transaction_status, -1
+
+		received_shift_register_state += (received_frame << frame_index*9)
+
+
+	if (CONTROLLER_OBJECTS[controller_object].object_value != 100):
+		index_to_extract = CONTROLLER_OBJECTS[controller_object].object_value
+
+		if (received_shift_register_state & index_to_extract) == index_to_extract:
+			controller_object_state = bin(1) 
+		else:
+			controller_object_state = bin(0)
+
+	else:
+		controller_object_state = bin(received_shift_register_state)
+
+	return transaction_status, controller_object_state
+```
+**DESCRIPTION** <br>
+
+**REQUIREMENTS** <br>
+
+**SPECIFIED INPUTS** <br>
+```Python
+```
+usage : 
+* 
+
+**SPECIFIED OUTPUT** <br>
+None<br>
+
+**ADDITIONAL COMMENTS** <br>
+None 
+
+</details>
+
+
+
+
+<details> 
+<summary>
+
+ `HiL_client_check_if_instruction `
+
+</summary>
+
+> Location: _HiL_client.py_
+
+```Python
+
+```
+**DESCRIPTION** <br>
+
+**REQUIREMENTS** <br>
+
+**SPECIFIED INPUTS** <br>
+```Python
+```
+usage : 
+* 
+
+**SPECIFIED OUTPUT** <br>
+None<br>
 
 **ADDITIONAL COMMENTS** <br>
 None 
@@ -621,67 +734,32 @@ None
 <details> 
 <summary>
 
- `HiL_client_push_low_instruction`
+ `HiL_client_read_uart_instruction`
 
 </summary>
 
 > Location: _HiL_client.py_
 
 ```Python
-def HiL_client_push_low_instruction(string_list):
-		#Active low version of the push instruction
-	binary_object = string_list[0]
-	wait_time     = float(string_list[2])
-	time_unit     = string_list[3]
 
-	transaction_status = HiL_client_turn_off_instruction(binary_object)
-
-	if transaction_status is not OK:
-		return transaction_status # something bad happened, return error code
-
-
-	print("Pushing {} low for {} {}...".format(binary_object, wait_time, time_unit))
-	sleep_time = wait_time / (TIME_UNITS[time_unit])
-	time.sleep(sleep_time)
-
-	transaction_status = HiL_client_turn_on_instruction(binary_object)
-
-	return transaction_status
 ```
 **DESCRIPTION** <br>
-This function is designed to generate an encoded message for pushing binary objects as active low for a certain time. Unlike `HiL_client_turn_on_instruction` and `HiL_client_turn_off_instruction`, this function is more complex by combining these two functions. Information including `binary_object`, `wait_time`, and `time_unit `will be extracted from the input list. This binary object will be turned off using `HiL_client_turn_off_instruction`, sleep for a defined time interval, and be turned on using `HiL_client_turn_on_instruction`. 
 
 **REQUIREMENTS** <br>
-* Requires the `HiL_client_communication.py` file
-* Requires the `time` library
 
 **SPECIFIED INPUTS** <br>
 ```Python
-string_list
 ```
 usage : 
-* It should be a string written based on a standard format.
-* `string_list[0]` should belong to `BINARY_OBJECTS` in `HiL_config.py`
+* 
 
 **SPECIFIED OUTPUT** <br>
 None<br>
-*The waiting time between turning on and off functions will be printed out.
-*If debug mode is on, then the Python instruction and the encoded message in turning on and off functions will be printed out.
 
 **ADDITIONAL COMMENTS** <br>
 None 
 
 </details>
-
-
-
-
-
-
-
-
-
-
 
 
 
