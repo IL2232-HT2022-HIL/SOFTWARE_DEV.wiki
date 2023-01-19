@@ -576,19 +576,23 @@ None
 > Location: _HiL_client_communication.py_
 
 ```Python
-def HiL_client_communication_encode(instruction):
-
+def HiL_client_communication_encode(message):
+    
     string_list = message.split(" ")
     
     controller_request = CONTROLLER_REQUEST[string_list[0]]
-    controller_object  = CONTROLLER_OBJECTS[string_list[1]]
+    controller_object  = CONTROLLER_OBJECTS[string_list[1]].object_value
 
-    if string_list[2] in CONTROLLER_ACTIONS:
+    if   string_list[2] in CONTROLLER_ACTIONS:
         controller_action1 = CONTROLLER_ACTIONS[string_list[2]]
+
+    elif string_list[2] in CONTROLLER_OBJECTS:
+        controller_action1 = CONTROLLER_OBJECTS[string_list[2]].object_value
+
     else:
         controller_action1 = int(string_list[2])
 
-    if len(string_list) != 4: # in case last byte not used
+    if len(string_list) != 4:  # in case last byte not used
         controller_action2 = 0 # dummy byte
     
     elif string_list[3] in CONTROLLER_ACTIONS:
@@ -601,14 +605,14 @@ def HiL_client_communication_encode(instruction):
 ```
 **DESCRIPTION** <br>
 This function take an instruction and convert it to an integer array according to the keywords found in the `HiL_config.py` file. 
-All messages are converted into 4 bytes of data sent from the HiL_client to the HiL_board. As described in the [`Client Server Communication Flow`](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/wiki/Client-Server-Communication-Flow#-message-transaction-definitions) page, the message follows a standard such that all current and future messages are using the same format. 
+All messages are converted into 4 bytes of data sent from the HiL_client to the HiL_board. As described in the [`CLIENT SERVER COMMUNICATION`](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/wiki/Client-Server-Communication-Flow#-message-transaction-definitions) page, the message follows a standard such that all current and future messages are using the same format. 
 
 **REQUIREMENTS** <br>
 Must follow the [`Client Server Communication Flow`](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/wiki/Client-Server-Communication-Flow#-message-transaction-definitions) specification
 
 **SPECIFIED INPUTS** <br>
 ```Python
-instruction
+message
 ```
 usage : A string containing the message to be sent to the HiL server, which is in the intermediate message format found in the [Client Server Communication Flow](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/wiki/Client-Server-Communication-Flow) wiki page.
 
@@ -632,17 +636,26 @@ None
 > Location: _HiL_client_communication.py_
 
 ```Python
-def HiL_client_communication_decode(message_array):
+def HiL_client_communication_decode(recieved_message_array):
+
+    try:
+        value1 = recieved_message_array[0] #LSB
+        value2 = recieved_message_array[1] #MSB
+
+        return (value2 << 8) + value1
+        
+    except Exception as e:
+        raise Exception("Client: Communication interrupted, check connection to server")
 ```
 **DESCRIPTION** <br>
-This function take the received array from the HiL_server. The array consists of two bytes that are going to be added together by forming a 16-bit value where the first element is the lower 8 bits and the second element contain the upper 8 bits.   
+This function take the received array from the HiL_server. The array consists of two bytes that are going to be added together by forming a 16-bit value where the first element is the lower 8 bits and the second element contain the upper 8 bits. If the time for receiving a value from the server exceed the value specified in the `HiL_client_communication_serial_port` function, the function will throw an exception and terminate the test due to timeout. 
 
 **REQUIREMENTS** <br>
 None
 
 **SPECIFIED INPUTS** <br>
 ```Python
-message_array
+recieved_message_array
 ```
 usage : 2-byte integer array. 
 
@@ -667,7 +680,14 @@ None
 > Location: _HiL_client_communication.py_
 
 ```Python
-def HiL_client_communication_transmit(message_array):
+def HiL_client_communication_transmit(encoded_message):
+    
+    try:
+        HiL_serial_link.reset_input_buffer()
+        HiL_serial_link.write(bytes(encoded_message))
+            
+    except Exception as exc:
+        raise
 ```
 **DESCRIPTION** <br>
 This function take the encoded array that is supplied from the `HiL_client_encode` function and transmit it with the chosen communication link. The array consists of four bytes that will later be decoded in the HiL-server. 
@@ -677,7 +697,7 @@ Element 0 of the array is sent first.
 
 **SPECIFIED INPUTS** <br>
 ```Python
-message_array
+encoded_message
 ```
 usage : 4-byte integer array. 
 
@@ -702,10 +722,16 @@ None
 > Location: _HiL_client_communication.py_
 
 ```Python
-def HiL_client_communication_recieve():
+def HiL_client_communication_receive():
+    try:
+        recieved_message_array = list(HiL_serial_link.read(size=2))
+        return recieved_message_array
+            
+    except Exception as exc:
+        raise Exception("Client: Communication interrupted, check connection to server")
 ```
 **DESCRIPTION** <br>
-After the `HiL_client_communication_transmit` has been executed, this function make sure that the expected response from the HiL-server gets captured over the selected communication link and supplied to the client as a 2-byte integer array. 
+After the `HiL_client_communication_transmit` has been executed, this function make sure that the expected response from the HiL-server gets captured over the selected communication link and supplied to the client as a 2-byte integer array. The function will throw an exception and terminate the test due to timeout if no value is received within the time limit specified in the `HiL_client_communication_serial_port` function. 
 
 **REQUIREMENTS** <br>
 None 
