@@ -121,8 +121,40 @@ The line
 ```Python
 return HiL_client_transaction(python_instruction)
 ```
-can be seen at multiple places in the module, and serve as the primary interface to the [HiL_client_communication.py](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_client_communication.py) module, where messages are sent to, and from, the client.
+can be seen at multiple places in the module (as for example seen in the push example), and serve as the primary interface to the [HiL_client_communication.py](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_client_communication.py) module, where messages are sent to, and from, the client.
+
+The function body, tat can be seen below, follow an intuitive order of commands to transmit and receive data to the server. First, the produced message from the client is encoded. the encoded message is returned back to the function as an array of integers and is immediately sent to the transmission function that is used in the setup. As of today, this function utilises USB for the communication to the server. However, if any other communication link is desired, this function call could be swapped out for a substitute. Once the reply has been received, it is decoded and returned as the `transaction_status` variable. 
+```Python
+def HiL_client_transaction(instrucion_string):
+
+	encoded_message = HiL_client_communication.HiL_client_communication_encode(instrucion_string)
+	HiL_client_communication.HiL_client_communication_transmit(encoded_message)
+
+	recieved_message_array = HiL_client_communication.HiL_client_communication_receive()
+	transaction_status = HiL_client_communication.HiL_client_communication_decode(recieved_message_array)
+
+	return transaction_status
+```
+
+By using a single transaction function for all functionalities make the client to be trivial to understand if the core functionalities have been studied. This also make the client further adaptable if developers recognise that for example the bit-length of the reply is too short, and that a 4 byte reply would be better. Only one function across three different files would have to be changed, and the whole client would be compatible with this change. 
+
+
+## Summary 
+
+By interfacing with the [RobotFrameworkLib.py](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/RobotFrameworkLib.py) module, the [HiL_client.py](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_client.py) module can break down the user instructions to its core message components according to the message standard found in [Client Server Communication](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/wiki/Client-Server-Communication). 
+
+The input to this module is a function call specific to the instruction keyword used in the user test script, together with a parsed formatted string. The output of the module is the `HiL_client_transaction` function, that handle a single message transaction to and from the HiL-server via the functions stored in the [HiL_client_communication.py](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_client_communication.py) module. 
 
 
 
 # Client Module: [HiL_client_communication.py](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_client_communication.py)
+
+
+The last fundamental module of the client is the [HiL_client_communication.py](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_client_communication.py) module. In this module, the functionalities of setting up the server communication link is stored alongside the functions used to transmit and receive values over the chosen communication method. Additionally, the functions that encode and decode data according to the configure files are located in this file. 
+
+By creating this module, the message structure and generation is completely detached from the communication method used for the projects utilising the HiL client. The task of changing the communication to CAN, Ethernet, USB, FlexRay, RS232 or any other common protocol will be a trivial thing if communication drivers are written and included in this module. A variable in the [`HiL_config.py`](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_config.py) can be defined to tell the client which communication link that should be used.
+
+
+# Additional Study of The Modules 
+
+Additional information on the implemented functions that exists as of today can be found on the [HiL-FUNCTION-OVERVIEW page](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/wiki/HiL-FUNCTION-OVERVIEW).
