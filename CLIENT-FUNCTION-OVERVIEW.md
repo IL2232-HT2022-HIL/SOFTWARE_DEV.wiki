@@ -48,7 +48,7 @@
 `HiL_client_communication.py`
 `HiL_config`
 
-
+See [the general template function](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/wiki/CLIENT#method-format-guideline) for further details.
 
 
 
@@ -62,7 +62,7 @@
 <details> 
 <summary>
 
-### `HiL_client_POTEN_DAC`
+`HiL_client_POTEN_DAC`
 
 </summary>
 
@@ -110,7 +110,7 @@ usage : This input is split from a string that is written in a standard format.
 <details> 
 <summary>
 
-### `HiL_client_turn_on_instruction`
+ `HiL_client_turn_on_instruction`
 
 </summary>
 
@@ -153,7 +153,7 @@ None
 <details> 
 <summary>
 
-### `HiL_client_turn_off_instruction`
+ `HiL_client_turn_off_instruction`
 
 </summary>
 
@@ -196,7 +196,7 @@ None
 <details> 
 <summary>
 
-### `HiL_client_push_instruction`
+ `HiL_client_push_instruction`
 
 </summary>
 
@@ -250,7 +250,7 @@ None
 <details> 
 <summary>
 
-### `HiL_client_push_low_instruction`
+ `HiL_client_push_low_instruction`
 
 </summary>
 
@@ -307,7 +307,7 @@ None
 <details> 
 <summary>
 
-### `HiL_client_tune_instruction`
+ `HiL_client_tune_instruction`
 
 </summary>
 
@@ -357,7 +357,7 @@ None
 <details> 
 <summary>
 
-### `HiL_client_set_temp_instruction`
+ `HiL_client_set_temp_instruction`
 
 </summary>
 
@@ -403,7 +403,7 @@ None
 <details> 
 <summary>
 
-### `HiL_client_set_humi_instruction`
+ `HiL_client_set_humi_instruction`
 
 </summary>
 
@@ -459,7 +459,7 @@ None
 <details> 
 <summary>
 
-### `HiL_client_communication_encode`
+ `HiL_client_communication_encode`
 
 </summary>
 
@@ -515,7 +515,7 @@ None
 <details> 
 <summary>
 
-### `HiL_client_communication_decode`
+ `HiL_client_communication_decode`
 
 </summary>
 
@@ -550,7 +550,7 @@ None
 <details> 
 <summary>
 
-### `HiL_client_communication_transmit`
+ `HiL_client_communication_transmit`
 
 </summary>
 
@@ -585,7 +585,7 @@ None
 <details> 
 <summary>
 
-### `HiL_client_communication_recieve`
+ `HiL_client_communication_recieve`
 
 </summary>
 
