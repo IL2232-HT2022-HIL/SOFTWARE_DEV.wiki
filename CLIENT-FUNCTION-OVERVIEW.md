@@ -18,19 +18,23 @@
 | **`read_UART`**                               | logs UART buffer                | _RobotFrameworkLib.py_        |  ✅ Functional        |
 | **`view_display`**                            | log display content             | _RobotFrameworkLib.py_        |  To be implemented    |
 | [**HiL_client.py**](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_client.py)                        | | | |
+| **Miscellaneous Functions**                   | | | |
 | **`HiL_client_DAC_conversion`**               | DAC bit conversion              | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_SHT20_humidity_conversion`**    | SHT20 humidity conversion       | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_SHT20_temperature_conversion`** | SHT20 temperature conversion    | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_transaction`**                  | Transmit & receive management   | _HiL_client.py_               |  ✅ Functional        |
+| **Miscellaneous Instructions**                | | | |
 | **`HiL_client_setup_server_instruction`**     | Establish Server Communication  | _HiL_client.py_               |  ✅ Functional        |
+| **Atomic Instructions**                       | | | |
 | **`HiL_client_turn_on_instruction`**          | turns on binary object          | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_turn_off_instruction`**         | turns off binary object         | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_wait_instruction`**             | Delays further client action    | _HiL_client.py_               |  ✅ Functional        |
-| **`HiL_client_push_instruction`**             | time based activation           | _HiL_client.py_               |  ✅ Functional        |
-| **`HiL_client_push_low_instruction`**         | time based activation           | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_tune_instruction`**             | potentiometer control           | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_set_temp_instruction`**         | SHT20 temperature selection     | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_set_humi_instruction`**         | SHT20 humidity selection        | _HiL_client.py_               |  ✅ Functional        |
+| **Abstracted Instructions**                   | | | |
+| **`HiL_client_push_instruction`**             | time based activation           | _HiL_client.py_               |  ✅ Functional        |
+| **`HiL_client_push_low_instruction`**         | time based activation           | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_read_shift_register_instruction`** | Obtains traffic light state  | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_check_if_instruction`**         | server data comparison handler  | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_read_uart_instruction`**        | Obtains UART buffer content     | _HiL_client.py_               |  ✅ Functional        |
@@ -121,6 +125,111 @@ bit_value (for decoded version)
 * The output of this function will be rounded to an integer value.
 
 </details>
+
+
+
+
+<details> 
+<summary>
+
+`HiL_client_SHT20_humidity_conversion`
+
+</summary>
+
+> Location: _HiL_client.py_
+
+```Python
+def HiL_client_SHT20_humidity_conversion(decimal_string):
+
+	# RH = -6 + 125 * S_RH/(2**16)	
+
+	decimal_value = float(decimal_string)
+
+	bit_value = int ( round( (decimal_value + 6)*(2**16) / 125 ) )
+
+	int_upper = (bit_value >> 8) & 0xff
+	int_lower = bit_value & 0xff
+
+	if DEBUG_L:
+		print("Your value will be rounded.")
+		print(bit_value)
+
+	return [int_lower,int_upper]
+```
+**DESCRIPTION** <br>
+The function serve the purpose of converting a given humidity value in a decimal form into the conversion strategy defined in the [SHT20 data sheet](https://www.mouser.se/datasheet/2/682/Sensirion_Datasheet_Humidity_Sensor_SHT20-3051661.pdf). In order to send the data one byte at the time, the generated integer is split up into two 8-bit integer values. 
+
+**REQUIREMENTS** <br>
+* None
+
+**SPECIFIED INPUTS** <br>
+```Python
+decimal_string
+```
+usage : A string that is going to be converted to a float. This float is then converted into integers according to the specified data sheet format. 
+
+**SPECIFIED OUTPUT** <br>
+[int_lower,int_upper]
+
+**ADDITIONAL COMMENTS** <br>
+* The output of this function will be rounded to an integer value.
+
+</details>
+
+
+
+
+<details> 
+<summary>
+
+`HiL_client_SHT20_temperature_conversion`
+
+</summary>
+
+> Location: _HiL_client.py_
+
+```Python
+def HiL_client_SHT20_temperature_conversion(decimal_string):
+
+	# T = -46.85 + 175.72 * S_t/(2**16)
+	
+	decimal_value = float(decimal_string)
+	bit_value = int ( round( (decimal_value + 46.85)*(2**16) / 175.72 ) )
+
+	int_upper = (bit_value >> 8) & 0xff
+	int_lower = bit_value & 0xff
+
+	if DEBUG_L:
+		print("Your value will be rounded.")
+		print(bit_value)
+
+	return [int_lower,int_upper]
+
+```
+**DESCRIPTION** <br>
+The function serve the purpose of converting a given temperature value in a decimal form into the conversion strategy defined in the [SHT20 data sheet](https://www.mouser.se/datasheet/2/682/Sensirion_Datasheet_Humidity_Sensor_SHT20-3051661.pdf). In order to send the data one byte at the time, the generated integer is split up into two 8-bit integer values. 
+
+**REQUIREMENTS** <br>
+* None
+
+**SPECIFIED INPUTS** <br>
+```Python
+decimal_string
+```
+usage : A string that is going to be converted to a float. This float is then converted into integers according to the specified data sheet format. 
+
+**SPECIFIED OUTPUT** <br>
+[int_lower,int_upper] 
+
+**ADDITIONAL COMMENTS** <br>
+* The output of this function will be rounded to an integer value.
+
+</details>
+
+
+
+
+
 
 ### Miscellaneous Instructions
 
