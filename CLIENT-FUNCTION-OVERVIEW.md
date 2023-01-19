@@ -64,25 +64,32 @@ See [the general template function](https://github.com/IL2232-HT2022-HIL/SOFTWAR
 <details> 
 <summary>
 
-`HiL_client_POTEN_DAC`
+`HiL_client_DAC_conversion`
 
 </summary>
 
 > Location: _HiL_client.py_
 
 ```Python
-def HiL_client_POTEN_DAC(decimal_string):
+def HiL_client_DAC_conversion(decimal_string, conversion_type = "encode"):
     
-    decimal_value = float(decimal_string)
-    bit_value     = int(round(2**ADC_RESOLUTION*(decimal_value)/ADC_REFERENCE))
-   
-    int_upper = (bit_value >> 8) & 0xff
-    int_lower =        bit_value & 0xff
+	
+	decimal_value = float(decimal_string)
+	bit_value     = int ( round(2**ADC_RESOLUTION*(decimal_value)/ADC_REFERENCE) )
+	
+	if conversion_type == "decode":
+		return bit_value
 
-    if DEBUG_L:
-        print("Your value will be rounded.")
-        print(bit_value)
-    return [int_lower,int_upper]
+	elif conversion_type == "encode":
+
+		int_upper = (bit_value >> 8) & 0xff
+		int_lower =        bit_value & 0xff
+
+		if DEBUG_L:
+			print("Your value will be rounded.")
+			print(bit_value)
+
+		return [int_lower,int_upper]
 ```
 **DESCRIPTION** <br>
 This function works as an "Analog to Digital Converter" for the potentiometer in Python client. To match the 12-bit ADC on the board, the aimed voltage (a decimal string from the Robot Framework side) should also be transferred into a 12-bit value. Restricted by the USB communication protocol, only 8 bits can be transferred at one time. Therefore, we use two integers (16 bits) to represent this 12-bit ADC value. 
@@ -90,7 +97,7 @@ This function works as an "Analog to Digital Converter" for the potentiometer in
 In this function, the decimal value will first be quantized to 2^ADC_RESOLUTION (12) levels with regard to the ADC_REFERENCE (3.3) for the potentiometer. Then this generated bit value will be presented in 2 integers. The first integer (8 bits) presents the lower part of this bit value, and the second integer (8 bits) presents the upper part of this bit value.
 
 **REQUIREMENTS** <br>
-* Need the `HiL_config.py` file
+* Need the `HiL_config.py` file for peripheral configuration
 
 **SPECIFIED INPUTS** <br>
 ```Python
@@ -98,11 +105,20 @@ decimal_string
 ```
 usage : This input is split from a string that is written in a standard format.
 
+```Python
+conversion_type
+```
+usage : this variable can either be "encode" or "decode", and specifies if the returned value from the function 
+should be the encoded variant of the generated DAC value, or if the 16-bit value should be returned as it is. 
+
+
 **SPECIFIED OUTPUT** <br>
-[int_lower,int_upper]
+[int_lower,int_upper] (for encoded version) <br>
+or <br> 
+bit_value (for decoded version) 
 
 **ADDITIONAL COMMENTS** <br>
-* The output of this function will be rounded.
+* The output of this function will be rounded to an integer value.
 
 </details>
 
