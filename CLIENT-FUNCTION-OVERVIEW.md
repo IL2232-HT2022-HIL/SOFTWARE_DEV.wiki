@@ -35,6 +35,7 @@
 | **`HiL_client_check_if_instruction`**         | server data comparison handler  | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_read_uart_instruction`**        | Obtains UART buffer content     | _HiL_client.py_               |  ✅ Functional        |
 | [**HiL_client_communication.py**](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_client_communication.py)| | | |
+| **`HiL_client_communication_serial_port`**| establishes USB link            | _HiL_client_communication.py_ | ✅ Functional              |
 | **`HiL_client_communication_encode`**     | Encode message for transmission | _HiL_client_communication.py_ | ✅ Functional              |
 | **`HiL_client_communication_decode`**     | Decode received message         | _HiL_client_communication.py_ | ✅ Functional              |
 | **`HiL_client_communication_transmit`**   | transmit message                | _HiL_client_communication.py_ | ✅ Functional              |
@@ -51,13 +52,14 @@
 See [the general template function](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/wiki/CLIENT#method-format-guideline) for further details.
 
 
-
-
 ## HiL_client.py
 **Includes** <br>
 `time`
 `HiL_config.py`
 `HiL_client_communication.py`
+
+
+### Miscellaneous Functions
 
 <details> 
 <summary>
@@ -104,8 +106,46 @@ usage : This input is split from a string that is written in a standard format.
 
 </details>
 
+### Miscellaneous Instructions
+
+<details> 
+<summary>
+
+ `HiL_client_setup_server_instruction`
+
+</summary>
+
+> Location: _HiL_client.py_
+
+```Python
+def HiL_client_setup_server_instruction(enable):
+	HiL_client_communication.HiL_client_communication_serial_port(enable)
+```
+**DESCRIPTION** <br>
+This function make sure that the user can turn on or turn off the communication link between the server and client. It uses the boolean variable `enable` to either tell the client to establish, or terminate, communication via the HiL_client_communication_serial_port function in the HiL_client_communication.py module. This function needs to be called before any communication can take place with the Server.
+
+**REQUIREMENTS** <br>
+* Need the `HiL_client_communication.py` file
+
+**SPECIFIED INPUTS** <br>
+```Python
+enable
+```
+usage : boolean variable, True = enable the communication link. 
+
+**SPECIFIED OUTPUT** <br>
+None<br>
+
+**ADDITIONAL COMMENTS** <br>
+None 
+
+</details>
 
 
+
+
+
+### Atomic Instructions
 
 <details> 
 <summary>
@@ -191,119 +231,6 @@ None
 
 </details>
 
-
-
-<details> 
-<summary>
-
- `HiL_client_push_instruction`
-
-</summary>
-
-> Location: _HiL_client.py_
-
-```Python
-def HiL_client_push_instruction(instruction):
-
-	binary_object = string_list[0]
-	wait_time     = int (string_list[2])
-	time_unit     = string_list[3]
-
-
-	HiL_client_turn_on_instruction(binary_object)
-
-	
-	print("Pushing {} for {} {}...".format(binary_object, wait_time, time_unit))
-	sleep_time = wait_time / (TIME_UNITS[time_unit])
-	time.sleep(sleep_time)
-
-
-	HiL_client_turn_off_instruction(binary_object)
-```
-**DESCRIPTION** <br>
-This function is designed to generate an encoded message for pushing binary objects active high for a certain time. Unlike `HiL_client_turn_on_instruction` and `HiL_client_turn_off_instruction`, this function is more complex by combining these two functions. Information including `binary_object`, `wait_time`, and `time_unit `will be extracted from the input list. This binary object will be turned on using `HiL_client_turn_on_instruction`, sleep for a defined time interval, and be turned off using `HiL_client_turn_off_instruction`. 
-
-**REQUIREMENTS** <br>
-* Need the `HiL_client_communication.py` file
-* Need the `time` library
-
-**SPECIFIED INPUTS** <br>
-```Python
-string_list
-```
-usage : 
-* It should be a string written based on a standard format.
-* `string_list[0]` should belong to `BINARY_OBJECTS` in `HiL_config.py`
-
-**SPECIFIED OUTPUT** <br>
-None<br>
-*The waiting time between turning on and off functions will be printed out.
-*If debug mode is on, then the Python instruction and the encoded message in turning on and off functions will be printed out.
-
-**ADDITIONAL COMMENTS** <br>
-None 
-
-</details>
-
-
-
-<details> 
-<summary>
-
- `HiL_client_push_low_instruction`
-
-</summary>
-
-> Location: _HiL_client.py_
-
-```Python
-def HiL_client_push_low_instruction(string_list):
-		#Active low version of the push instruction
-	binary_object = string_list[0]
-	wait_time     = float(string_list[2])
-	time_unit     = string_list[3]
-
-	transaction_status = HiL_client_turn_off_instruction(binary_object)
-
-	if transaction_status is not OK:
-		return transaction_status # something bad happened, return error code
-
-
-	print("Pushing {} low for {} {}...".format(binary_object, wait_time, time_unit))
-	sleep_time = wait_time / (TIME_UNITS[time_unit])
-	time.sleep(sleep_time)
-
-	transaction_status = HiL_client_turn_on_instruction(binary_object)
-
-	return transaction_status
-```
-**DESCRIPTION** <br>
-This function is designed to generate an encoded message for pushing binary objects as active low for a certain time. Unlike `HiL_client_turn_on_instruction` and `HiL_client_turn_off_instruction`, this function is more complex by combining these two functions. Information including `binary_object`, `wait_time`, and `time_unit `will be extracted from the input list. This binary object will be turned off using `HiL_client_turn_off_instruction`, sleep for a defined time interval, and be turned on using `HiL_client_turn_on_instruction`. 
-
-**REQUIREMENTS** <br>
-* Need the `HiL_client_communication.py` file
-* Need the `time` library
-
-**SPECIFIED INPUTS** <br>
-```Python
-string_list
-```
-usage : 
-* It should be a string written based on a standard format.
-* `string_list[0]` should belong to `BINARY_OBJECTS` in `HiL_config.py`
-
-**SPECIFIED OUTPUT** <br>
-None<br>
-*The waiting time between turning on and off functions will be printed out.
-*If debug mode is on, then the Python instruction and the encoded message in turning on and off functions will be printed out.
-
-**ADDITIONAL COMMENTS** <br>
-None 
-
-</details>
-
-
-
 <details> 
 <summary>
 
@@ -350,9 +277,6 @@ None<br>
 None
 
 </details>
-
-
-
 
 <details> 
 <summary>
@@ -445,6 +369,125 @@ None
 </details>
 
 
+### Abstracted Instructions
+
+<details> 
+<summary>
+
+ `HiL_client_push_instruction`
+
+</summary>
+
+> Location: _HiL_client.py_
+
+```Python
+def HiL_client_push_instruction(instruction):
+
+	binary_object = string_list[0]
+	wait_time     = int (string_list[2])
+	time_unit     = string_list[3]
+
+
+	HiL_client_turn_on_instruction(binary_object)
+
+	
+	print("Pushing {} for {} {}...".format(binary_object, wait_time, time_unit))
+	sleep_time = wait_time / (TIME_UNITS[time_unit])
+	time.sleep(sleep_time)
+
+
+	HiL_client_turn_off_instruction(binary_object)
+```
+**DESCRIPTION** <br>
+This function is designed to generate an encoded message for pushing binary objects active high for a certain time. Unlike `HiL_client_turn_on_instruction` and `HiL_client_turn_off_instruction`, this function is more complex by combining these two functions. Information including `binary_object`, `wait_time`, and `time_unit `will be extracted from the input list. This binary object will be turned on using `HiL_client_turn_on_instruction`, sleep for a defined time interval, and be turned off using `HiL_client_turn_off_instruction`. 
+
+**REQUIREMENTS** <br>
+* Need the `HiL_client_communication.py` file
+* Need the `time` library
+
+**SPECIFIED INPUTS** <br>
+```Python
+string_list
+```
+usage : 
+* It should be a string written based on a standard format.
+* `string_list[0]` should belong to `BINARY_OBJECTS` in `HiL_config.py`
+
+**SPECIFIED OUTPUT** <br>
+None<br>
+*The waiting time between turning on and off functions will be printed out.
+*If debug mode is on, then the Python instruction and the encoded message in turning on and off functions will be printed out.
+
+**ADDITIONAL COMMENTS** <br>
+None 
+
+</details>
+
+
+<details> 
+<summary>
+
+ `HiL_client_push_low_instruction`
+
+</summary>
+
+> Location: _HiL_client.py_
+
+```Python
+def HiL_client_push_low_instruction(string_list):
+		#Active low version of the push instruction
+	binary_object = string_list[0]
+	wait_time     = float(string_list[2])
+	time_unit     = string_list[3]
+
+	transaction_status = HiL_client_turn_off_instruction(binary_object)
+
+	if transaction_status is not OK:
+		return transaction_status # something bad happened, return error code
+
+
+	print("Pushing {} low for {} {}...".format(binary_object, wait_time, time_unit))
+	sleep_time = wait_time / (TIME_UNITS[time_unit])
+	time.sleep(sleep_time)
+
+	transaction_status = HiL_client_turn_on_instruction(binary_object)
+
+	return transaction_status
+```
+**DESCRIPTION** <br>
+This function is designed to generate an encoded message for pushing binary objects as active low for a certain time. Unlike `HiL_client_turn_on_instruction` and `HiL_client_turn_off_instruction`, this function is more complex by combining these two functions. Information including `binary_object`, `wait_time`, and `time_unit `will be extracted from the input list. This binary object will be turned off using `HiL_client_turn_off_instruction`, sleep for a defined time interval, and be turned on using `HiL_client_turn_on_instruction`. 
+
+**REQUIREMENTS** <br>
+* Need the `HiL_client_communication.py` file
+* Need the `time` library
+
+**SPECIFIED INPUTS** <br>
+```Python
+string_list
+```
+usage : 
+* It should be a string written based on a standard format.
+* `string_list[0]` should belong to `BINARY_OBJECTS` in `HiL_config.py`
+
+**SPECIFIED OUTPUT** <br>
+None<br>
+*The waiting time between turning on and off functions will be printed out.
+*If debug mode is on, then the Python instruction and the encoded message in turning on and off functions will be printed out.
+
+**ADDITIONAL COMMENTS** <br>
+None 
+
+</details>
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -454,6 +497,73 @@ None
 **Includes** <br>
 `HiL_config.py`
 `serial`
+
+<details> 
+<summary>
+
+ `HiL_client_communication_serial_port`
+
+</summary>
+
+> Location: _HiL_client_communication.py_
+
+```Python
+def HiL_client_communication_serial_port(enable):
+    
+    if (enable):
+        try:
+            ports=serial.tools.list_ports.comports()
+            #COM_PORT = "COM6"
+            for port, desc, hwid in sorted(ports):
+                if desc == "STM32 Virtual Port":
+                    print("COM PORT: {} used".format(port))
+                    COM_PORT = port
+
+            global HiL_serial_link
+            HiL_serial_link = serial.Serial(COM_PORT, USB_BAUD_RATE, timeout=0.5)
+            if HiL_serial_link.isOpen():
+                print("serial port opened")
+            
+        except Exception as exc:
+            raise Exception("Couldn't connect to server, check connection")
+
+    else:
+        
+        try:
+            HiL_serial_link.close()
+            if not HiL_serial_link.isOpen():
+                print("Serial port is closed")
+        
+        except Exception as exc:
+            raise
+```
+**DESCRIPTION** <br>
+When this function is called, the client tries to automatically connect itself to the HiL-server via a USB link by looking for the 
+device descriptor: "STM32 Virtual Port". If this attempt is failed, it will default itself to connect to the COM PORT specified in the [HiL_config.py](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_config.py) file. The baudrate and allowed timeout for the communication is also set in this function call, and is imported from the configuration file. If the function fails at connecting the server and client together, this result in a fail in the Robot Framework test case and the test session is terminated. To free the server from the client, the enable variable that is the input to the function can be assigned the value False or 0 to disconnect the communication link. 
+
+**REQUIREMENTS** <br>
+This function is dependent on the [`Serial`](https://pyserial.readthedocs.io/en/latest/pyserial.html#overview) imported library.
+
+**SPECIFIED INPUTS** <br>
+```Python
+enable
+```
+usage : A boolean variable to decide to either close or open the USB communication link. 
+
+**SPECIFIED OUTPUT** <br>
+None
+
+**ADDITIONAL COMMENTS** <br>
+None 
+
+</details>
+
+
+
+
+
+
+
 
 
 <details> 
