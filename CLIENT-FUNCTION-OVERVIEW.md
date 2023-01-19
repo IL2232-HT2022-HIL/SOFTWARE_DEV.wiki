@@ -34,7 +34,6 @@
 | **`HiL_client_set_humi_instruction`**         | SHT20 humidity selection        | _HiL_client.py_               |  ✅ Functional        |
 | **Abstracted Instructions**                   | | | |
 | **`HiL_client_push_instruction`**             | time based activation           | _HiL_client.py_               |  ✅ Functional        |
-| **`HiL_client_push_low_instruction`**         | time based activation           | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_read_shift_register_instruction`** | Obtains traffic light state  | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_check_if_instruction`**         | server data comparison handler  | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_read_uart_instruction`**        | Obtains UART buffer content     | _HiL_client.py_               |  ✅ Functional        |
