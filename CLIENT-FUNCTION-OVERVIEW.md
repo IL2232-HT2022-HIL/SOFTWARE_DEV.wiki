@@ -47,7 +47,7 @@
 
 # 🔍 Detailed Function Description
 
-## RobotFrameworkLib.py
+## [**RobotFrameworkLib.py**](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/RobotFrameworkLib.py)
 **Includes** <br>
 `HiL_client.py`
 `HiL_client_communication.py`
@@ -56,7 +56,7 @@
 See [the general template function](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/wiki/CLIENT#method-format-guideline) for further details.
 
 
-## HiL_client.py
+## [**HiL_client.py**](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_client.py)
 **Includes** <br>
 `time`
 `HiL_config.py`
@@ -618,7 +618,7 @@ None
 
 
 
-## HiL_client_communication.py
+## [**HiL_client_communication.py**](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_client_communication.py)
 **Includes** <br>
 `HiL_config.py`
 `serial`
