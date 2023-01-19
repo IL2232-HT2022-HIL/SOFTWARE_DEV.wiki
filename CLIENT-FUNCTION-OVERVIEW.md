@@ -4,14 +4,19 @@
 |  `Function Name`                              | **Function Use**                | _**Location**_                | **Status**                |
 |-----------------------------------------------|---------------------------------|-------------------------------|-----------------------|
 | [**RobotFrameworkLib.py**](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/RobotFrameworkLib.py)          | | | |
-| **`run_status`**                              | board diagnostics               | _RobotFrameworkLib.py_        |  To be completed      |
+| **`open_server`**                             | establish server connection     | _RobotFrameworkLib.py_        |  ✅ Functional        |
+| **`close_server`**                            | terminate server connection     | _RobotFrameworkLib.py_        |  ✅ Functional        |
 | **`turn_on`**                                 | turn on instruction             | _RobotFrameworkLib.py_        |  ✅ Functional        |
 | **`turn_off`**                                | turn off instruction            | _RobotFrameworkLib.py_        |  ✅ Functional        |
+| **`wait`**                                    | wait instruction                | _RobotFrameworkLib.py_        |  ✅ Functional        |
 | **`push`**                                    | push instruction                | _RobotFrameworkLib.py_        |  ✅ Functional        |
-| **`tune`**                                    | tune instruction                | _RobotFrameworkLib.py_        |  ✅ Functional        |
-| **`set_temperature`**                         | set temperature instruction     | _RobotFrameworkLib.py_        |  ✅ Functional        |
-| **`set_humidity`**                            | set humidity instruction        | _RobotFrameworkLib.py_        |  ✅ Functional        |
-| **`check_if`**                                | expected vs actual value compare| _RobotFrameworkLib.py_        |  ✅ Prototype exists  |
+| **`tune`**                                    | analog output instruction       | _RobotFrameworkLib.py_        |  ✅ Functional        |
+| **`set_temperature`**                         | set temperature instruction     | _RobotFrameworkLib.py_        |  Not server Supported |
+| **`set_humidity`**                            | set humidity instruction        | _RobotFrameworkLib.py_        |  Not server Supported |
+| **`check_if`**                                | expected vs actual value compare| _RobotFrameworkLib.py_        |  ✅ Functional        |
+| **`check_logic_expression`**                  | Combinatorial logic analyser    | _RobotFrameworkLib.py_        |  In Beta             |
+| **`read_UART`**                               | logs UART buffer                | _RobotFrameworkLib.py_        |  ✅ Functional        |
+| **`view_display`**                            | log display content             | _RobotFrameworkLib.py_        |  To be implemented    |
 | [**HiL_client.py**](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_client.py)                        | | | |
 | **`HiL_client_DAC_conversion`**               | DAC bit conversion for transmit | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_SHT20_humidity_conversion`**    | SHT20 humidity conversion       | _HiL_client.py_               |  ✅ Functional        |
