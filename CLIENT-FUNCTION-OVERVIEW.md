@@ -480,7 +480,7 @@ None
 <details> 
 <summary>
 
- `HiL_client_set_temp_instruction`
+ `HiL_client_set_temperature_instruction`
 
 </summary>
 
@@ -524,7 +524,7 @@ None
 <details> 
 <summary>
 
- `HiL_client_set_humi_instruction`
+ `HiL_client_set_humidity_instruction`
 
 </summary>
 
