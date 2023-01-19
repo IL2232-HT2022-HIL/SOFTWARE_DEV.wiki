@@ -11,25 +11,29 @@
 | **`wait`**                                    | wait instruction                | _RobotFrameworkLib.py_        |  ✅ Functional        |
 | **`push`**                                    | push instruction                | _RobotFrameworkLib.py_        |  ✅ Functional        |
 | **`tune`**                                    | analog output instruction       | _RobotFrameworkLib.py_        |  ✅ Functional        |
-| **`set_temperature`**                         | set temperature instruction     | _RobotFrameworkLib.py_        |  Not server Supported |
-| **`set_humidity`**                            | set humidity instruction        | _RobotFrameworkLib.py_        |  Not server Supported |
+| **`set_temperature`**                         | set temperature instruction     | _RobotFrameworkLib.py_        |  Not Server Supported |
+| **`set_humidity`**                            | set humidity instruction        | _RobotFrameworkLib.py_        |  Not Server Supported |
 | **`check_if`**                                | expected vs actual value compare| _RobotFrameworkLib.py_        |  ✅ Functional        |
 | **`check_logic_expression`**                  | Combinatorial logic analyser    | _RobotFrameworkLib.py_        |  In Beta             |
 | **`read_UART`**                               | logs UART buffer                | _RobotFrameworkLib.py_        |  ✅ Functional        |
 | **`view_display`**                            | log display content             | _RobotFrameworkLib.py_        |  To be implemented    |
 | [**HiL_client.py**](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_client.py)                        | | | |
-| **`HiL_client_DAC_conversion`**               | DAC bit conversion for transmit | _HiL_client.py_               |  ✅ Functional        |
+| **`HiL_client_DAC_conversion`**               | DAC bit conversion              | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_SHT20_humidity_conversion`**    | SHT20 humidity conversion       | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_SHT20_temperature_conversion`** | SHT20 temperature conversion    | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_transaction`**                  | Transmit & receive management   | _HiL_client.py_               |  ✅ Functional        |
+| **`HiL_client_setup_server_instruction`**     | Establish Server Communication  | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_turn_on_instruction`**          | turns on binary object          | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_turn_off_instruction`**         | turns off binary object         | _HiL_client.py_               |  ✅ Functional        |
+| **`HiL_client_wait_instruction`**             | Delays further client action    | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_push_instruction`**             | time based activation           | _HiL_client.py_               |  ✅ Functional        |
-| **`HiL_client_push_low:instruction`**         | time based activation           | _HiL_client.py_               |  ✅ Functional        |
+| **`HiL_client_push_low_instruction`**         | time based activation           | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_tune_instruction`**             | potentiometer control           | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_set_temp_instruction`**         | SHT20 temperature selection     | _HiL_client.py_               |  ✅ Functional        |
 | **`HiL_client_set_humi_instruction`**         | SHT20 humidity selection        | _HiL_client.py_               |  ✅ Functional        |
-| **`HiL_client_check_if_instruction`**         | server data handler             | _HiL_client.py_               |  ✅ Functional        |
+| **`HiL_client_read_shift_register_instruction`** | Obtains traffic light state  | _HiL_client.py_               |  ✅ Functional        |
+| **`HiL_client_check_if_instruction`**         | server data comparison handler  | _HiL_client.py_               |  ✅ Functional        |
+| **`HiL_client_read_uart_instruction`**        | Obtains UART buffer content     | _HiL_client.py_               |  ✅ Functional        |
 | [**HiL_client_communication.py**](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_client_communication.py)| | | |
 | **`HiL_client_communication_encode`**     | Encode message for transmission | _HiL_client_communication.py_ | ✅ Functional              |
 | **`HiL_client_communication_decode`**     | Decode received message         | _HiL_client_communication.py_ | ✅ Functional              |
