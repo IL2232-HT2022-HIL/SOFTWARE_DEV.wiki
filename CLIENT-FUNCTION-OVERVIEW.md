@@ -226,6 +226,35 @@ usage : A string that is going to be converted to a float. This float is then co
 
 </details>
 
+<details> 
+<summary>
+
+`HiL_client_transaction`
+
+</summary>
+
+> Location: _HiL_client.py_
+
+```Python
+def HiL_client_transaction(instrucion_string):
+
+	encoded_message = HiL_client_communication.HiL_client_communication_encode(instrucion_string)
+	HiL_client_communication.HiL_client_communication_transmit(encoded_message)
+
+	recieved_message_array = HiL_client_communication.HiL_client_communication_receive()
+	transaction_status = HiL_client_communication.HiL_client_communication_decode(recieved_message_array)
+
+	if DEBUG_L:
+		print(instrucion_string)
+		print(encoded_message)
+		print(recieved_message_array)
+
+	return transaction_status
+```
+
+For details: see [transaction interface section of the client overview page](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/wiki/CLIENT#transaction-interface)
+
+</details>
 
 
 
@@ -250,7 +279,7 @@ def HiL_client_setup_server_instruction(enable):
 This function make sure that the user can turn on or turn off the communication link between the server and client. It uses the boolean variable `enable` to either tell the client to establish, or terminate, communication via the HiL_client_communication_serial_port function in the HiL_client_communication.py module. This function needs to be called before any communication can take place with the Server.
 
 **REQUIREMENTS** <br>
-* Need the `HiL_client_communication.py` file
+* Requires the [**HiL_client_communication.py**](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Client-code/HiL_client_communication.py) file
 
 **SPECIFIED INPUTS** <br>
 ```Python
@@ -295,7 +324,7 @@ python_instruction = "CONTROLLER_REQUEST_ACTUATE " + binary_object + " ON"
 This function is designed to generate an encoded message for turning on binary objects. Using the input object, one readable Python instruction will be generated in the form of `"CONTROLLER_REQUEST_ACTUATE " + binary_object + " ON"`. This instruction will be further encoded using `HiL_client_communication_encode()` from `HiL_client_communication.py`. 
 
 **REQUIREMENTS** <br>
-* Need the `HiL_client_communication.py` file
+* Requires the `HiL_client_communication.py` file
 
 **SPECIFIED INPUTS** <br>
 ```Python
@@ -338,7 +367,7 @@ def HiL_client_turn_off_instruction(instruction):
 This function is designed to generate an encoded message for turning off binary objects. Using the input object, one readable Python instruction will be generated in the form of `"CONTROLLER_REQUEST_ACTUATE " + binary_object + " OFF"`. This instruction will be further encoded using `HiL_client_communication_encode()` from `HiL_client_communication.py`. 
 
 **REQUIREMENTS** <br>
-* Need the `HiL_client_communication.py` file
+* Requires the `HiL_client_communication.py` file
 
 **SPECIFIED INPUTS** <br>
 ```Python
@@ -356,6 +385,57 @@ None
 
 </details>
 
+
+
+<details> 
+<summary>
+
+ `HiL_client_wait_instruction`
+
+</summary>
+
+> Location: _HiL_client.py_
+
+```Python
+def HiL_client_wait_instruction(string_list):
+
+	wait_time  = float(string_list[0])
+	time_unit  = string_list[1]
+
+	sleep_time = wait_time / (TIME_UNITS[time_unit])
+	time.sleep(sleep_time)
+```
+**DESCRIPTION** <br>
+This function pauses the operation of the client for a given amount of time. This operation could be used if a time dependent state transition is occurring on the server side on the system, and that the client has to wait for this transition to take place before any additional instructions are sent to the server. The input string `string_list` is unpacked and the first element represent the quantity in an unspecified unit, and the second element of the list represent the time unit. The supported time units can be found as a dictionary (TIME_UNITS) in the `HiL_config.py` file.
+
+**REQUIREMENTS** <br>
+* Requires the `HiL_config.py` file for user defined time formats
+* Requires the python `time` module to function. 
+
+
+**SPECIFIED INPUTS** <br>
+```Python
+string_list
+```
+usage : A list of strings used to get the desired waiting time. 
+
+
+**SPECIFIED OUTPUT** <br>
+None<br>
+
+**ADDITIONAL COMMENTS** <br>
+None 
+
+</details>
+
+
+
+
+
+
+
+
+
 <details> 
 <summary>
 
@@ -366,25 +446,20 @@ None
 > Location: _HiL_client.py_
 
 ```Python
-def HiL_client_tune_instruction(instruction):
+def HiL_client_tune_instruction(string_list):
 
 	controller_object = string_list[0]
 	decimal_value     = float(string_list[2])
-	split_integer     = [str(i) for i in HiL_client_POTEN_DAC(decimal_value)]
+	split_integer     = [str(i) for i in HiL_client_DAC_conversion(decimal_value)]
 
-	python_instruction = "CONTROLLER_REQUEST_POTEN {} {} {}".format(controller_object,split_integer[0],split_integer[1])
-	encoded_message = HiL_client_communication.HiL_client_communication_encode(python_instruction)
-
-	if DEBUG_L:
-		print(python_instruction)
-		print(encoded_message)
-
+	python_instruction = "CONTROLLER_REQUEST_POTENTIOMETER {} {} {}".format(controller_object,split_integer[0],split_integer[1])
+	return HiL_client_transaction(python_instruction)
 ```
 **DESCRIPTION** <br>
-This function is designed to generate an encoded message for tuning the potentiometer. The aimed object (`controller_object`) and encoded aimed value for the potentiometer (`split_integer`, 2-byte long) will be generated from the input string list and the `HiL_client_POTEN_DAC` function. Using this information, one readable Python instruction will be generated in the form of `"CONTROLLER_REQUEST_POTEN controller_object split_integer"`. This instruction will be further encoded using `HiL_client_communication_encode()` from `HiL_client_communication.py`.
+This function is designed to generate an encoded message for tuning the potentiometer. The aimed object (`controller_object`) and encoded aimed value for the potentiometer (`split_integer`, 2-byte long) will be generated from the input string list and the `HiL_client_DAC_conversion` function. Using this information, one readable Python message will be generated. This message will be further encoded using `HiL_client_communication_encode` function from `HiL_client_communication.py`.
 
 **REQUIREMENTS** <br>
-* Need the `HiL_client_communication.py` file
+* Requires the `HiL_client_communication.py` file
 
 **SPECIFIED INPUTS** <br>
 ```Python
@@ -395,8 +470,7 @@ usage :
 * `string_list[0]` should belong to `POT_OBJECTS` in `HiL_config.py`
 
 **SPECIFIED OUTPUT** <br>
-None<br>
-*If debug mode is on, then both the Python instruction and the encoded message will be printed out.
+None
 
 **ADDITIONAL COMMENTS** <br>
 None
@@ -413,22 +487,21 @@ None
 > Location: _HiL_client.py_
 
 ```Python
-def HiL_client_set_temp_instruction(instruction):
+def HiL_client_set_temperature_instruction(string_list):
 
-	python_instruction = "CONTROLLER_REQUEST_SHT20 {} {}".format(string_list[0], string_list[2])
-	encoded_message = HiL_client_communication.HiL_client_communication_encode(python_instruction)
+	controller_object = string_list[1]
+	decimal_value     = float(string_list[3])
+	split_integer     = [str(i) for i in HiL_client_SHT20_temperature_conversion(decimal_value)]
 
-	if DEBUG_L:
-		print(python_instruction)
-		print(encoded_message)
+	python_instruction = "CONTROLLER_REQUEST_SHT20 {} {} {}".format(controller_object,split_integer[0],split_integer[1])
+	return HiL_client_transaction(python_instruction)
 ```
 **DESCRIPTION** <br>
 This function is designed to generate an encoded message for setting the value for the temperature sensor on SHT20. <br>
-**Note: The following content is based on the assumption that there will also be DAC for SHT20:<br>**
-The aimed object (`controller_object`) and encoded aimed value for the temperature sensor on SHT20 (`split_integer`, 2-byte long) will be generated from the input string list and the `HiL_client_SHT20_DAC` function. Using this information, one readable Python instruction will be generated in the form of `"CONTROLLER_REQUEST_SHT20 controller_object split_integer"`. This instruction will be further encoded using `HiL_client_communication_encode()` from `HiL_client_communication.py`.
+The aimed object (`controller_object`) and encoded aimed value for the temperature sensor on SHT20 (`split_integer`, 2-byte long) will be generated from the input string list and the `HiL_client_SHT20_temperature_conversion` function. Using this information, one message will be generated. This instruction will be further encoded using `HiL_client_communication_encode` function from `HiL_client_communication.py`.
 
 **REQUIREMENTS** <br>
-* Need the `HiL_client_communication.py` file
+* Requires the `HiL_client_communication.py` file
 
 **SPECIFIED INPUTS** <br>
 ```Python
@@ -440,7 +513,6 @@ usage :
 
 **SPECIFIED OUTPUT** <br>
 None<br>
-*If debug mode is on, then both the Python instruction and the encoded message will be printed out.
 
 **ADDITIONAL COMMENTS** <br>
 None
@@ -459,22 +531,21 @@ None
 > Location: _HiL_client.py_
 
 ```Python
-def HiL_client_set_humi_instruction(instruction):
+def HiL_client_set_humidity_instruction(string_list):
 
-	python_instruction = "CONTROLLER_REQUEST_SHT20 {} {}".format(string_list[0], string_list[2])
-	encoded_message = HiL_client_communication.HiL_client_communication_encode(python_instruction)
+	controller_object = string_list[1]
+	decimal_value     = float(string_list[3])
+	split_integer     = [str(i) for i in HiL_client_SHT20_humidity_conversion(decimal_value)]
 
-	if DEBUG_L:
-		print(python_instruction)
-		print(encoded_message)
+	python_instruction = "CONTROLLER_REQUEST_SHT20 {} {} {}".format(controller_object,split_integer[0],split_integer[1])
+	return HiL_client_transaction(python_instruction)
 ```
 **DESCRIPTION** <br>
 This function is designed to generate an encoded message for setting the value for the humidity sensor on SHT20. <br>
-**Note: The following content is based on the assumption that there will also be DAC for SHT20:<br>**
-The aimed object (`controller_object`) and encoded aimed value for the humidity sensor on SHT20 (`split_integer`, 2-byte long) will be generated from the input string list and the `HiL_client_SHT20_DAC` function. Using this information, one readable Python instruction will be generated in the form of `"CONTROLLER_REQUEST_SHT20 controller_object split_integer"`. This instruction will be further encoded using `HiL_client_communication_encode()` from `HiL_client_communication.py`.
+The aimed object (`controller_object`) and encoded aimed value for the humidity sensor on SHT20 (`split_integer`, 2-byte long) will be generated from the input string list and the `HiL_client_SHT20_humidity_conversion` function. Using this information, one message will be generated. This instruction will be further encoded using `HiL_client_communication_encode` function from `HiL_client_communication.py`.
 
 **REQUIREMENTS** <br>
-* Need the `HiL_client_communication.py` file
+* Requires the `HiL_client_communication.py` file
 
 **SPECIFIED INPUTS** <br>
 ```Python
@@ -486,7 +557,6 @@ usage :
 
 **SPECIFIED OUTPUT** <br>
 None<br>
-*If debug mode is on, then both the Python instruction and the encoded message will be printed out.
 
 **ADDITIONAL COMMENTS** <br>
 None
@@ -527,8 +597,8 @@ def HiL_client_push_instruction(instruction):
 This function is designed to generate an encoded message for pushing binary objects active high for a certain time. Unlike `HiL_client_turn_on_instruction` and `HiL_client_turn_off_instruction`, this function is more complex by combining these two functions. Information including `binary_object`, `wait_time`, and `time_unit `will be extracted from the input list. This binary object will be turned on using `HiL_client_turn_on_instruction`, sleep for a defined time interval, and be turned off using `HiL_client_turn_off_instruction`. 
 
 **REQUIREMENTS** <br>
-* Need the `HiL_client_communication.py` file
-* Need the `time` library
+* Requires the `HiL_client_communication.py` file
+* Requires the `time` library
 
 **SPECIFIED INPUTS** <br>
 ```Python
@@ -583,8 +653,8 @@ def HiL_client_push_low_instruction(string_list):
 This function is designed to generate an encoded message for pushing binary objects as active low for a certain time. Unlike `HiL_client_turn_on_instruction` and `HiL_client_turn_off_instruction`, this function is more complex by combining these two functions. Information including `binary_object`, `wait_time`, and `time_unit `will be extracted from the input list. This binary object will be turned off using `HiL_client_turn_off_instruction`, sleep for a defined time interval, and be turned on using `HiL_client_turn_on_instruction`. 
 
 **REQUIREMENTS** <br>
-* Need the `HiL_client_communication.py` file
-* Need the `time` library
+* Requires the `HiL_client_communication.py` file
+* Requires the `time` library
 
 **SPECIFIED INPUTS** <br>
 ```Python
