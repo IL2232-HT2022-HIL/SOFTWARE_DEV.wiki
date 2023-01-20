@@ -3,21 +3,58 @@
 
 ## INTRODUCTION
 
-In order to get a modular way of working with code in CUBE IDE, it has been decided that a given code organisation should take place.
-As of now, there exists several source files with the majority of the self written code found in them:
+In order for the firmware to be compatible with the self-developed [communication standard](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/wiki/CLIENT-SERVER-COMMUNICATION), a dedicated server task is included in the firmware. The core idea of this task
+is to handle the incoming messages sent from the client, and respond back with appropriate
+response frames. The task is synchronously receiving its data from the USB message queue with the received
+messages from the client. A design aspect that was taken into consideration was the portability
+of this task. In the future, it is not certain that the Nucleo-F767ZI platform is going to
+be the dedicated HiL-server. Additionally, other communication protocols could be used to
+communicate to, and from, the HiL-server. To enable the ability of great modification, several
+source files located in the [HiL_code repository](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/tree/main/Board-code/HiL_Board/HiL_code)
+are introduced:
 
 * `HiL_config.h`
 * `HiL_controller (.c/.h)`
 * `HiL_gateway (.c/.h)`
 * `Hil_mcu_commands (.c/.h)`
 
+
+As described in [CLIENT SERVER COMMUNICATION](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/wiki/CLIENT-SERVER-COMMUNICATION) , the [HiL_config.h](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Board-code/HiL_Board/HiL_code/Inc/HiL_config.h) contains the agreed-upon supported objects and how each message should be decoded. 
+This data comes into play in the [HiL_controller](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Board-code/HiL_Board/HiL_code/Src/HiL_controller.c) file. The purpose of this file is to decode the messages 
+that have previously been encoded into integers by the client. For `Request`, `Object` and object group keywords, 
+the parsing of the messages is done through switch cases. The cases consist of the defined keywords from the 
+configuration file and make the server either handle a particular sequence of bytes or respond back the client
+that a particular requested action is not supported. The Pseudo code of the structure can be seen
+below:
+
+```C
+switch(recieved_data[CONTROLLER_REQUEST])
+{
+    case valid_request_1: 
+
+        some action.. 
+        break;
+
+    case valid_request_2:
+
+        some other action.. 
+        break; 
+        
+    default:
+        should not get here, report error. 
+}
+
+```
+
+The controller function can later call specific functions found the the [HiL_mcu_commands](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Board-code/HiL_Board/HiL_code/Src/HiL_mcu_commands.c)
+file that host the functionality to interact with peripherals, such as buttons, DAC or timers. While
+the controller file would work on any mcu, the HiL mcu commands file could be platform
+specific. The [HiL_gateway](https://github.com/IL2232-HT2022-HIL/SOFTWARE_DEV/blob/main/Board-code/HiL_Board/HiL_code/Src/HiL_gateway.c) file host the functionality of how the message that is going to be
+transmitted by the server will be carried out. If the communication protocol would change in
+the future, the function used for USB could simply be replaced with something else in order to
+facilitate the new need.
+
 The reasoning behind splitting up the code is to modularise the program as much as possible, as requested by the project description. Depending on the circumstances, it should be possible to only be required to swap out one of the files for an adapted version to get the HiL software to run on another STM32 platform. We can, for example, either use usb or ethernet in the future, and the only change that would be required is what code is executed. 
-
-
-
-
-
-
 
 ## File Breakdown
 
@@ -27,12 +64,10 @@ This file serves as the "go to" file for configuring the HiL_board setup. The id
 ### HiL_controller (.c/.h)
 `All functions coming from this file start their name with: HiL_controller`
 
-
 The HiL_controller file make sure that user request generated from the python client is handled properly. It parses the message, error check it to some extent att call the functions needed to execute the requested action. 
 
 ### HiL_gateway (.c/.h)
 `All functions coming from this file start their name with: HiL_gateway`
-
 
 This file handles the communication with the python client. It contains the necessary functions in order to pack and unpack messages that are sent to and from the board.  
 
@@ -45,7 +80,7 @@ This file contain all mcu specific code controlling the peripherals, or reading 
 
 
 
-
+<!---
 
 # **TABLE OF CONTENTS**
 * Why tasks?
@@ -213,5 +248,7 @@ None
 
 
 </details> 
+
+-->
 
 
