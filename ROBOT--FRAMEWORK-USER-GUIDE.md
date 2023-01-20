@@ -255,5 +255,11 @@ check if    PL1_BLUE is 0
 ```
 
 
+# Further Reading
+
+For further understanding of Robot framework beyond the specific functionalities mentioned on this page, a set of links below can be a useful start: 
+
+* [User Guide](https://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html)
+
 
 
