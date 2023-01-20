@@ -1,3 +1,6 @@
+
+
+
 # 📖 Summary of Functions
 
 **The following functions exists as of today:** 
@@ -20,17 +23,14 @@
 # 🔍 Detailed Function Description
 
 
+To be written upon request
+<!---
 
 ## HiL_mcu_commands(.c/.h)
 Includes:<br>
 `"main.h"`
 `"HiL_config.h"`
 `<stdio.h>`
-
-
-
-
-
 
 <details> 
 <summary>
@@ -356,5 +356,7 @@ None
 None
 
 </details>
+
+--->
 
 
